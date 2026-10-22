@@ -1,0 +1,2554 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=3.0, user-scalable=yes">
+  <title>6. Sınıf Almanca - Etkileşimli Akıllı Tahta Kitabı (Deutschreise Z-Kitap)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800;900&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --primary: #2563eb;
+      --primary-hover: #1d4ed8;
+      --accent-red: #dc2626;
+      --accent-red-hover: #b91c1c;
+      --accent-green: #10b981;
+      --accent-amber: #f59e0b;
+      --bg-dark: #0b0f19;
+      --surface-dark: #111827;
+      --toolbar-bg: rgba(15, 23, 42, 0.96);
+      --card-bg: #1e293b;
+      --card-hover: #273549;
+      --text-main: #f8fafc;
+      --text-muted: #94a3b8;
+      --border-color: #334155;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      user-select: none;
+      -webkit-user-select: none;
+    }
+
+    input, textarea, select {
+      user-select: text !important;
+      -webkit-user-select: text !important;
+    }
+
+    body {
+      font-family: 'Outfit', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background-color: var(--bg-dark);
+      color: var(--text-main);
+      overflow: hidden;
+      height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* TOP HEADER */
+    header {
+      background: var(--toolbar-bg);
+      backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--border-color);
+      height: 64px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 16px;
+      z-index: 100;
+      gap: 12px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 800;
+      font-size: 1.05rem;
+      letter-spacing: -0.02em;
+    }
+
+    .brand .logo-icon {
+      width: 34px;
+      height: 34px;
+      border-radius: 9px;
+      background: linear-gradient(135deg, #2563eb, #3b82f6);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.15rem;
+      box-shadow: 0 4px 12px rgba(37, 99, 235, 0.4);
+    }
+
+    .brand .badge {
+      background: linear-gradient(135deg, #f59e0b, #ef4444);
+      color: white;
+      padding: 3px 8px;
+      border-radius: 6px;
+      font-size: 0.72rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    /* MODULE TABS */
+    .nav-tabs {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      background: #1e293b;
+      padding: 4px;
+      border-radius: 10px;
+      border: 1px solid var(--border-color);
+    }
+
+    .nav-tab-btn {
+      background: transparent;
+      border: none;
+      color: var(--text-muted);
+      padding: 7px 15px;
+      border-radius: 7px;
+      font-family: inherit;
+      font-weight: 700;
+      font-size: 0.88rem;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    .nav-tab-btn:hover {
+      color: var(--text-main);
+      background: rgba(255, 255, 255, 0.05);
+    }
+
+    .nav-tab-btn.active {
+      background: var(--primary);
+      color: #fff;
+      box-shadow: 0 2px 8px rgba(37, 99, 235, 0.4);
+    }
+
+    .nav-controls {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .btn {
+      background: var(--card-bg);
+      color: var(--text-main);
+      border: 1px solid var(--border-color);
+      padding: 7px 13px;
+      border-radius: 8px;
+      font-family: inherit;
+      font-weight: 600;
+      font-size: 0.86rem;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    .btn:hover {
+      background: #334155;
+      border-color: #475569;
+      transform: translateY(-1px);
+    }
+
+    .btn:active {
+      transform: translateY(0);
+    }
+
+    .btn svg {
+      width: 16px;
+      height: 16px;
+      stroke: currentColor;
+      stroke-width: 2;
+      fill: none;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      border-color: #3b82f6;
+    }
+
+    .btn-primary:hover {
+      background: var(--primary-hover);
+    }
+
+    /* ANSWER TOGGLE BUTTON */
+    .btn-answer {
+      background: #450a0a;
+      border: 1px solid #7f1d1d;
+      color: #fca5a5;
+      font-weight: 700;
+      position: relative;
+    }
+
+    .btn-answer:hover {
+      background: #7f1d1d;
+      color: #fff;
+      border-color: #b91c1c;
+    }
+
+    .btn-answer.active {
+      background: linear-gradient(135deg, #dc2626, #ef4444);
+      border-color: #f87171;
+      color: #ffffff;
+      box-shadow: 0 0 16px rgba(239, 68, 68, 0.5);
+    }
+
+    .btn-answer.disabled {
+      opacity: 0.4;
+      pointer-events: none;
+      filter: grayscale(1);
+    }
+
+    .unit-badge-select {
+      background: var(--card-bg);
+      border: 1px solid var(--border-color);
+      color: #fff;
+      padding: 7px 12px;
+      border-radius: 8px;
+      font-family: inherit;
+      font-weight: 600;
+      font-size: 0.85rem;
+      outline: none;
+      cursor: pointer;
+    }
+
+    .page-input-wrap {
+      display: flex;
+      align-items: center;
+      background: var(--card-bg);
+      border: 1px solid var(--border-color);
+      border-radius: 8px;
+      padding: 3px 10px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      gap: 6px;
+    }
+
+    .page-input-wrap input {
+      width: 44px;
+      background: transparent;
+      border: none;
+      color: #fff;
+      font-family: inherit;
+      font-weight: 700;
+      font-size: 0.92rem;
+      text-align: center;
+      outline: none;
+    }
+
+    /* MAIN VIEWPORT */
+    .main-viewport {
+      flex: 1;
+      position: relative;
+      overflow: hidden;
+      display: flex;
+    }
+
+    .module-view {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      display: none !important;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease-in-out;
+    }
+
+    .module-view.active {
+      display: flex !important;
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    /* -------------------------------------------
+       MODULE 1: BOOK VIEWER (Z-KİTAP)
+       ------------------------------------------- */
+    #book-module {
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      background: radial-gradient(circle at center, #1e293b 0%, #090d16 100%);
+      position: relative;
+    }
+
+    .page-stage {
+      position: relative;
+      max-width: 100%;
+      max-height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: transform 0.1s ease-out;
+      transform-origin: center center;
+    }
+
+    .book-pages-wrapper {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      max-height: calc(100vh - 146px);
+    }
+
+    .book-page-container {
+      position: relative;
+      box-shadow: 0 20px 45px rgba(0, 0, 0, 0.7), 0 0 0 1px rgba(255, 255, 255, 0.1);
+      border-radius: 6px;
+      overflow: hidden;
+      background: #ffffff;
+      height: calc(100vh - 146px);
+      aspect-ratio: 1106 / 1560;
+    }
+
+    .page-img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      display: block;
+      pointer-events: none;
+    }
+
+    .drawing-canvas {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 10;
+      cursor: crosshair;
+      pointer-events: none;
+    }
+
+    .drawing-canvas.drawing-active {
+      pointer-events: auto;
+    }
+
+    .hotspots-layer {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 15;
+    }
+
+    .audio-hotspot {
+      position: absolute;
+      pointer-events: auto;
+      background: linear-gradient(135deg, #2563eb, #3b82f6);
+      color: #fff;
+      border: 2px solid #93c5fd;
+      border-radius: 20px;
+      padding: 4px 10px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      cursor: pointer;
+      box-shadow: 0 4px 12px rgba(37, 99, 235, 0.5);
+      animation: pulse-glow 2s infinite;
+      transition: transform 0.2s;
+    }
+
+    .audio-hotspot:hover {
+      transform: scale(1.08);
+      background: #1d4ed8;
+    }
+
+    .audio-hotspot svg {
+      width: 14px;
+      height: 14px;
+      fill: none;
+      stroke: #fff;
+      stroke-width: 2;
+    }
+
+    @keyframes pulse-glow {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(59, 130, 246, 0.7); }
+      50% { box-shadow: 0 0 0 8px rgba(59, 130, 246, 0); }
+    }
+
+    /* FLOATING AUDIO BAR */
+    .audio-player-bar {
+      position: absolute;
+      bottom: 80px;
+      background: rgba(15, 23, 42, 0.96);
+      backdrop-filter: blur(16px);
+      border: 1px solid var(--border-color);
+      border-radius: 40px;
+      padding: 8px 18px;
+      display: none;
+      align-items: center;
+      gap: 14px;
+      z-index: 50;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.6);
+      animation: slide-up 0.3s ease;
+    }
+
+    @keyframes slide-up {
+      from { transform: translateY(20px); opacity: 0; }
+      to { transform: translateY(0); opacity: 1; }
+    }
+
+    .audio-player-bar.active { display: flex; }
+
+    .track-title {
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: #60a5fa;
+      min-width: 90px;
+    }
+
+    .audio-ctrl-btn {
+      background: var(--primary);
+      border: none;
+      color: #fff;
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+    }
+
+    .audio-ctrl-btn svg {
+      width: 15px;
+      height: 15px;
+      fill: currentColor;
+    }
+
+    .audio-progress {
+      width: 140px;
+      accent-color: var(--primary);
+      cursor: pointer;
+    }
+
+    /* FLIP BUTTONS */
+    .flip-btn {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 48px;
+      height: 48px;
+      background: rgba(15, 23, 42, 0.78);
+      border: 1px solid var(--border-color);
+      border-radius: 50%;
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      z-index: 40;
+      backdrop-filter: blur(8px);
+      transition: all 0.2s;
+    }
+
+    .flip-btn:hover {
+      background: var(--primary);
+      transform: translateY(-50%) scale(1.1);
+      box-shadow: 0 0 16px rgba(37, 99, 235, 0.5);
+    }
+
+    .flip-btn.left { left: 20px; }
+    .flip-btn.right { right: 20px; }
+    .flip-btn svg { width: 22px; height: 22px; stroke: #fff; stroke-width: 2.5; fill: none; }
+
+    /* BOTTOM TOOLBAR */
+    footer {
+      background: var(--toolbar-bg);
+      backdrop-filter: blur(12px);
+      border-top: 1px solid var(--border-color);
+      height: 56px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 16px;
+      z-index: 90;
+      gap: 10px;
+    }
+
+    .pen-palette {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      background: #1e293b;
+      padding: 3px 8px;
+      border-radius: 8px;
+      border: 1px solid var(--border-color);
+    }
+
+    .color-dot {
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      cursor: pointer;
+      border: 2px solid transparent;
+      transition: transform 0.15s;
+    }
+
+    .color-dot:hover { transform: scale(1.2); }
+    .color-dot.active { border-color: #fff; transform: scale(1.15); box-shadow: 0 0 8px rgba(255, 255, 255, 0.5); }
+
+    /* THUMBNAIL DRAWER */
+    .thumb-drawer {
+      position: absolute;
+      bottom: 56px;
+      left: 0;
+      width: 100%;
+      height: 140px;
+      background: rgba(15, 23, 42, 0.98);
+      backdrop-filter: blur(16px);
+      border-top: 1px solid var(--border-color);
+      display: none;
+      align-items: center;
+      gap: 12px;
+      padding: 10px 20px;
+      overflow-x: auto;
+      z-index: 80;
+    }
+
+    .thumb-drawer.active { display: flex; }
+
+    .thumb-card {
+      flex: 0 0 auto;
+      height: 115px;
+      aspect-ratio: 1106 / 1560;
+      border-radius: 4px;
+      border: 2px solid transparent;
+      overflow: hidden;
+      cursor: pointer;
+      position: relative;
+      background: #fff;
+      transition: all 0.2s;
+    }
+
+    .thumb-card:hover { transform: translateY(-4px); border-color: #3b82f6; }
+    .thumb-card.active { border-color: #ef4444; box-shadow: 0 0 12px rgba(239, 68, 68, 0.6); }
+    .thumb-card img { width: 100%; height: 100%; object-fit: cover; }
+    .thumb-card span {
+      position: absolute;
+      bottom: 2px;
+      right: 2px;
+      background: rgba(0, 0, 0, 0.75);
+      color: #fff;
+      font-size: 0.7rem;
+      font-weight: 700;
+      padding: 1px 5px;
+      border-radius: 3px;
+    }
+
+    /* -------------------------------------------
+       MODULE 2: DICTIONARY & FLASHCARDS
+       ------------------------------------------- */
+    #dict-module {
+      flex-direction: column;
+      padding: 20px 24px;
+      gap: 16px;
+      background: #0b0f19;
+      overflow-y: auto;
+    }
+
+    .dict-header-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+      background: var(--surface-dark);
+      padding: 14px 18px;
+      border-radius: 12px;
+      border: 1px solid var(--border-color);
+    }
+
+    .dict-search-box {
+      flex: 1;
+      min-width: 240px;
+      position: relative;
+    }
+
+    .dict-search-box input {
+      width: 100%;
+      background: #1e293b;
+      border: 1px solid var(--border-color);
+      border-radius: 8px;
+      padding: 9px 14px 9px 36px;
+      color: #fff;
+      font-family: inherit;
+      font-size: 0.92rem;
+      outline: none;
+      transition: border-color 0.2s;
+    }
+
+    .dict-search-box input:focus { border-color: var(--primary); }
+
+    .dict-search-box svg {
+      position: absolute;
+      left: 12px;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 16px;
+      height: 16px;
+      stroke: var(--text-muted);
+    }
+
+    .dict-filters {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .dict-unit-pill {
+      background: #1e293b;
+      border: 1px solid var(--border-color);
+      color: var(--text-muted);
+      padding: 7px 12px;
+      border-radius: 20px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .dict-unit-pill.active {
+      background: var(--primary);
+      color: #fff;
+      border-color: #3b82f6;
+    }
+
+    .dict-cat-select {
+      background: #1e293b;
+      border: 1px solid var(--border-color);
+      color: #fff;
+      padding: 7px 12px;
+      border-radius: 8px;
+      font-family: inherit;
+      font-size: 0.85rem;
+      outline: none;
+      cursor: pointer;
+    }
+
+    .dict-mode-switch {
+      display: flex;
+      background: #1e293b;
+      border: 1px solid var(--border-color);
+      border-radius: 8px;
+      overflow: hidden;
+    }
+
+    .dict-mode-btn {
+      background: transparent;
+      border: none;
+      color: var(--text-muted);
+      padding: 7px 14px;
+      font-family: inherit;
+      font-weight: 600;
+      font-size: 0.84rem;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .dict-mode-btn.active {
+      background: var(--primary);
+      color: #fff;
+    }
+
+    /* WORD GRID */
+    .dict-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(310px, 1fr));
+      gap: 14px;
+      padding-bottom: 30px;
+    }
+
+    .dict-card {
+      background: var(--surface-dark);
+      border: 1px solid var(--border-color);
+      border-radius: 12px;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      transition: all 0.2s;
+    }
+
+    .dict-card:hover {
+      border-color: #475569;
+      transform: translateY(-2px);
+      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.4);
+    }
+
+    .dict-card-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .dict-german-wrap {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .dict-article-badge {
+      font-size: 0.72rem;
+      font-weight: 800;
+      padding: 2px 6px;
+      border-radius: 4px;
+      text-transform: lowercase;
+    }
+
+    .dict-article-badge.der { background: #1e3a8a; color: #93c5fd; }
+    .dict-article-badge.die { background: #831843; color: #fbcfe8; }
+    .dict-article-badge.das { background: #14532d; color: #bbf7d0; }
+
+    .dict-german {
+      font-size: 1.15rem;
+      font-weight: 800;
+      color: #fff;
+      letter-spacing: -0.01em;
+    }
+
+    .speaker-btn {
+      background: #1e293b;
+      border: 1px solid var(--border-color);
+      color: #93c5fd;
+      width: 32px;
+      height: 32px;
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      font-size: 1rem;
+      transition: all 0.2s;
+    }
+
+    .speaker-btn:hover {
+      background: var(--primary);
+      color: #fff;
+      transform: scale(1.1);
+    }
+
+    .dict-turkish {
+      font-size: 0.98rem;
+      font-weight: 600;
+      color: #38bdf8;
+    }
+
+    .dict-example-box {
+      background: rgba(15, 23, 42, 0.6);
+      border-left: 3px solid #3b82f6;
+      padding: 8px 10px;
+      border-radius: 0 6px 6px 0;
+      font-size: 0.82rem;
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+
+    .dict-ex-de { color: #e2e8f0; font-weight: 600; }
+    .dict-ex-tr { color: #94a3b8; }
+
+    .dict-card-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-top: auto;
+      padding-top: 8px;
+      border-top: 1px solid rgba(255, 255, 255, 0.05);
+      font-size: 0.74rem;
+      color: var(--text-muted);
+    }
+
+    .dict-unit-tag {
+      background: rgba(255, 255, 255, 0.06);
+      padding: 2px 7px;
+      border-radius: 4px;
+      font-weight: 700;
+    }
+
+    /* FLASHCARD MODE */
+    .dict-flash-view {
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      flex: 1;
+      gap: 20px;
+      padding: 20px;
+    }
+
+    .flashcard-stage {
+      perspective: 1000px;
+      width: 440px;
+      max-width: 90vw;
+      height: 270px;
+      cursor: pointer;
+    }
+
+    .flashcard-box {
+      width: 100%;
+      height: 100%;
+      position: relative;
+      transform-style: preserve-3d;
+      transition: transform 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    .flashcard-box.is-flipped {
+      transform: rotateY(180deg);
+    }
+
+    .flashcard-front, .flashcard-back {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      backface-visibility: hidden;
+      border-radius: 18px;
+      background: linear-gradient(145deg, #1e293b, #0f172a);
+      border: 2px solid var(--border-color);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      box-shadow: 0 16px 36px rgba(0, 0, 0, 0.6);
+      text-align: center;
+      gap: 12px;
+    }
+
+    .flashcard-back {
+      transform: rotateY(180deg);
+      border-color: #059669;
+    }
+
+    .flashcard-word {
+      font-size: 1.8rem;
+      font-weight: 800;
+      color: #fff;
+    }
+
+    .flashcard-sub {
+      font-size: 0.95rem;
+      color: #94a3b8;
+    }
+
+    .flashcard-hint {
+      font-size: 0.78rem;
+      color: #64748b;
+      margin-top: 10px;
+    }
+
+    .flashcard-actions {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .btn-flash-know {
+      background: #065f46;
+      border: 1px solid #059669;
+      color: #a7f3d0;
+      padding: 10px 24px;
+      border-radius: 10px;
+      font-weight: 700;
+      cursor: pointer;
+      font-size: 0.95rem;
+      transition: all 0.2s;
+    }
+
+    .btn-flash-know:hover { background: #059669; color: #fff; transform: scale(1.05); }
+
+    .btn-flash-repeat {
+      background: #7f1d1d;
+      border: 1px solid #dc2626;
+      color: #fca5a5;
+      padding: 10px 24px;
+      border-radius: 10px;
+      font-weight: 700;
+      cursor: pointer;
+      font-size: 0.95rem;
+      transition: all 0.2s;
+    }
+
+    .btn-flash-repeat:hover { background: #dc2626; color: #fff; transform: scale(1.05); }
+
+    /* -------------------------------------------
+       MODULE 3: GAMES HUB
+       ------------------------------------------- */
+    #games-module {
+      flex-direction: column;
+      background: #0b0f19;
+      overflow-y: auto;
+    }
+
+    .games-navbar {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      background: var(--surface-dark);
+      padding: 12px;
+      border-bottom: 1px solid var(--border-color);
+      flex-wrap: wrap;
+    }
+
+    .game-tab-btn {
+      background: #1e293b;
+      border: 1px solid var(--border-color);
+      color: var(--text-muted);
+      padding: 8px 18px;
+      border-radius: 20px;
+      font-family: inherit;
+      font-weight: 700;
+      font-size: 0.88rem;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      transition: all 0.2s;
+    }
+
+    .game-tab-btn:hover { color: #fff; background: #334155; }
+    .game-tab-btn.active {
+      background: linear-gradient(135deg, #f59e0b, #ef4444);
+      color: #fff;
+      border-color: #f87171;
+      box-shadow: 0 4px 14px rgba(239, 68, 68, 0.4);
+    }
+
+    .game-arena {
+      flex: 1;
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      position: relative;
+    }
+
+    .game-arena.active { display: flex; }
+
+    /* GAME 1: MEMORY CARDS */
+    .mem-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+      width: 680px;
+      max-width: 95vw;
+    }
+
+    .mem-card {
+      aspect-ratio: 4 / 3;
+      perspective: 800px;
+      cursor: pointer;
+    }
+
+    .mem-card-inner {
+      width: 100%;
+      height: 100%;
+      position: relative;
+      transform-style: preserve-3d;
+      transition: transform 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    .mem-card.flipped .mem-card-inner,
+    .mem-card.matched .mem-card-inner {
+      transform: rotateY(180deg);
+    }
+
+    .mem-card-front, .mem-card-back {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      backface-visibility: hidden;
+      border-radius: 10px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 8px;
+      text-align: center;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4);
+      border: 1px solid var(--border-color);
+    }
+
+    .mem-card-front {
+      background: linear-gradient(135deg, #1e293b, #0f172a);
+      color: #fff;
+    }
+
+    .mem-card-front .mem-card-q {
+      font-size: 2rem;
+      font-weight: 800;
+      color: #3b82f6;
+    }
+
+    .mem-card-back {
+      transform: rotateY(180deg);
+      background: #1e293b;
+      border-color: #3b82f6;
+    }
+
+    .mem-card-back.de { border-color: #ef4444; }
+    .mem-card-back.tr { border-color: #10b981; }
+
+    .mem-card.matched .mem-card-back {
+      border-color: #10b981;
+      background: rgba(16, 185, 129, 0.2);
+    }
+
+    .mem-badge {
+      font-size: 0.65rem;
+      font-weight: 800;
+      padding: 2px 6px;
+      border-radius: 4px;
+      text-transform: uppercase;
+      margin-bottom: 4px;
+      background: rgba(255, 255, 255, 0.1);
+    }
+
+    .mem-text {
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: #fff;
+      line-height: 1.2;
+    }
+
+    .mem-sub {
+      font-size: 0.72rem;
+      color: #94a3b8;
+      margin-top: 2px;
+    }
+
+    /* GAME 2: WHEEL */
+    .wheel-container {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 36px;
+      flex-wrap: wrap;
+    }
+
+    .wheel-canvas-wrap {
+      position: relative;
+      width: 360px;
+      height: 360px;
+    }
+
+    #wheel-canvas {
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.6);
+    }
+
+    .wheel-pointer {
+      position: absolute;
+      top: -12px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 0;
+      height: 0;
+      border-left: 14px solid transparent;
+      border-right: 14px solid transparent;
+      border-top: 28px solid #ffffff;
+      filter: drop-shadow(0 3px 6px rgba(0,0,0,0.5));
+      z-index: 10;
+    }
+
+    .wheel-card {
+      background: var(--surface-dark);
+      border: 1px solid var(--border-color);
+      border-radius: 14px;
+      padding: 20px;
+      width: 320px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      box-shadow: 0 10px 24px rgba(0,0,0,0.5);
+    }
+
+    .wheel-card-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .wheel-de-text {
+      font-size: 1.4rem;
+      font-weight: 800;
+      color: #fff;
+    }
+
+    .wheel-tr-text {
+      font-size: 1rem;
+      font-weight: 600;
+      color: #38bdf8;
+    }
+
+    .wheel-task {
+      background: rgba(245, 158, 11, 0.15);
+      border-left: 3px solid #f59e0b;
+      padding: 10px 12px;
+      border-radius: 0 8px 8px 0;
+      font-size: 0.88rem;
+      color: #fde68a;
+      line-height: 1.4;
+    }
+
+    /* GAME 3: CLOCK MASTER */
+    .clock-arena-wrap {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 36px;
+      flex-wrap: wrap;
+    }
+
+    .clock-display-card {
+      background: var(--surface-dark);
+      border: 1px solid var(--border-color);
+      border-radius: 20px;
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.6);
+    }
+
+    #analog-clock-svg {
+      width: 280px;
+      height: 280px;
+    }
+
+    .quiz-options-col {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      width: 320px;
+      max-width: 90vw;
+    }
+
+    .quiz-opt-btn {
+      background: var(--surface-dark);
+      border: 1px solid var(--border-color);
+      color: #fff;
+      padding: 14px 18px;
+      border-radius: 12px;
+      font-family: inherit;
+      font-weight: 700;
+      font-size: 1.02rem;
+      cursor: pointer;
+      text-align: left;
+      transition: all 0.2s;
+    }
+
+    .quiz-opt-btn:hover:not(:disabled) {
+      background: #1e293b;
+      border-color: #3b82f6;
+      transform: translateX(4px);
+    }
+
+    .quiz-opt-btn.correct {
+      background: #065f46 !important;
+      border-color: #10b981 !important;
+      color: #fff !important;
+      box-shadow: 0 0 14px rgba(16, 185, 129, 0.5);
+    }
+
+    .quiz-opt-btn.wrong {
+      background: #7f1d1d !important;
+      border-color: #dc2626 !important;
+      color: #fff !important;
+    }
+
+    .feedback-badge {
+      padding: 10px 14px;
+      border-radius: 8px;
+      font-size: 0.9rem;
+      margin-top: 10px;
+      animation: slide-up 0.3s ease;
+    }
+
+    .feedback-badge.success { background: rgba(16, 185, 129, 0.2); color: #6ee7b7; border: 1px solid #10b981; }
+    .feedback-badge.error { background: rgba(239, 68, 68, 0.2); color: #fca5a5; border: 1px solid #ef4444; }
+
+    /* GAME 4: SPEED QUIZ */
+    .speed-quiz-box {
+      width: 580px;
+      max-width: 95vw;
+      background: var(--surface-dark);
+      border: 1px solid var(--border-color);
+      border-radius: 18px;
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      box-shadow: 0 16px 36px rgba(0, 0, 0, 0.6);
+    }
+
+    .quiz-top-info {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: var(--text-muted);
+    }
+
+    .quiz-timer-track {
+      width: 100%;
+      height: 6px;
+      background: #1e293b;
+      border-radius: 3px;
+      overflow: hidden;
+    }
+
+    #quiz-timer-bar {
+      height: 100%;
+      width: 100%;
+      background: linear-gradient(90deg, #10b981, #f59e0b, #ef4444);
+      transition: width 1s linear;
+    }
+
+    .quiz-question {
+      font-size: 1.25rem;
+      font-weight: 800;
+      color: #fff;
+      min-height: 58px;
+      display: flex;
+      align-items: center;
+    }
+
+    .quiz-grid-2x2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    /* -------------------------------------------
+       MODULE 4: SMARTBOARD CLASSROOM TOOLS
+       ------------------------------------------- */
+    #tools-module {
+      flex-direction: row;
+      padding: 24px;
+      gap: 20px;
+      background: #0b0f19;
+      overflow-y: auto;
+      justify-content: center;
+      align-items: stretch;
+      flex-wrap: wrap;
+    }
+
+    .tool-panel {
+      flex: 1;
+      min-width: 320px;
+      max-width: 440px;
+      background: var(--surface-dark);
+      border: 1px solid var(--border-color);
+      border-radius: 16px;
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 16px;
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.5);
+    }
+
+    .tool-panel-title {
+      font-size: 1.15rem;
+      font-weight: 800;
+      color: #fff;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      border-bottom: 1px solid var(--border-color);
+      padding-bottom: 10px;
+      width: 100%;
+      justify-content: center;
+    }
+
+    /* CIRCLE TIMER */
+    .timer-ring-wrap {
+      position: relative;
+      width: 200px;
+      height: 200px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .timer-ring-svg {
+      width: 100%;
+      height: 100%;
+      transform: rotate(-90deg);
+    }
+
+    .timer-ring-bg {
+      fill: none;
+      stroke: #1e293b;
+      stroke-width: 12;
+    }
+
+    .timer-ring-val {
+      fill: none;
+      stroke: var(--primary);
+      stroke-width: 12;
+      stroke-linecap: round;
+      transition: stroke-dashoffset 1s linear;
+    }
+
+    .timer-time-text {
+      position: absolute;
+      font-size: 2.8rem;
+      font-weight: 900;
+      color: #fff;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .timer-time-text.pulse-alarm {
+      animation: alarm-shake 0.4s infinite;
+      color: #ef4444;
+    }
+
+    @keyframes alarm-shake {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.15); }
+    }
+
+    .timer-presets {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+
+    .timer-pill {
+      background: #1e293b;
+      border: 1px solid var(--border-color);
+      color: #cbd5e1;
+      padding: 4px 10px;
+      border-radius: 6px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .timer-pill:hover { background: var(--primary); color: #fff; }
+
+    /* STUDENT RANDOMIZER */
+    .student-result-box {
+      width: 100%;
+      height: 90px;
+      background: #1e293b;
+      border-radius: 12px;
+      border: 2px dashed var(--border-color);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.5rem;
+      font-weight: 800;
+      color: #38bdf8;
+      text-align: center;
+      padding: 10px;
+      transition: all 0.3s;
+    }
+
+    .student-result-box.winner {
+      background: linear-gradient(135deg, rgba(245, 158, 11, 0.2), rgba(239, 68, 68, 0.2));
+      border: 2px solid #f59e0b;
+      color: #f59e0b;
+      transform: scale(1.04);
+      box-shadow: 0 0 20px rgba(245, 158, 11, 0.4);
+    }
+
+    .student-input-wrap { width: 100%; }
+
+    .student-input-wrap textarea {
+      width: 100%;
+      height: 90px;
+      background: #1e293b;
+      border: 1px solid var(--border-color);
+      border-radius: 8px;
+      padding: 8px 10px;
+      color: #e2e8f0;
+      font-family: inherit;
+      font-size: 0.82rem;
+      outline: none;
+      resize: none;
+    }
+
+    /* SCOREBOARD */
+    .scoreboard-wrap {
+      display: flex;
+      gap: 16px;
+      width: 100%;
+      justify-content: center;
+    }
+
+    .team-card {
+      flex: 1;
+      background: #1e293b;
+      border-radius: 12px;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+      border: 1px solid var(--border-color);
+    }
+
+    .team-card.team1 { border-top: 4px solid #ef4444; }
+    .team-card.team2 { border-top: 4px solid #3b82f6; }
+
+    .team-title { font-weight: 800; font-size: 0.95rem; }
+    .team-score { font-size: 3.2rem; font-weight: 900; color: #fff; line-height: 1; }
+
+    .score-btns { display: flex; gap: 6px; }
+
+    .score-btn {
+      background: #334155;
+      border: none;
+      color: #fff;
+      padding: 6px 12px;
+      border-radius: 6px;
+      font-weight: 800;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+
+    .score-btn:hover { background: #475569; }
+
+    /* MODALS & OVERLAYS */
+    .modal-overlay {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100vw;
+      height: 100vh;
+      background: rgba(0, 0, 0, 0.75);
+      backdrop-filter: blur(8px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 9999;
+    }
+
+    .modal-overlay.active { display: flex; }
+
+    .modal-card {
+      background: #1e293b;
+      border: 1px solid var(--border-color);
+      border-radius: 16px;
+      padding: 22px;
+      width: 620px;
+      max-width: 92vw;
+      max-height: 85vh;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.7);
+    }
+
+    .modal-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid var(--border-color);
+      padding-bottom: 12px;
+    }
+
+    .tracks-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      overflow-y: auto;
+      padding-right: 6px;
+    }
+
+    .track-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: var(--surface-dark);
+      border: 1px solid var(--border-color);
+      border-radius: 10px;
+      padding: 10px 14px;
+      transition: all 0.2s;
+      gap: 12px;
+    }
+
+    .track-row:hover {
+      border-color: #3b82f6;
+      background: #222f44;
+    }
+
+    .track-info {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .track-name {
+      font-weight: 700;
+      font-size: 0.95rem;
+      color: #fff;
+    }
+
+    .track-meta {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+    }
+
+    .shortcuts-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 8px;
+    }
+
+    .sc-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: var(--surface-dark);
+      padding: 9px 14px;
+      border-radius: 8px;
+      font-size: 0.88rem;
+      border: 1px solid var(--border-color);
+    }
+
+    kbd {
+      background: #334155;
+      color: #f8fafc;
+      padding: 3px 8px;
+      border-radius: 5px;
+      font-family: monospace;
+      font-weight: 700;
+      font-size: 0.85rem;
+      border: 1px solid #475569;
+      box-shadow: 0 2px 0 #0f172a;
+    }
+
+    .victory-card {
+      background: #1e293b;
+      border: 2px solid #f59e0b;
+      border-radius: 20px;
+      padding: 30px;
+      text-align: center;
+      max-width: 420px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.8);
+      animation: bounce-in 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    }
+
+    @keyframes bounce-in {
+      from { transform: scale(0.6); opacity: 0; }
+      to { transform: scale(1); opacity: 1; }
+    }
+
+    .victory-icon { font-size: 3.5rem; margin-bottom: 10px; }
+    .victory-title { font-size: 1.6rem; font-weight: 800; color: #fff; margin-bottom: 8px; }
+    .victory-sub { font-size: 1.1rem; color: #38bdf8; margin-bottom: 20px; }
+  </style>
+</head>
+<body>
+
+  <!-- TOP HEADER -->
+  <header>
+    <div class="brand">
+      <div class="logo-icon">🇩🇪</div>
+      <div>Deutschreise <span style="color:#60a5fa;">6</span></div>
+      <span class="badge">Z-Kitap & Oyun</span>
+    </div>
+
+    <!-- MODULE SWITCHER TABS -->
+    <div class="nav-tabs">
+      <button class="nav-tab-btn active" id="tab-book" onclick="switchModule('book')">
+        📖 Kitap & Sayfalar
+      </button>
+      <button class="nav-tab-btn" id="tab-dict" onclick="switchModule('dict')">
+        📚 Sesli Sözlük
+      </button>
+      <button class="nav-tab-btn" id="tab-games" onclick="switchModule('games')">
+        🎮 Oyun Merkezi
+      </button>
+      <button class="nav-tab-btn" id="tab-tools" onclick="switchModule('tools')">
+        ⏱️ Akıllı Tahta Araçları
+      </button>
+    </div>
+
+    <!-- HEADER CONTROLS (Active in Book Mode) -->
+    <div class="nav-controls" id="book-header-controls">
+      <!-- ANSWER TOGGLE -->
+      <button id="answer-toggle-btn" class="btn btn-answer" onclick="toggleAnswers()" title="Cevap Anahtarı (Kısayol: C veya Space)">
+        <svg viewBox="0 0 24 24"><path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"></path><circle cx="12" cy="12" r="3"></circle></svg>
+        <span id="answer-btn-text">Cevapları Göster</span>
+      </button>
+
+      <!-- UNIT SELECT -->
+      <select id="unit-select" class="unit-badge-select" onchange="jumpToUnit(this.value)">
+        <option value="1">Kapak & Giriş</option>
+        <option value="9">Lektion 1: Meine Hobbys (s. 9)</option>
+        <option value="25">Lektion 2: Mein Tag (s. 25)</option>
+      </select>
+
+      <!-- PAGE INPUT -->
+      <div class="page-input-wrap">
+        <span>Sayfa</span>
+        <input type="number" id="page-num-input" min="1" max="42" value="1" onchange="goToPage(this.value)">
+        <span style="color: var(--text-muted)">/ 42</span>
+      </div>
+
+      <!-- SHORTCUTS HELP -->
+      <button class="btn" onclick="toggleShortcutsModal()" title="Klavye Kısayolları (Kısayol: H)">
+        ❓
+      </button>
+
+      <!-- FULLSCREEN -->
+      <button class="btn" onclick="toggleFullscreen()" title="Tam Ekran (Kısayol: F)">
+        <svg viewBox="0 0 24 24"><path d="M8 3H5a2 2 0 0 0-2 2v3m18 0V5a2 2 0 0 0-2-2h-3m0 18h3a2 2 0 0 0 2-2v-3M3 16v3a2 2 0 0 0 2 2h3"></path></svg>
+      </button>
+    </div>
+  </header>
+
+  <!-- MAIN VIEWPORT CONTAINER -->
+  <div class="main-viewport">
+
+    <!-- ====================================================
+         MODULE 1: BOOK VIEWER (Z-KİTAP)
+         ==================================================== -->
+    <div id="book-module" class="module-view active">
+      <!-- LEFT FLIP BUTTON -->
+      <button class="flip-btn left" onclick="prevPage()" title="Önceki Sayfa (Sol Ok)">
+        <svg viewBox="0 0 24 24"><polyline points="15 18 9 12 15 6"></polyline></svg>
+      </button>
+
+      <!-- RIGHT FLIP BUTTON -->
+      <button class="flip-btn right" onclick="nextPage()" title="Sonraki Sayfa (Sağ Ok)">
+        <svg viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"></polyline></svg>
+      </button>
+
+      <!-- PAGE STAGE -->
+      <div class="page-stage" id="page-stage">
+        <div class="book-pages-wrapper" id="book-pages-wrapper">
+          <!-- LEFT / PRIMARY PAGE -->
+          <div class="book-page-container" id="page-container-1">
+            <img id="page-img-1" class="page-img" src="./sayfalar%20-%20Kopya/001.jpg" alt="Kitap Sayfası">
+            <canvas id="drawing-canvas-1" class="drawing-canvas"></canvas>
+            <div id="hotspots-layer-1" class="hotspots-layer"></div>
+          </div>
+
+          <!-- RIGHT PAGE (Used in Double Page Mode) -->
+          <div class="book-page-container" id="page-container-2" style="display: none;">
+            <img id="page-img-2" class="page-img" src="./sayfalar%20-%20Kopya/002.jpg" alt="Kitap Sayfası">
+            <canvas id="drawing-canvas-2" class="drawing-canvas"></canvas>
+            <div id="hotspots-layer-2" class="hotspots-layer"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- FLOATING AUDIO PLAYER -->
+      <div class="audio-player-bar" id="audio-player-bar">
+        <div class="track-title" id="audio-track-title">Track 01</div>
+        <button class="audio-ctrl-btn" id="audio-play-btn" onclick="toggleAudioPlay()">
+          <svg viewBox="0 0 24 24" id="play-icon"><polygon points="5 3 19 12 5 21 5 3"></polygon></svg>
+        </button>
+        <input type="range" class="audio-progress" id="audio-seek" value="0" min="0" max="100" oninput="seekAudio(this.value)">
+        <span id="audio-time" style="font-size:0.75rem; color:#94a3b8; font-variant-numeric:tabular-nums;">0:00</span>
+        <button class="btn" style="padding:4px 8px; font-size:0.75rem;" onclick="closeAudioPlayer()">✕</button>
+      </div>
+
+      <!-- THUMBNAIL DRAWER -->
+      <div class="thumb-drawer" id="thumb-drawer"></div>
+
+      <!-- BOTTOM BOOK TOOLBAR -->
+      <footer style="width: 100%;">
+        <div style="display: flex; align-items: center; gap: 8px;">
+          <!-- THUMBNAILS BUTTON -->
+          <button class="btn" onclick="toggleThumbnails()" title="Sayfa Küçük Resimleri">
+            <svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7"></rect><rect x="14" y="3" width="7" height="7"></rect><rect x="14" y="14" width="7" height="7"></rect><rect x="3" y="14" width="7" height="7"></rect></svg>
+            <span>Sayfalar</span>
+          </button>
+
+          <!-- ALL TRACKS MODAL BUTTON -->
+          <button class="btn" onclick="toggleTracksModal()" title="Tüm Dinleme Kayıtları">
+            <span>🎧 Ses Kayıtları</span>
+          </button>
+
+          <!-- DOUBLE PAGE TOGGLE -->
+          <button class="btn" id="double-page-btn" onclick="toggleDoublePage()" title="Tek / Çift Sayfa">
+            <span>📖 Çift Sayfa</span>
+          </button>
+
+          <!-- PEN CONTROLS -->
+          <button class="btn" id="pen-toggle-btn" onclick="togglePenMode()" title="Çizim Kalemi">
+            <svg viewBox="0 0 24 24"><path d="M17 3a2.828 2.828 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5L17 3z"></path></svg>
+            <span id="pen-btn-label">Kalem</span>
+          </button>
+
+          <div class="pen-palette">
+            <div class="color-dot active" style="background: #dc2626;" onclick="setPenColor('#dc2626', 3)"></div>
+            <div class="color-dot" style="background: #2563eb;" onclick="setPenColor('#2563eb', 3)"></div>
+            <div class="color-dot" style="background: #16a34a;" onclick="setPenColor('#16a34a', 3)"></div>
+            <div class="color-dot" style="background: #eab308;" onclick="setPenColor('rgba(234, 179, 8, 0.5)', 14)" title="Fosforlu Kalem"></div>
+          </div>
+
+          <button class="btn" onclick="clearCanvas()" title="Tüm Çizimleri Temizle">Silgi</button>
+        </div>
+
+        <div style="display: flex; align-items: center; gap: 8px;">
+          <button class="btn" onclick="zoomIn()" title="Yakınlaştır (+)">
+            <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line><line x1="11" y1="8" x2="11" y2="14"></line><line x1="8" y1="11" x2="14" y2="11"></line></svg>
+          </button>
+          <span id="zoom-val" style="font-size: 0.85rem; font-weight: 700; min-width: 44px; text-align: center;">100%</span>
+          <button class="btn" onclick="zoomOut()" title="Uzaklaştır (-)">
+            <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line><line x1="8" y1="11" x2="14" y2="11"></line></svg>
+          </button>
+          <button class="btn" onclick="resetZoom()" title="Orijinal Boyut">Sığdır</button>
+        </div>
+      </footer>
+    </div>
+
+
+    <!-- ====================================================
+         MODULE 2: DICTIONARY & FLASHCARDS
+         ==================================================== -->
+    <div id="dict-module" class="module-view">
+      <div class="dict-header-bar">
+        <!-- SEARCH -->
+        <div class="dict-search-box">
+          <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+          <input type="text" placeholder="Almanca veya Türkçe kelime ara..." oninput="dictApp.setSearchTerm(this.value)">
+        </div>
+
+        <!-- FILTERS -->
+        <div class="dict-filters">
+          <div class="dict-unit-pill active" data-unit="0" onclick="dictApp.setUnitFilter(0)">Tüm Üniteler</div>
+          <div class="dict-unit-pill" data-unit="1" onclick="dictApp.setUnitFilter(1)">Ünite 1 (Hobbys)</div>
+          <div class="dict-unit-pill" data-unit="2" onclick="dictApp.setUnitFilter(2)">Ünite 2 (Mein Tag)</div>
+
+          <select id="dict-category-filter" class="dict-cat-select" onchange="dictApp.setCategoryFilter(this.value)">
+            <option value="all">Tüm Kategoriler</option>
+          </select>
+        </div>
+
+        <!-- VIEW MODE SWITCHER -->
+        <div class="dict-mode-switch">
+          <button id="dict-mode-list-btn" class="dict-mode-btn active" onclick="dictApp.setViewMode('list')">
+            📋 Liste
+          </button>
+          <button id="dict-mode-flash-btn" class="dict-mode-btn" onclick="dictApp.setViewMode('flashcards')">
+            🗂️ Flaş Kartlar
+          </button>
+        </div>
+
+        <span id="dict-result-count" style="font-size:0.82rem; color:var(--text-muted); font-weight:600;"></span>
+      </div>
+
+      <!-- LIST VIEW -->
+      <div id="dict-list-container" class="dict-grid"></div>
+
+      <!-- FLASHCARD VIEW -->
+      <div id="dict-flashcard-container" class="dict-flash-view">
+        <div style="font-size:1.1rem; font-weight:700; color:#38bdf8;" id="flashcard-progress-text">1 / 50</div>
+        
+        <div class="flashcard-stage">
+          <div id="active-flashcard" class="flashcard-box">
+            <!-- Rendered by JS -->
+          </div>
+        </div>
+
+        <div class="flashcard-actions">
+          <button class="btn-flash-repeat" onclick="dictApp.markFlashcard(false)">❌ Tekrar Et</button>
+          <button class="btn-flash-know" onclick="dictApp.markFlashcard(true)">✅ Biliyorum</button>
+        </div>
+      </div>
+    </div>
+
+
+    <!-- ====================================================
+         MODULE 3: GAMES HUB
+         ==================================================== -->
+    <div id="games-module" class="module-view">
+      <div class="games-navbar">
+        <button class="game-tab-btn active" id="gametab-memory" onclick="switchGame('memory')">
+          🃏 Hafıza Kartları
+        </button>
+        <button class="game-tab-btn" id="gametab-wheel" onclick="switchGame('wheel')">
+          🎡 Kelime & Soru Çarkı
+        </button>
+        <button class="game-tab-btn" id="gametab-clock" onclick="switchGame('clock')">
+          ⏰ Saat Ustası Quiz
+        </button>
+        <button class="game-tab-btn" id="gametab-quiz" onclick="switchGame('quiz')">
+          ⚡ Hızlı Test Arenası
+        </button>
+      </div>
+
+      <!-- GAME 1: MEMORY -->
+      <div id="game-memory-arena" class="game-arena active">
+        <div style="display:flex; align-items:center; justify-content:space-between; width:680px; max-width:95vw; margin-bottom:14px;">
+          <div style="display:flex; gap:16px; font-weight:700;">
+            <span>Hamle: <strong id="memory-moves" style="color:#60a5fa;">0</strong></span>
+            <span>Eşleşen: <strong id="memory-matches" style="color:#10b981;">0 / 8</strong></span>
+          </div>
+          <div style="display:flex; gap:8px;">
+            <button class="btn" onclick="gameHub.initMemoryGame(1)">Ünite 1</button>
+            <button class="btn" onclick="gameHub.initMemoryGame(2)">Ünite 2</button>
+            <button class="btn btn-primary" onclick="gameHub.initMemoryGame(0)">Yeniden Başlat</button>
+          </div>
+        </div>
+        <div class="mem-grid" id="memory-grid"></div>
+      </div>
+
+      <!-- GAME 2: WHEEL -->
+      <div id="game-wheel-arena" class="game-arena">
+        <div class="wheel-container">
+          <div class="wheel-canvas-wrap">
+            <div class="wheel-pointer"></div>
+            <canvas id="wheel-canvas" width="360" height="360"></canvas>
+          </div>
+          <div style="display:flex; flex-direction:column; gap:16px; align-items:center;">
+            <button class="btn btn-primary" style="padding:14px 32px; font-size:1.15rem; font-weight:800; border-radius:30px; box-shadow:0 6px 20px rgba(37,99,235,0.5);" onclick="gameHub.spinWheel()">
+              🎯 ÇARKI ÇEVİR!
+            </button>
+            <div id="wheel-result-box">
+              <div class="wheel-card" style="text-align:center; color:var(--text-muted);">
+                Çarkı çevirin ve gelen Almanca kelimeyle sınıf görevi yapın!
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- GAME 3: CLOCK MASTER -->
+      <div id="game-clock-arena" class="game-arena">
+        <div style="display:flex; align-items:center; justify-content:space-between; width:640px; max-width:95vw; margin-bottom:14px;">
+          <div style="font-weight:700; font-size:1.05rem;">
+            Soru: <span id="clock-round" style="color:#60a5fa;">1 / 10</span>
+          </div>
+          <div style="font-weight:700; font-size:1.05rem;">
+            Puan: <span id="clock-score" style="color:#10b981;">0</span>
+          </div>
+        </div>
+        <div class="clock-arena-wrap">
+          <div class="clock-display-card">
+            <svg id="analog-clock-svg" viewBox="0 0 300 300"></svg>
+            <div style="font-weight:800; font-size:1.1rem; margin-top:12px; color:#fff;">Wie spät ist es?</div>
+          </div>
+          <div class="quiz-options-col">
+            <div id="clock-choices" style="display:flex; flex-direction:column; gap:10px;"></div>
+            <div id="clock-feedback"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- GAME 4: SPEED QUIZ -->
+      <div id="game-quiz-arena" class="game-arena">
+        <div class="speed-quiz-box">
+          <div class="quiz-top-info">
+            <span id="quiz-num">Soru 1 / 10</span>
+            <div style="display:flex; gap:14px;">
+              <span>Seri: <strong id="quiz-streak-val" style="color:#f59e0b;">x1</strong></span>
+              <span>Puan: <strong id="quiz-score-val" style="color:#10b981;">0</strong></span>
+            </div>
+          </div>
+          <div class="quiz-timer-track">
+            <div id="quiz-timer-bar"></div>
+          </div>
+          <div class="quiz-question" id="quiz-question-text">Soru yükleniyor...</div>
+          <div class="quiz-grid-2x2" id="quiz-options-grid"></div>
+        </div>
+      </div>
+    </div>
+
+
+    <!-- ====================================================
+         MODULE 4: SMARTBOARD CLASSROOM TOOLS
+         ==================================================== -->
+    <div id="tools-module" class="module-view">
+      <!-- 1. TIMER -->
+      <div class="tool-panel">
+        <div class="tool-panel-title">⏱️ Büyük Sınıf Sayacı</div>
+        <div class="timer-ring-wrap">
+          <svg class="timer-ring-svg" viewBox="0 0 200 200">
+            <circle class="timer-ring-bg" cx="100" cy="100" r="82"></circle>
+            <circle class="timer-ring-val" id="timer-ring-progress" cx="100" cy="100" r="82"></circle>
+          </svg>
+          <div class="timer-time-text" id="timer-time-text">02:00</div>
+        </div>
+        <div class="timer-presets">
+          <button class="timer-pill" onclick="classroomTools.setTimerPreset(30)">30 sn</button>
+          <button class="timer-pill" onclick="classroomTools.setTimerPreset(60)">1 dk</button>
+          <button class="timer-pill" onclick="classroomTools.setTimerPreset(120)">2 dk</button>
+          <button class="timer-pill" onclick="classroomTools.setTimerPreset(180)">3 dk</button>
+          <button class="timer-pill" onclick="classroomTools.setTimerPreset(300)">5 dk</button>
+        </div>
+        <div style="display:flex; gap:10px;">
+          <button class="btn btn-primary" id="timer-start-btn" onclick="classroomTools.toggleTimer()">Başlat</button>
+          <button class="btn" onclick="classroomTools.resetTimer()">Sıfırla</button>
+        </div>
+      </div>
+
+      <!-- 2. STUDENT SELECTOR -->
+      <div class="tool-panel">
+        <div class="tool-panel-title">🎲 Şanslı Öğrenci Kurası</div>
+        <div class="student-result-box" id="student-result-name">
+          Kura Çekmeye Hazır!
+        </div>
+        <button class="btn btn-primary" style="width:100%; justify-content:center; padding:10px;" onclick="classroomTools.pickRandomStudent()">
+          🎯 Rastgele Öğrenci Seç
+        </button>
+        <div class="student-input-wrap">
+          <label style="font-size:0.75rem; color:var(--text-muted); font-weight:600; display:block; margin-bottom:4px;">
+            Öğrenci Listesi (Her satıra bir isim veya numara):
+          </label>
+          <textarea id="student-names-input"></textarea>
+        </div>
+      </div>
+
+      <!-- 3. SCOREBOARD -->
+      <div class="tool-panel">
+        <div class="tool-panel-title">🏆 Takım Skor Tablosu</div>
+        <div class="scoreboard-wrap">
+          <div class="team-card team1">
+            <span class="team-title" style="color:#ef4444;">Kırmızı Takım</span>
+            <span class="team-score" id="team1-score">0</span>
+            <div class="score-btns">
+              <button class="score-btn" onclick="classroomTools.changeScore(1, 1)">+1</button>
+              <button class="score-btn" onclick="classroomTools.changeScore(1, 5)">+5</button>
+              <button class="score-btn" onclick="classroomTools.changeScore(1, -1)">-1</button>
+            </div>
+          </div>
+          <div class="team-card team2">
+            <span class="team-title" style="color:#3b82f6;">Mavi Takım</span>
+            <span class="team-score" id="team2-score">0</span>
+            <div class="score-btns">
+              <button class="score-btn" onclick="classroomTools.changeScore(2, 1)">+1</button>
+              <button class="score-btn" onclick="classroomTools.changeScore(2, 5)">+5</button>
+              <button class="score-btn" onclick="classroomTools.changeScore(2, -1)">-1</button>
+            </div>
+          </div>
+        </div>
+        <button class="btn" style="margin-top:auto;" onclick="classroomTools.resetScoreboard()">Skorları Sıfırla</button>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- MODAL: ALL AUDIO TRACKS -->
+  <div class="modal-overlay" id="tracks-modal" onclick="toggleTracksModal()">
+    <div class="modal-card" onclick="event.stopPropagation()">
+      <div class="modal-header">
+        <div style="display:flex; align-items:center; gap:8px;">
+          <span style="font-size:1.3rem;">🎧</span>
+          <h3 style="font-size:1.15rem; font-weight:800; color:#fff;">Tüm Dinleme Metinleri (Tracks 01-15)</h3>
+        </div>
+        <button class="btn" onclick="toggleTracksModal()" style="padding:4px 8px;">✕</button>
+      </div>
+      <div class="tracks-list" id="tracks-list-container">
+        <!-- Rendered by JS -->
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: KEYBOARD SHORTCUTS -->
+  <div class="modal-overlay" id="shortcuts-modal" onclick="toggleShortcutsModal()">
+    <div class="modal-card" style="max-width: 480px;" onclick="event.stopPropagation()">
+      <div class="modal-header">
+        <div style="display:flex; align-items:center; gap:8px;">
+          <span style="font-size:1.3rem;">⌨️</span>
+          <h3 style="font-size:1.15rem; font-weight:800; color:#fff;">Klavye & Tahta Kısayolları</h3>
+        </div>
+        <button class="btn" onclick="toggleShortcutsModal()" style="padding:4px 8px;">✕</button>
+      </div>
+      <div class="shortcuts-grid">
+        <div class="sc-item"><kbd>Space</kbd> veya <kbd>C</kbd><span>Cevapları Göster / Gizle</span></div>
+        <div class="sc-item"><kbd>→</kbd> / <kbd>←</kbd><span>Sonraki / Önceki Sayfa</span></div>
+        <div class="sc-item"><kbd>P</kbd><span>Çizim Kalemini Aç / Kapat</span></div>
+        <div class="sc-item"><kbd>D</kbd><span>Tek / Çift Sayfa Görünümü</span></div>
+        <div class="sc-item"><kbd>F</kbd><span>Tam Ekran Modu</span></div>
+        <div class="sc-item"><kbd>1</kbd><span>📖 Kitap Sayfaları Modülü</span></div>
+        <div class="sc-item"><kbd>2</kbd><span>📚 Sesli Sözlük Modülü</span></div>
+        <div class="sc-item"><kbd>3</kbd><span>🎮 Oyun Merkezi Modülü</span></div>
+        <div class="sc-item"><kbd>4</kbd><span>⏱️ Akıllı Tahta Araçları</span></div>
+        <div class="sc-item"><kbd>H</kbd><span>Kısayol Bilgi Penceresi</span></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: VICTORY CELEBRATION -->
+  <div class="modal-overlay" id="game-victory-modal" onclick="gameHub.closeVictoryModal()">
+    <div class="victory-card" onclick="event.stopPropagation()">
+      <div class="victory-icon">🏆</div>
+      <div class="victory-title" id="victory-title">Tebrikler!</div>
+      <div class="victory-sub" id="victory-sub">Harika bir başarı!</div>
+      <button class="btn btn-primary" onclick="gameHub.closeVictoryModal()" style="padding:10px 24px;">Harika!</button>
+    </div>
+  </div>
+
+  <!-- AUDIO ELEMENT -->
+  <audio id="html-audio"></audio>
+
+  <!-- JAVASCRIPT MODULES -->
+  <script src="js/dictionary_data.js"></script>
+  <script src="js/audio_engine.js"></script>
+  <script src="js/confetti.js"></script>
+  <script src="js/dictionary.js"></script>
+  <script src="js/games.js"></script>
+  <script src="js/tools.js"></script>
+
+  <!-- MAIN APP CONTROLLER -->
+  <script>
+    const TOTAL_PAGES = 42;
+    let currentPage = 1;
+    let showAnswers = false;
+    let zoomLevel = 1.0;
+    let isDoublePage = false;
+
+    // Pages that have exercises and answer overlays
+    const EXERCISE_PAGES = new Set([
+      13, 14, 15, 17, 18, 19, 21, 22,
+      27, 28, 29, 31, 32, 34, 35, 36, 37, 38, 40
+    ]);
+
+    // Audio tracks mapping
+    const PAGE_AUDIO = {
+      11: [{ track: 1, file: 'track-01.mp3', top: '18%', left: '78%' }],
+      12: [{ track: 2, file: 'track-02.mp3', top: '15%', left: '78%' }],
+      13: [{ track: 3, file: 'track-03.mp3', top: '10%', left: '78%' }],
+      15: [{ track: 4, file: 'track-04.mp3', top: '10%', left: '78%' }],
+      16: [{ track: 5, file: 'track-05.mp3', top: '14%', left: '78%' }],
+      20: [{ track: 6, file: 'track-06.mp3', top: '14%', left: '78%' }],
+      23: [{ track: 7, file: 'track-07.mp3', top: '10%', left: '78%' }],
+      27: [
+        { track: 8, file: 'track-08.mp3', top: '21%', left: '78%' },
+        { track: 9, file: 'track-09.mp3', top: '68%', left: '78%' }
+      ],
+      32: [{ track: 10, file: 'track-10.mp3', top: '61%', left: '78%' }],
+      33: [{ track: 11, file: 'track-11.mp3', top: '18%', left: '78%' }],
+      35: [
+        { track: 12, file: 'track-12.mp3', top: '11%', left: '78%' },
+        { track: 13, file: 'track-13.mp3', top: '36%', left: '78%' }
+      ],
+      36: [{ track: 14, file: 'track-14.mp3', top: '21%', left: '78%' }],
+      37: [{ track: 15, file: 'track-15.mp3', top: '11%', left: '78%' }]
+    };
+
+    // Full tracks listing for modal
+    const ALL_TRACKS = [
+      { track: 1, file: 'track-01.mp3', page: 11, unit: 1, title: 'Lektion 1: Meine Hobbys (Hannes & Leonie)' },
+      { track: 2, file: 'track-02.mp3', page: 12, unit: 1, title: 'Lektion 1: Was machst du gern?' },
+      { track: 3, file: 'track-03.mp3', page: 13, unit: 1, title: 'Lektion 1: Hobbys zuordnen' },
+      { track: 4, file: 'track-04.mp3', page: 15, unit: 1, title: 'Lektion 1: Interview & Dialoge' },
+      { track: 5, file: 'track-05.mp3', page: 16, unit: 1, title: 'Lektion 1: Mein Lieblingstier & Reiten' },
+      { track: 6, file: 'track-06.mp3', page: 20, unit: 1, title: 'Lektion 1: Aussprache & Das Lied' },
+      { track: 7, file: 'track-07.mp3', page: 23, unit: 1, title: 'Lektion 1: Selbstevaluation (Değerlendirme)' },
+      { track: 8, file: 'track-08.mp3', page: 27, unit: 2, title: 'Lektion 2: Mein Tag (Der Morgen & Aufstehen)' },
+      { track: 9, file: 'track-09.mp3', page: 27, unit: 2, title: 'Lektion 2: Wie spät ist es? (Saatler)' },
+      { track: 10, file: 'track-10.mp3', page: 32, unit: 2, title: 'Lektion 2: Tagesablauf & Zeiten' },
+      { track: 11, file: 'track-11.mp3', page: 33, unit: 2, title: 'Lektion 2: Schule & Stundenplan' },
+      { track: 12, file: 'track-12.mp3', page: 35, unit: 2, title: 'Lektion 2: Wann gehst du zur Schule?' },
+      { track: 13, file: 'track-13.mp3', page: 35, unit: 2, title: 'Lektion 2: Aktivitäten am Nachmittag' },
+      { track: 14, file: 'track-14.mp3', page: 36, unit: 2, title: 'Lektion 2: Das Lied: Mein Schultag' },
+      { track: 15, file: 'track-15.mp3', page: 37, unit: 2, title: 'Lektion 2: Selbstevaluation (Değerlendirme)' }
+    ];
+
+    // DOM Elements
+    const pageStage = document.getElementById('page-stage');
+    const pageContainer1 = document.getElementById('page-container-1');
+    const pageContainer2 = document.getElementById('page-container-2');
+    const pageImg1 = document.getElementById('page-img-1');
+    const pageImg2 = document.getElementById('page-img-2');
+    const hotspotsLayer1 = document.getElementById('hotspots-layer-1');
+    const hotspotsLayer2 = document.getElementById('hotspots-layer-2');
+    const pageNumInput = document.getElementById('page-num-input');
+    const answerToggleBtn = document.getElementById('answer-toggle-btn');
+    const answerBtnText = document.getElementById('answer-btn-text');
+    const unitSelect = document.getElementById('unit-select');
+    const thumbDrawer = document.getElementById('thumb-drawer');
+    const doublePageBtn = document.getElementById('double-page-btn');
+
+    // Canvases
+    const canvas1 = document.getElementById('drawing-canvas-1');
+    const canvas2 = document.getElementById('drawing-canvas-2');
+    const ctx1 = canvas1.getContext('2d');
+    const ctx2 = canvas2.getContext('2d');
+
+    // Audio Elements
+    const htmlAudio = document.getElementById('html-audio');
+    const audioPlayerBar = document.getElementById('audio-player-bar');
+    const audioTrackTitle = document.getElementById('audio-track-title');
+    const playIcon = document.getElementById('play-icon');
+    const audioSeek = document.getElementById('audio-seek');
+    const audioTime = document.getElementById('audio-time');
+
+    // MODULE SWITCHER
+    function switchModule(mod) {
+      sounds.playClick();
+      document.querySelectorAll('.nav-tab-btn').forEach(btn => btn.classList.remove('active'));
+      document.querySelectorAll('.module-view').forEach(view => view.classList.remove('active'));
+
+      document.getElementById(`tab-${mod}`).classList.add('active');
+      const targetView = document.getElementById(`${mod}-module`);
+      targetView.classList.add('active');
+
+      const bookControls = document.getElementById('book-header-controls');
+      bookControls.style.display = (mod === 'book') ? 'flex' : 'none';
+
+      if (mod === 'dict') {
+        dictApp.init();
+      } else if (mod === 'games') {
+        switchGame('memory');
+      } else if (mod === 'tools') {
+        classroomTools.initTimer();
+        classroomTools.initStudentSelector();
+        classroomTools.initScoreboard();
+      }
+    }
+
+    // GAME SWITCHER
+    function switchGame(game) {
+      sounds.playClick();
+      document.querySelectorAll('.game-tab-btn').forEach(b => b.classList.remove('active'));
+      document.querySelectorAll('.game-arena').forEach(a => a.classList.remove('active'));
+
+      const tabBtn = document.getElementById('gametab-' + game);
+      if (tabBtn) tabBtn.classList.add('active');
+
+      const arena = document.getElementById(`game-${game}-arena`);
+      if (arena) arena.classList.add('active');
+
+      if (game === 'memory') gameHub.initMemoryGame(0);
+      else if (game === 'wheel') gameHub.initWheelGame();
+      else if (game === 'clock') gameHub.initClockGame();
+      else if (game === 'quiz') gameHub.initSpeedQuiz();
+    }
+
+    // INIT ON LOAD
+    window.addEventListener('DOMContentLoaded', () => {
+      initThumbnails();
+      initCanvases();
+      initTracksModal();
+      loadPage(1);
+    });
+
+    function getPaddedNum(num) {
+      return String(num).padStart(3, '0');
+    }
+
+    function loadPage(page) {
+      currentPage = Math.max(1, Math.min(TOTAL_PAGES, parseInt(page)));
+      pageNumInput.value = currentPage;
+
+      // Update Unit selector
+      if (currentPage < 9) unitSelect.value = "1";
+      else if (currentPage < 25) unitSelect.value = "9";
+      else unitSelect.value = "25";
+
+      if (!isDoublePage || currentPage === 1) {
+        // SINGLE PAGE VIEW
+        pageContainer2.style.display = 'none';
+
+        const hasExercise = EXERCISE_PAGES.has(currentPage);
+        updateAnswerButton(hasExercise);
+
+        const pad1 = getPaddedNum(currentPage);
+        const folder1 = (showAnswers && hasExercise) ? 'sayfalar_cevapli' : 'sayfalar - Kopya';
+        pageImg1.src = `./${encodeURIComponent(folder1)}/${pad1}.jpg`;
+
+        updatePageHotspots(currentPage, hotspotsLayer1);
+        hotspotsLayer2.innerHTML = '';
+      } else {
+        // DOUBLE PAGE VIEW
+        const leftPage = (currentPage % 2 === 0) ? currentPage : currentPage - 1;
+        const rightPage = leftPage + 1;
+
+        pageContainer2.style.display = 'block';
+
+        // Check if either page has an exercise
+        const hasEx1 = EXERCISE_PAGES.has(leftPage);
+        const hasEx2 = (rightPage <= TOTAL_PAGES) && EXERCISE_PAGES.has(rightPage);
+        updateAnswerButton(hasEx1 || hasEx2);
+
+        // Page 1 (Left)
+        const pad1 = getPaddedNum(leftPage);
+        const folder1 = (showAnswers && hasEx1) ? 'sayfalar_cevapli' : 'sayfalar - Kopya';
+        pageImg1.src = `./${encodeURIComponent(folder1)}/${pad1}.jpg`;
+        updatePageHotspots(leftPage, hotspotsLayer1);
+
+        // Page 2 (Right)
+        if (rightPage <= TOTAL_PAGES) {
+          const pad2 = getPaddedNum(rightPage);
+          const folder2 = (showAnswers && hasEx2) ? 'sayfalar_cevapli' : 'sayfalar - Kopya';
+          pageImg2.src = `./${encodeURIComponent(folder2)}/${pad2}.jpg`;
+          updatePageHotspots(rightPage, hotspotsLayer2);
+        } else {
+          pageContainer2.style.display = 'none';
+          hotspotsLayer2.innerHTML = '';
+        }
+      }
+
+      // Clear drawing on page change
+      clearCanvas();
+
+      // Update thumbnail active
+      updateThumbnailsActive();
+    }
+
+    function updateAnswerButton(hasExercise) {
+      if (!hasExercise) {
+        answerToggleBtn.classList.add('disabled');
+        answerBtnText.textContent = "Etkinlik Yok";
+        showAnswers = false;
+        answerToggleBtn.classList.remove('active');
+      } else {
+        answerToggleBtn.classList.remove('disabled');
+        answerBtnText.textContent = showAnswers ? "Cevapları Gizle" : "Cevapları Göster";
+        if (showAnswers) answerToggleBtn.classList.add('active');
+        else answerToggleBtn.classList.remove('active');
+      }
+    }
+
+    function toggleDoublePage() {
+      sounds.playClick();
+      isDoublePage = !isDoublePage;
+      doublePageBtn.innerHTML = isDoublePage ? '<span>📄 Tek Sayfa</span>' : '<span>📖 Çift Sayfa</span>';
+      loadPage(currentPage);
+    }
+
+    function toggleAnswers() {
+      sounds.playClick();
+      showAnswers = !showAnswers;
+      loadPage(currentPage);
+    }
+
+    function prevPage() {
+      const step = (isDoublePage && currentPage > 2) ? 2 : 1;
+      if (currentPage > 1) {
+        sounds.playClick();
+        loadPage(currentPage - step);
+      }
+    }
+
+    function nextPage() {
+      const step = (isDoublePage && currentPage > 1) ? 2 : 1;
+      if (currentPage < TOTAL_PAGES) {
+        sounds.playClick();
+        loadPage(currentPage + step);
+      }
+    }
+
+    function goToPage(val) {
+      const p = parseInt(val);
+      if (p >= 1 && p <= TOTAL_PAGES) loadPage(p);
+      else pageNumInput.value = currentPage;
+    }
+
+    function jumpToUnit(val) {
+      sounds.playClick();
+      loadPage(parseInt(val));
+    }
+
+    // AUDIO HOTSPOTS
+    function updatePageHotspots(page, layer) {
+      layer.innerHTML = '';
+      const audios = PAGE_AUDIO[page];
+      if (!audios) return;
+
+      audios.forEach(item => {
+        const hs = document.createElement('div');
+        hs.className = 'audio-hotspot';
+        hs.style.top = item.top;
+        hs.style.left = item.left;
+        hs.innerHTML = `
+          <svg viewBox="0 0 24 24"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon><path d="M19.07 4.93a10 10 0 0 1 0 14.14M15.54 8.46a5 5 0 0 1 0 7.07"></path></svg>
+          <span>Track ${item.track}</span>
+        `;
+        hs.onclick = () => playAudio(item.track, item.file);
+        layer.appendChild(hs);
+      });
+    }
+
+    function playAudio(trackNum, fileName) {
+      const path = `./${encodeURIComponent('ses - Kopya')}/${fileName}`;
+      htmlAudio.src = path;
+      audioTrackTitle.textContent = `Track ${trackNum}`;
+      audioPlayerBar.classList.add('active');
+      htmlAudio.play();
+      updatePlayIcon(true);
+    }
+
+    function toggleAudioPlay() {
+      if (htmlAudio.paused) {
+        htmlAudio.play();
+        updatePlayIcon(true);
+      } else {
+        htmlAudio.pause();
+        updatePlayIcon(false);
+      }
+    }
+
+    function updatePlayIcon(isPlaying) {
+      if (isPlaying) {
+        playIcon.innerHTML = '<rect x="6" y="4" width="4" height="16"></rect><rect x="14" y="4" width="4" height="16"></rect>';
+      } else {
+        playIcon.innerHTML = '<polygon points="5 3 19 12 5 21 5 3"></polygon>';
+      }
+    }
+
+    htmlAudio.addEventListener('timeupdate', () => {
+      if (!isNaN(htmlAudio.duration)) {
+        const pct = (htmlAudio.currentTime / htmlAudio.duration) * 100;
+        audioSeek.value = pct;
+        const mins = Math.floor(htmlAudio.currentTime / 60);
+        const secs = Math.floor(htmlAudio.currentTime % 60).toString().padStart(2, '0');
+        audioTime.textContent = `${mins}:${secs}`;
+      }
+    });
+
+    htmlAudio.addEventListener('ended', () => {
+      updatePlayIcon(false);
+    });
+
+    function seekAudio(val) {
+      if (!isNaN(htmlAudio.duration)) {
+        htmlAudio.currentTime = (val / 100) * htmlAudio.duration;
+      }
+    }
+
+    function closeAudioPlayer() {
+      htmlAudio.pause();
+      audioPlayerBar.classList.remove('active');
+    }
+
+    // MODAL: TRACKS LIST
+    function initTracksModal() {
+      const container = document.getElementById('tracks-list-container');
+      if (!container) return;
+
+      container.innerHTML = ALL_TRACKS.map(t => `
+        <div class="track-row">
+          <div class="track-info">
+            <div class="track-name">Track ${t.track < 10 ? '0' + t.track : t.track} - ${t.title}</div>
+            <div class="track-meta">Ünite ${t.unit} • Sayfa ${t.page}</div>
+          </div>
+          <div style="display:flex; gap:8px;">
+            <button class="btn btn-primary" onclick="playAudio(${t.track}, '${t.file}'); toggleTracksModal();">
+              ▶ Dinle
+            </button>
+            <button class="btn" onclick="loadPage(${t.page}); toggleTracksModal();">
+              📄 Sayfaya Git
+            </button>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function toggleTracksModal() {
+      sounds.playClick();
+      document.getElementById('tracks-modal').classList.toggle('active');
+    }
+
+    function toggleShortcutsModal() {
+      sounds.playClick();
+      document.getElementById('shortcuts-modal').classList.toggle('active');
+    }
+
+    // THUMBNAILS
+    function initThumbnails() {
+      thumbDrawer.innerHTML = '';
+      for (let i = 1; i <= TOTAL_PAGES; i++) {
+        const pad = getPaddedNum(i);
+        const card = document.createElement('div');
+        card.className = 'thumb-card';
+        card.id = `thumb-${i}`;
+        card.innerHTML = `
+          <img src="./${encodeURIComponent('sayfalar - Kopya')}/${pad}.jpg" loading="lazy">
+          <span>${i}</span>
+        `;
+        card.onclick = () => {
+          loadPage(i);
+          toggleThumbnails();
+        };
+        thumbDrawer.appendChild(card);
+      }
+    }
+
+    function updateThumbnailsActive() {
+      document.querySelectorAll('.thumb-card').forEach(c => c.classList.remove('active'));
+      const activeCard = document.getElementById(`thumb-${currentPage}`);
+      if (activeCard) {
+        activeCard.classList.add('active');
+        activeCard.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
+      }
+    }
+
+    function toggleThumbnails() {
+      sounds.playClick();
+      thumbDrawer.classList.toggle('active');
+    }
+
+    // ZOOM & PAN
+    function zoomIn() {
+      zoomLevel = Math.min(2.5, zoomLevel + 0.2);
+      applyZoom();
+    }
+
+    function zoomOut() {
+      zoomLevel = Math.max(0.7, zoomLevel - 0.2);
+      applyZoom();
+    }
+
+    function resetZoom() {
+      zoomLevel = 1.0;
+      applyZoom();
+    }
+
+    function applyZoom() {
+      pageStage.style.transform = `scale(${zoomLevel})`;
+      document.getElementById('zoom-val').textContent = `${Math.round(zoomLevel * 100)}%`;
+    }
+
+    // FULLSCREEN
+    function toggleFullscreen() {
+      sounds.playClick();
+      if (!document.fullscreenElement) {
+        document.documentElement.requestFullscreen();
+      } else {
+        if (document.exitFullscreen) document.exitFullscreen();
+      }
+    }
+
+    // DRAWING & SMARTBOARD CANVASES
+    let isDrawing = false;
+    let penActive = false;
+    let penColor = '#dc2626';
+    let penWidth = 3;
+    let activeCanvas = canvas1;
+    let activeCtx = ctx1;
+
+    function initCanvases() {
+      function resize() {
+        [canvas1, canvas2].forEach((cvs, idx) => {
+          const container = idx === 0 ? pageContainer1 : pageContainer2;
+          const rect = container.getBoundingClientRect();
+          if (rect.width > 0 && rect.height > 0) {
+            cvs.width = rect.width;
+            cvs.height = rect.height;
+          }
+        });
+      }
+      window.addEventListener('resize', resize);
+      pageImg1.onload = resize;
+      pageImg2.onload = resize;
+
+      [canvas1, canvas2].forEach(cvs => {
+        cvs.addEventListener('mousedown', (e) => startDraw(e, cvs));
+        cvs.addEventListener('mousemove', (e) => drawLine(e, cvs));
+        cvs.addEventListener('mouseup', endDraw);
+      });
+    }
+
+    function togglePenMode() {
+      sounds.playClick();
+      penActive = !penActive;
+      const label = document.getElementById('pen-btn-label');
+      const btn = document.getElementById('pen-toggle-btn');
+      if (penActive) {
+        canvas1.classList.add('drawing-active');
+        canvas2.classList.add('drawing-active');
+        btn.classList.add('btn-primary');
+        label.textContent = "Çizim Açık";
+      } else {
+        canvas1.classList.remove('drawing-active');
+        canvas2.classList.remove('drawing-active');
+        btn.classList.remove('btn-primary');
+        label.textContent = "Kalem";
+      }
+    }
+
+    function setPenColor(col, width) {
+      sounds.playClick();
+      penColor = col;
+      penWidth = width;
+      document.querySelectorAll('.color-dot').forEach(d => d.classList.remove('active'));
+      event.target.classList.add('active');
+      if (!penActive) togglePenMode();
+    }
+
+    function startDraw(e, cvs) {
+      if (!penActive) return;
+      isDrawing = true;
+      activeCanvas = cvs;
+      activeCtx = cvs.getContext('2d');
+      const rect = cvs.getBoundingClientRect();
+      activeCtx.beginPath();
+      activeCtx.moveTo(e.clientX - rect.left, e.clientY - rect.top);
+    }
+
+    function drawLine(e, cvs) {
+      if (!isDrawing || !penActive || cvs !== activeCanvas) return;
+      const rect = cvs.getBoundingClientRect();
+      activeCtx.strokeStyle = penColor;
+      activeCtx.lineWidth = penWidth;
+      activeCtx.lineCap = 'round';
+      activeCtx.lineJoin = 'round';
+      activeCtx.lineTo(e.clientX - rect.left, e.clientY - rect.top);
+      activeCtx.stroke();
+    }
+
+    function endDraw() {
+      isDrawing = false;
+    }
+
+    function clearCanvas() {
+      sounds.playClick();
+      ctx1.clearRect(0, 0, canvas1.width, canvas1.height);
+      ctx2.clearRect(0, 0, canvas2.width, canvas2.height);
+    }
+
+    // KEYBOARD SHORTCUTS
+    window.addEventListener('keydown', (e) => {
+      if (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA') return;
+      if (e.key === 'ArrowRight' || e.key === 'PageDown') nextPage();
+      if (e.key === 'ArrowLeft' || e.key === 'PageUp') prevPage();
+      if (e.key.toLowerCase() === 'c' || e.code === 'Space') {
+        toggleAnswers();
+        e.preventDefault();
+      }
+      if (e.key.toLowerCase() === 'p') togglePenMode();
+      if (e.key.toLowerCase() === 'd') toggleDoublePage();
+      if (e.key.toLowerCase() === 'f') toggleFullscreen();
+      if (e.key.toLowerCase() === 'h') toggleShortcutsModal();
+      if (e.key === '1') switchModule('book');
+      if (e.key === '2') switchModule('dict');
+      if (e.key === '3') switchModule('games');
+      if (e.key === '4') switchModule('tools');
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,9 @@
+# Vercel Deployment Ignore File
+# Ignore heavy source PDFs and dev scripts
+kitap pdf - Kopya
+cevap anahtarları
+kitap kapakları
+*.py
+*.bat
+scratch
+.git

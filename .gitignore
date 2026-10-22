@@ -1,0 +1,9 @@
+# Git ignore for Almanca Z-Kitap web application
+kitap pdf - Kopya
+cevap anahtarları
+kitap kapakları
+*.py
+*.bat
+scratch
+.DS_Store
+Thumbs.db
