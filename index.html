@@ -748,6 +748,13 @@
       transform: scale(1.1);
     }
 
+    .speaker-btn.speaking-pulse {
+      background: #2563eb !important;
+      color: #fff !important;
+      transform: scale(1.2) !important;
+      box-shadow: 0 0 14px rgba(37, 99, 235, 0.8) !important;
+    }
+
     .dict-turkish {
       font-size: 0.98rem;
       font-weight: 600;
@@ -2178,6 +2185,9 @@
       initCanvases();
       initTracksModal();
       loadPage(1);
+      if (typeof dictApp !== 'undefined') {
+        dictApp.init();
+      }
     });
 
     function getPaddedNum(num) {

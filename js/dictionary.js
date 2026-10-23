@@ -1,4 +1,123 @@
+// ====================================================
 // Sözlük & Flaş Kart Modülü (Interactive Dictionary & Flashcards)
+// Web Speech API + Online Fallback German Pronunciation Engine
+// ====================================================
+
+class GermanSpeechSynthesizer {
+  constructor() {
+    this.voices = [];
+    this.audioFallback = new Audio();
+    this.initVoices();
+  }
+
+  initVoices() {
+    if (!('speechSynthesis' in window)) return;
+    const update = () => {
+      try {
+        const allVoices = window.speechSynthesis.getVoices();
+        this.voices = allVoices.filter(v =>
+          v.lang.toLowerCase().startsWith('de') ||
+          v.lang.toLowerCase().includes('de-de') ||
+          v.name.toLowerCase().includes('german') ||
+          v.name.toLowerCase().includes('deutsch')
+        );
+      } catch (e) {
+        console.warn('Voice update error:', e);
+      }
+    };
+    update();
+    if (window.speechSynthesis.onvoiceschanged !== undefined) {
+      window.speechSynthesis.onvoiceschanged = update;
+    }
+  }
+
+  speak(text, triggerBtn = null) {
+    if (!text) return;
+
+    // Clean text for pronunciation (remove slashes, brackets)
+    const clean = text
+      .replace(/[\/\(\)]/g, ' ')
+      .replace(/\s+/g, ' ')
+      .trim();
+
+    // Visual pulse feedback on button
+    const btn = triggerBtn || (typeof event !== 'undefined' && event ? event.currentTarget : null);
+    if (btn && btn.classList) {
+      btn.classList.add('speaking-pulse');
+      setTimeout(() => btn.classList.remove('speaking-pulse'), 1000);
+    }
+
+    // 1. Web Speech API
+    if ('speechSynthesis' in window) {
+      try {
+        window.speechSynthesis.cancel();
+        if (window.speechSynthesis.paused) {
+          window.speechSynthesis.resume();
+        }
+
+        const utter = new SpeechSynthesisUtterance(clean);
+        utter.lang = 'de-DE';
+        utter.rate = 0.88; // Clear, pedagogical pace
+        utter.pitch = 1.0;
+
+        if (!this.voices.length) {
+          this.initVoices();
+        }
+
+        if (this.voices.length > 0) {
+          const preferred = this.voices.find(v =>
+            v.name.includes('Natural') ||
+            v.name.includes('Google') ||
+            v.name.includes('Hedda') ||
+            v.name.includes('Stefan') ||
+            v.name.includes('Katja')
+          ) || this.voices[0];
+          utter.voice = preferred;
+        }
+
+        let started = false;
+        utter.onstart = () => { started = true; };
+        utter.onerror = () => {
+          this.playFallbackAudio(clean);
+        };
+
+        window.speechSynthesis.speak(utter);
+
+        // Fallback watchdog: if speech doesn't trigger within 500ms, use online fallback
+        setTimeout(() => {
+          if (!started && !window.speechSynthesis.speaking) {
+            this.playFallbackAudio(clean);
+          }
+        }, 500);
+
+        return;
+      } catch (err) {
+        console.warn('SpeechSynthesis failed, trying fallback:', err);
+      }
+    }
+
+    // 2. Online German TTS Fallback
+    this.playFallbackAudio(clean);
+  }
+
+  playFallbackAudio(text) {
+    try {
+      this.audioFallback.src = `https://translate.google.com/translate_tts?ie=UTF-8&tl=de&client=tw-ob&q=${encodeURIComponent(text)}`;
+      this.audioFallback.play().catch(e => console.warn('Fallback audio playback error:', e));
+    } catch (e) {
+      console.warn('Fallback audio error:', e);
+    }
+  }
+}
+
+const speechEngine = new GermanSpeechSynthesizer();
+
+function speakGerman(text, btn = null) {
+  speechEngine.speak(text, btn);
+}
+
+window.speechEngine = speechEngine;
+window.speakGerman = speakGerman;
 
 class GermanDictionary {
   constructor() {
@@ -18,6 +137,15 @@ class GermanDictionary {
   init() {
     this.renderCategoryOptions();
     this.applyFilters();
+  }
+
+  speakById(id, e = null) {
+    if (e && e.stopPropagation) e.stopPropagation();
+    const item = VOCABULARY_DATA.find(v => v.id === id);
+    if (item) {
+      const btn = e && e.currentTarget ? e.currentTarget : null;
+      speakGerman(item.german, btn);
+    }
   }
 
   renderCategoryOptions() {
@@ -63,7 +191,7 @@ class GermanDictionary {
   }
 
   setUnitFilter(unit) {
-    sounds.playClick();
+    if (typeof sounds !== 'undefined') sounds.playClick();
     this.currentFilterUnit = parseInt(unit);
     document.querySelectorAll('.dict-unit-pill').forEach(pill => {
       pill.classList.toggle('active', parseInt(pill.dataset.unit) === this.currentFilterUnit);
@@ -82,7 +210,7 @@ class GermanDictionary {
   }
 
   setViewMode(mode) {
-    sounds.playClick();
+    if (typeof sounds !== 'undefined') sounds.playClick();
     this.viewMode = mode;
     document.getElementById('dict-mode-list-btn').classList.toggle('active', mode === 'list');
     document.getElementById('dict-mode-flash-btn').classList.toggle('active', mode === 'flashcards');
@@ -103,8 +231,8 @@ class GermanDictionary {
 
     if (this.currentList.length === 0) {
       container.innerHTML = `
-        <div class="dict-empty-state">
-          <p>🔍 Aradığınız kriterlere uygun kelime bulunamadı.</p>
+        <div class="dict-empty-state" style="grid-column: 1 / -1; text-align: center; padding: 40px; color: var(--text-muted);">
+          <p style="font-size: 1.1rem;">🔍 Aradığınız kriterlere uygun kelime bulunamadı.</p>
         </div>
       `;
       return;
@@ -119,7 +247,7 @@ class GermanDictionary {
               ${articleBadge}
               <span class="dict-german">${item.german}</span>
             </div>
-            <button class="speaker-btn" onclick="speakGerman('${item.german}')" title="Dinle">
+            <button class="speaker-btn" onclick="dictApp.speakById(${item.id}, event)" title="Telaffuz Dinle">
               🔊
             </button>
           </div>
@@ -160,23 +288,23 @@ class GermanDictionary {
 
     if (this.flashcardIndex >= this.flashcards.length) {
       // Completed all cards
-      sounds.playFanfare();
-      confetti.fire(120);
+      if (typeof sounds !== 'undefined') sounds.playFanfare();
+      if (typeof confetti !== 'undefined') confetti.fire(120);
       cardEl.classList.remove('is-flipped');
       cardEl.innerHTML = `
         <div class="flashcard-face flashcard-done">
           <h3>🎉 Flaş Kart Çalışması Bitti!</h3>
-          <p>Bildiğin Kelimeler: <strong>${this.knownCount}</strong></p>
-          <p>Tekrar Edilecek: <strong>${this.reviewCount}</strong></p>
+          <p>Bildiğin Kelimeler: <strong style="color:#10b981;">${this.knownCount}</strong></p>
+          <p>Tekrar Edilecek: <strong style="color:#f59e0b;">${this.reviewCount}</strong></p>
           <button class="btn btn-primary" onclick="dictApp.initFlashcards()" style="margin-top: 15px;">Tekrar Başla</button>
         </div>
       `;
-      progressEl.textContent = `${this.flashcards.length} / ${this.flashcards.length}`;
+      if (progressEl) progressEl.textContent = `${this.flashcards.length} / ${this.flashcards.length}`;
       return;
     }
 
     const item = this.flashcards[this.flashcardIndex];
-    progressEl.textContent = `${this.flashcardIndex + 1} / ${this.flashcards.length}`;
+    if (progressEl) progressEl.textContent = `${this.flashcardIndex + 1} / ${this.flashcards.length}`;
 
     // Reset flip
     cardEl.classList.remove('is-flipped');
@@ -188,7 +316,7 @@ class GermanDictionary {
         <span class="badge" style="background:#2563eb;">Almanca</span>
         <div class="flashcard-word">${item.german}</div>
         ${item.article ? `<div class="flashcard-sub">Artikel: <strong style="color:#60a5fa;">${item.article}</strong></div>` : ''}
-        <button class="speaker-btn" style="width: auto; padding: 6px 14px; gap: 6px;" onclick="event.stopPropagation(); speakGerman('${item.german}')">
+        <button class="speaker-btn" style="width: auto; padding: 8px 16px; gap: 8px; border-radius: 20px; font-weight: 600;" onclick="dictApp.speakById(${item.id}, event)">
           🔊 Telaffuz Dinle
         </button>
         <div class="flashcard-hint">Türkçesini görmek için kartı çevir 🔄</div>
@@ -209,7 +337,7 @@ class GermanDictionary {
     `;
 
     cardEl.onclick = () => {
-      sounds.playCardFlip();
+      if (typeof sounds !== 'undefined') sounds.playCardFlip();
       cardEl.classList.toggle('is-flipped');
     };
   }
@@ -217,10 +345,10 @@ class GermanDictionary {
   markFlashcard(known) {
     if (this.flashcardIndex >= this.flashcards.length) return;
     if (known) {
-      sounds.playCorrect();
+      if (typeof sounds !== 'undefined') sounds.playCorrect();
       this.knownCount++;
     } else {
-      sounds.playWrong();
+      if (typeof sounds !== 'undefined') sounds.playWrong();
       this.reviewCount++;
     }
     this.flashcardIndex++;
@@ -229,3 +357,4 @@ class GermanDictionary {
 }
 
 const dictApp = new GermanDictionary();
+window.dictApp = dictApp;
