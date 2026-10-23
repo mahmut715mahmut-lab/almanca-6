@@ -48,8 +48,7 @@ class GermanGameHub {
 
     // Filter vocab by unit
     let pool = VOCABULARY_DATA;
-    if (unit === 1) pool = VOCABULARY_DATA.filter(v => v.unit === 1);
-    else if (unit === 2) pool = VOCABULARY_DATA.filter(v => v.unit === 2);
+    if (unit > 0) pool = VOCABULARY_DATA.filter(v => v.unit === unit);
 
     // Pick 8 random words
     const shuffledPool = [...pool].sort(() => Math.random() - 0.5).slice(0, 8);

@@ -1613,13 +1613,14 @@
         <option value="1">Kapak & Giriş</option>
         <option value="9">Lektion 1: Meine Hobbys (s. 9)</option>
         <option value="25">Lektion 2: Mein Tag (s. 25)</option>
+        <option value="43">Lektion 3: Die Jahreszeiten & Wetter (s. 43)</option>
       </select>
 
       <!-- PAGE INPUT -->
       <div class="page-input-wrap">
         <span>Sayfa</span>
-        <input type="number" id="page-num-input" min="1" max="42" value="1" onchange="goToPage(this.value)">
-        <span style="color: var(--text-muted)">/ 42</span>
+        <input type="number" id="page-num-input" min="1" max="62" value="1" onchange="goToPage(this.value)">
+        <span style="color: var(--text-muted)">/ 62</span>
       </div>
 
       <!-- SHORTCUTS HELP -->
@@ -1749,6 +1750,7 @@
           <div class="dict-unit-pill active" data-unit="0" onclick="dictApp.setUnitFilter(0)">Tüm Üniteler</div>
           <div class="dict-unit-pill" data-unit="1" onclick="dictApp.setUnitFilter(1)">Ünite 1 (Hobbys)</div>
           <div class="dict-unit-pill" data-unit="2" onclick="dictApp.setUnitFilter(2)">Ünite 2 (Mein Tag)</div>
+          <div class="dict-unit-pill" data-unit="3" onclick="dictApp.setUnitFilter(3)">Ünite 3 (Wetter & Kleidung)</div>
 
           <select id="dict-category-filter" class="dict-cat-select" onchange="dictApp.setCategoryFilter(this.value)">
             <option value="all">Tüm Kategoriler</option>
@@ -1818,6 +1820,7 @@
           <div style="display:flex; gap:8px;">
             <button class="btn" onclick="gameHub.initMemoryGame(1)">Ünite 1</button>
             <button class="btn" onclick="gameHub.initMemoryGame(2)">Ünite 2</button>
+            <button class="btn" onclick="gameHub.initMemoryGame(3)">Ünite 3</button>
             <button class="btn btn-primary" onclick="gameHub.initMemoryGame(0)">Yeniden Başlat</button>
           </div>
         </div>
@@ -2023,7 +2026,7 @@
 
   <!-- MAIN APP CONTROLLER -->
   <script>
-    const TOTAL_PAGES = 42;
+    const TOTAL_PAGES = 62;
     let currentPage = 1;
     let showAnswers = false;
     let zoomLevel = 1.0;
@@ -2032,7 +2035,8 @@
     // Pages that have exercises and answer overlays
     const EXERCISE_PAGES = new Set([
       13, 14, 15, 17, 18, 19, 21, 22,
-      27, 28, 29, 31, 32, 34, 35, 36, 37, 38, 40
+      27, 28, 29, 31, 32, 34, 35, 36, 37, 38, 40,
+      45, 46, 48, 49, 50, 51, 52, 53, 55, 56, 57, 58, 59, 60, 61
     ]);
 
     // Audio tracks mapping
@@ -2055,7 +2059,18 @@
         { track: 13, file: 'track-13.mp3', top: '36%', left: '78%' }
       ],
       36: [{ track: 14, file: 'track-14.mp3', top: '21%', left: '78%' }],
-      37: [{ track: 15, file: 'track-15.mp3', top: '11%', left: '78%' }]
+      37: [{ track: 15, file: 'track-15.mp3', top: '11%', left: '78%' }],
+      45: [
+        { track: 16, file: 'track-16.wav', top: '27%', left: '81%' },
+        { track: 17, file: 'track-17.wav', top: '89%', left: '81%' }
+      ],
+      46: [{ track: 18, file: 'track-18.wav', top: '58%', left: '78%' }],
+      47: [{ track: 19, file: 'track-19.wav', top: '33%', left: '81%' }],
+      50: [{ track: 20, file: 'track-20.wav', top: '20%', left: '78%' }],
+      51: [{ track: 21, file: 'track-21.wav', top: '7%', left: '78%' }],
+      52: [{ track: 22, file: 'track-22.wav', top: '45%', left: '81%' }],
+      54: [{ track: 23, file: 'track-23.wav', top: '54%', left: '78%' }],
+      57: [{ track: 24, file: 'track-24.wav', top: '33%', left: '78%' }]
     };
 
     // Full tracks listing for modal
@@ -2074,7 +2089,16 @@
       { track: 12, file: 'track-12.mp3', page: 35, unit: 2, title: 'Lektion 2: Wann gehst du zur Schule?' },
       { track: 13, file: 'track-13.mp3', page: 35, unit: 2, title: 'Lektion 2: Aktivitäten am Nachmittag' },
       { track: 14, file: 'track-14.mp3', page: 36, unit: 2, title: 'Lektion 2: Das Lied: Mein Schultag' },
-      { track: 15, file: 'track-15.mp3', page: 37, unit: 2, title: 'Lektion 2: Selbstevaluation (Değerlendirme)' }
+      { track: 15, file: 'track-15.mp3', page: 37, unit: 2, title: 'Lektion 2: Selbstevaluation (Değerlendirme)' },
+      { track: 16, file: 'track-16.wav', page: 45, unit: 3, title: 'Lektion 3: Geräusche der Jahreszeiten (Nummerieren)' },
+      { track: 17, file: 'track-17.wav', page: 45, unit: 3, title: 'Lektion 3: Die vier Jahreszeiten (Aussprache)' },
+      { track: 18, file: 'track-18.wav', page: 46, unit: 3, title: 'Lektion 3: Die vier Kinder (Das Lied)' },
+      { track: 19, file: 'track-19.wav', page: 47, unit: 3, title: 'Lektion 3: Die Monate im Kalender' },
+      { track: 20, file: 'track-20.wav', page: 50, unit: 3, title: 'Lektion 3: Das Wetter und die Natur' },
+      { track: 21, file: 'track-21.wav', page: 51, unit: 3, title: 'Lektion 3: Wetterausdrücke (Aussprache)' },
+      { track: 22, file: 'track-22.wav', page: 52, unit: 3, title: 'Lektion 3: Wie ist das Wetter? (Hörtext)' },
+      { track: 23, file: 'track-23.wav', page: 54, unit: 3, title: 'Lektion 3: Kleidungsstücke (Aussprache)' },
+      { track: 24, file: 'track-24.wav', page: 57, unit: 3, title: 'Lektion 3: Was brauchen die Kinder? (Hörtext)' }
     ];
 
     // DOM Elements
@@ -2167,7 +2191,8 @@
       // Update Unit selector
       if (currentPage < 9) unitSelect.value = "1";
       else if (currentPage < 25) unitSelect.value = "9";
-      else unitSelect.value = "25";
+      else if (currentPage < 43) unitSelect.value = "25";
+      else unitSelect.value = "43";
 
       if (!isDoublePage || currentPage === 1) {
         // SINGLE PAGE VIEW

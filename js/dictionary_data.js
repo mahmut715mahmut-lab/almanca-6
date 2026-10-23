@@ -695,24 +695,436 @@ const VOCABULARY_DATA = [
     example: "Um wie viel Uhr beginnt der Film?",
     exampleTr: "Film saat kaçta başlıyor?",
     article: ""
+  },
+
+  // --- ÜNİTE 3: DIE JAHRESZEITEN UND DAS WETTER ---
+  {
+    id: 64,
+    unit: 3,
+    german: "die Jahreszeit",
+    plural: "die Jahreszeiten",
+    turkish: "mevsim",
+    category: "Jahreszeiten",
+    example: "Ein Jahr hat vier Jahreszeiten.",
+    exampleTr: "Bir yılda dört mevsim vardır.",
+    article: "die"
+  },
+  {
+    id: 65,
+    unit: 3,
+    german: "der Frühling",
+    plural: "-",
+    turkish: "ilkbahar",
+    category: "Jahreszeiten",
+    example: "Im Frühling blühen die Blumen.",
+    exampleTr: "İlkbaharda çiçekler açar.",
+    article: "der"
+  },
+  {
+    id: 66,
+    unit: 3,
+    german: "der Sommer",
+    plural: "-",
+    turkish: "yaz",
+    category: "Jahreszeiten",
+    example: "Im Sommer ist es sehr warm.",
+    exampleTr: "Yazın hava çok sıcaktır.",
+    article: "der"
+  },
+  {
+    id: 67,
+    unit: 3,
+    german: "der Herbst",
+    plural: "-",
+    turkish: "sonbahar",
+    category: "Jahreszeiten",
+    example: "Der Herbst bringt Wind und Regen.",
+    exampleTr: "Sonbahar rüzgar ve yağmur getirir.",
+    article: "der"
+  },
+  {
+    id: 68,
+    unit: 3,
+    german: "der Winter",
+    plural: "-",
+    turkish: "kış",
+    category: "Jahreszeiten",
+    example: "Im Winter schneit es in Kars.",
+    exampleTr: "Kışın Kars'ta kar yağar.",
+    article: "der"
+  },
+  {
+    id: 69,
+    unit: 3,
+    german: "das Wetter",
+    plural: "-",
+    turkish: "hava",
+    category: "Wetter",
+    example: "Wie ist das Wetter heute?",
+    exampleTr: "Bugün hava nasıl?",
+    article: "das"
+  },
+  {
+    id: 70,
+    unit: 3,
+    german: "die Sonne",
+    plural: "-",
+    turkish: "güneş",
+    category: "Wetter",
+    example: "Die Sonne scheint am Himmel.",
+    exampleTr: "Gökyüzünde güneş parlıyor.",
+    article: "die"
+  },
+  {
+    id: 71,
+    unit: 3,
+    german: "der Regen",
+    plural: "-",
+    turkish: "yağmur",
+    category: "Wetter",
+    example: "Der Frühling bringt Regen.",
+    exampleTr: "İlkbahar yağmur getirir.",
+    article: "der"
+  },
+  {
+    id: 72,
+    unit: 3,
+    german: "der Schnee",
+    plural: "-",
+    turkish: "kar",
+    category: "Wetter",
+    example: "Der Winter bringt viel Schnee.",
+    exampleTr: "Kış çok kar getirir.",
+    article: "der"
+  },
+  {
+    id: 73,
+    unit: 3,
+    german: "der Wind",
+    plural: "die Winde",
+    turkish: "rüzgar",
+    category: "Wetter",
+    example: "Der Wind weht heute stark.",
+    exampleTr: "Rüzgar bugün kuvvetli esiyor.",
+    article: "der"
+  },
+  {
+    id: 74,
+    unit: 3,
+    german: "die Wolke",
+    plural: "die Wolken",
+    turkish: "bulut",
+    category: "Wetter",
+    example: "Am Himmel ist eine weiße Wolke.",
+    exampleTr: "Gökyüzünde beyaz bir bulut var.",
+    article: "die"
+  },
+  {
+    id: 75,
+    unit: 3,
+    german: "der Nebel",
+    plural: "-",
+    turkish: "sis",
+    category: "Wetter",
+    example: "In Trabzon gibt es oft Nebel.",
+    exampleTr: "Trabzon'da sık sık sis olur.",
+    article: "der"
+  },
+  {
+    id: 76,
+    unit: 3,
+    german: "sonnig",
+    plural: "-",
+    turkish: "güneşli",
+    category: "Wetter",
+    example: "Es ist heute sonnig und warm.",
+    exampleTr: "Bugün hava güneşli ve ılık.",
+    article: ""
+  },
+  {
+    id: 77,
+    unit: 3,
+    german: "wolkig",
+    plural: "-",
+    turkish: "bulutlu",
+    category: "Wetter",
+    example: "Der Himmel ist heute wolkig.",
+    exampleTr: "Bugün gökyüzü bulutlu.",
+    article: ""
+  },
+  {
+    id: 78,
+    unit: 3,
+    german: "windig",
+    plural: "-",
+    turkish: "rüzgarlı",
+    category: "Wetter",
+    example: "Im Herbst ist es oft windig.",
+    exampleTr: "Sonbaharda hava genellikle rüzgarlıdır.",
+    article: ""
+  },
+  {
+    id: 79,
+    unit: 3,
+    german: "regnen",
+    plural: "-",
+    turkish: "yağmur yağmak",
+    category: "Verben",
+    example: "Es regnet den ganzen Tag.",
+    exampleTr: "Bütün gün yağmur yağıyor.",
+    article: ""
+  },
+  {
+    id: 80,
+    unit: 3,
+    german: "schneien",
+    plural: "-",
+    turkish: "kar yağmak",
+    category: "Verben",
+    example: "Es schneit im Winter.",
+    exampleTr: "Kışın kar yağıyor.",
+    article: ""
+  },
+  {
+    id: 81,
+    unit: 3,
+    german: "kalt",
+    plural: "-",
+    turkish: "soğuk",
+    category: "Wetter",
+    example: "Das Wetter ist heute sehr kalt.",
+    exampleTr: "Bugün hava çok soğuk.",
+    article: ""
+  },
+  {
+    id: 82,
+    unit: 3,
+    german: "warm",
+    plural: "-",
+    turkish: "ılık / sıcak",
+    category: "Wetter",
+    example: "Im Frühling wird es warm.",
+    exampleTr: "İlkbaharda hava ılıklaşır.",
+    article: ""
+  },
+  {
+    id: 83,
+    unit: 3,
+    german: "heiß",
+    plural: "-",
+    turkish: "çok sıcak",
+    category: "Wetter",
+    example: "In Adana ist es im Sommer sehr heiß.",
+    exampleTr: "Yazın Adana'da hava çok sıcaktır.",
+    article: ""
+  },
+  {
+    id: 84,
+    unit: 3,
+    german: "die Kleidung",
+    plural: "die Kleidungen",
+    turkish: "giysi, kıyafet",
+    category: "Kleidung",
+    example: "Welche Kleidung brauchst du?",
+    exampleTr: "Hangi kıyafete ihtiyacın var?",
+    article: "die"
+  },
+  {
+    id: 85,
+    unit: 3,
+    german: "die Jacke",
+    plural: "die Jacken",
+    turkish: "ceket, mont",
+    category: "Kleidung",
+    example: "Ömer braucht eine Jacke.",
+    exampleTr: "Ömer'in bir cekete ihtiyacı var.",
+    article: "die"
+  },
+  {
+    id: 86,
+    unit: 3,
+    german: "der Anorak",
+    plural: "die Anoraks",
+    turkish: "anorak, kışlık mont",
+    category: "Kleidung",
+    example: "Im Winter trage ich einen Anorak.",
+    exampleTr: "Kışın bir anorak giyerim.",
+    article: "der"
+  },
+  {
+    id: 87,
+    unit: 3,
+    german: "der Pulli",
+    plural: "die Pullis",
+    turkish: "kazak",
+    category: "Kleidung",
+    example: "Ege braucht einen warmen Pulli.",
+    exampleTr: "Ege'nin sıcak bir kazağa ihtiyacı var.",
+    article: "der"
+  },
+  {
+    id: 88,
+    unit: 3,
+    german: "das T-Shirt",
+    plural: "die T-Shirts",
+    turkish: "tişört",
+    category: "Kleidung",
+    example: "Metehan trägt im Sommer ein T-Shirt.",
+    exampleTr: "Metehan yazın bir tişört giyer.",
+    article: "das"
+  },
+  {
+    id: 89,
+    unit: 3,
+    german: "die Hose",
+    plural: "die Hosen",
+    turkish: "pantolon",
+    category: "Kleidung",
+    example: "Ich trage eine blaue Hose.",
+    exampleTr: "Mavi bir pantolon giyiyorum.",
+    article: "die"
+  },
+  {
+    id: 90,
+    unit: 3,
+    german: "das Kleid",
+    plural: "die Kleider",
+    turkish: "elbise",
+    category: "Kleidung",
+    example: "Ezgi braucht ein schönes Kleid.",
+    exampleTr: "Ezgi'nin güzel bir elbiseye ihtiyacı var.",
+    article: "das"
+  },
+  {
+    id: 91,
+    unit: 3,
+    german: "der Rock",
+    plural: "die Röcke",
+    turkish: "etek",
+    category: "Kleidung",
+    example: "Sie trägt einen Rock in der Schule.",
+    exampleTr: "O okulda bir etek giyiyor.",
+    article: "der"
+  },
+  {
+    id: 92,
+    unit: 3,
+    german: "die Mütze",
+    plural: "die Mützen",
+    turkish: "bere, kışlık şapka",
+    category: "Kleidung",
+    example: "Ich brauche eine Mütze gegen die Kälte.",
+    exampleTr: "Soğuğa karşı bir bereye ihtiyacım var.",
+    article: "die"
+  },
+  {
+    id: 93,
+    unit: 3,
+    german: "der Schal",
+    plural: "die Schals",
+    turkish: "atkı",
+    category: "Kleidung",
+    example: "Sabine braucht einen Schal.",
+    exampleTr: "Sabine'in bir atkıya ihtiyacı var.",
+    article: "der"
+  },
+  {
+    id: 94,
+    unit: 3,
+    german: "die Handschuhe",
+    plural: "die Handschuhe",
+    turkish: "eldiven",
+    category: "Kleidung",
+    example: "Im Schnee trage ich Handschuhe.",
+    exampleTr: "Karda eldiven takarım.",
+    article: "die"
+  },
+  {
+    id: 95,
+    unit: 3,
+    german: "die Stiefel",
+    plural: "die Stiefel",
+    turkish: "çizme, bot",
+    category: "Kleidung",
+    example: "Im Winter brauche ich feste Stiefel.",
+    exampleTr: "Kışın sağlam çizmeler lazım.",
+    article: "die"
+  },
+  {
+    id: 96,
+    unit: 3,
+    german: "die Sandalen",
+    plural: "die Sandalen",
+    turkish: "sandalet",
+    category: "Kleidung",
+    example: "Im Sommer trage ich Sandalen.",
+    exampleTr: "Yazın sandalet giyerim.",
+    article: "die"
+  },
+  {
+    id: 97,
+    unit: 3,
+    german: "der Regenschirm",
+    plural: "die Regenschirme",
+    turkish: "şemsiye",
+    category: "Kleidung",
+    example: "İpek braucht einen Regenschirm.",
+    exampleTr: "İpek'in bir şemsiyeye ihtiyacı var.",
+    article: "der"
+  },
+  {
+    id: 98,
+    unit: 3,
+    german: "die Sonnenbrille",
+    plural: "die Sonnenbrillen",
+    turkish: "güneş gözlüğü",
+    category: "Kleidung",
+    example: "Die Sonne scheint, nimm die Sonnenbrille!",
+    exampleTr: "Güneş parlıyor, güneş gözlüğünü al!",
+    article: "die"
+  },
+  {
+    id: 99,
+    unit: 3,
+    german: "der Hut",
+    plural: "die Hüte",
+    turkish: "şapka",
+    category: "Kleidung",
+    example: "Metehan trägt im Sommer einen Hut.",
+    exampleTr: "Metehan yazın bir şapka takar.",
+    article: "der"
+  },
+  {
+    id: 100,
+    unit: 3,
+    german: "brauchen",
+    plural: "-",
+    turkish: "ihtiyacı olmak",
+    category: "Verben",
+    example: "Was brauchst du im Winter?",
+    exampleTr: "Kışın neye ihtiyacın var?",
+    article: ""
+  },
+  {
+    id: 101,
+    unit: 3,
+    german: "anziehen",
+    plural: "-",
+    turkish: "üstüne giymek",
+    category: "Verben",
+    example: "Ich ziehe einen warmen Anorak an.",
+    exampleTr: "Sıcak bir anorak giyiyorum.",
+    article: ""
+  },
+  {
+    id: 102,
+    unit: 3,
+    german: "tragen",
+    plural: "-",
+    turkish: "giymek, taşımak",
+    category: "Verben",
+    example: "Aleyna trägt im Winter eine Mütze.",
+    exampleTr: "Aleyna kışın bir bere takar.",
+    article: ""
   }
 ];
-
-// Pronunciation Helper using SpeechSynthesis
-function speakGerman(text, rate = 0.9) {
-  if (!('speechSynthesis' in window)) {
-    console.warn("SpeechSynthesis not supported.");
-    return;
-  }
-  window.speechSynthesis.cancel(); // Stop any pending speech
-  const utterance = new SpeechSynthesisUtterance(text);
-  utterance.lang = 'de-DE';
-  utterance.rate = rate; // slightly slower for language learners
-  
-  // Prefer German voice if installed
-  const voices = window.speechSynthesis.getVoices();
-  const deVoice = voices.find(v => v.lang.startsWith('de') || v.lang === 'de-DE');
-  if (deVoice) utterance.voice = deVoice;
-
-  window.speechSynthesis.speak(utterance);
-}
