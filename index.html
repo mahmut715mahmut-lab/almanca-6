@@ -2202,6 +2202,124 @@
       cursor: not-allowed;
     }
 
+  
+    /* AD BANNER ENHANCEMENTS */
+    .site-card-banner {
+      width: 100%;
+      height: 190px;
+      border-radius: 10px;
+      overflow: hidden;
+      background: #090d16;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      margin-bottom: 6px;
+    }
+
+    .site-card-banner img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: top center;
+      transition: transform 0.35s ease;
+    }
+
+    .promo-site-card:hover .site-card-banner img {
+      transform: scale(1.05);
+    }
+
+    .floating-ad-banner {
+      width: 100%;
+      height: 145px;
+      border-radius: 11px;
+      overflow: hidden;
+      background: #0b0f19;
+      position: relative;
+      cursor: pointer;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      display: block;
+      text-decoration: none;
+    }
+
+    .floating-ad-banner img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: top center;
+      transition: transform 0.3s ease, filter 0.3s ease;
+    }
+
+    .floating-ad-banner:hover img {
+      transform: scale(1.04);
+      filter: brightness(1.05);
+    }
+
+    .ad-banner-overlay {
+      position: absolute;
+      bottom: 8px;
+      right: 8px;
+      pointer-events: none;
+    }
+
+    .ad-visit-pill {
+      background: rgba(15, 23, 42, 0.85);
+      backdrop-filter: blur(8px);
+      color: #fff;
+      font-size: 0.74rem;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 6px;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      box-shadow: 0 4px 10px rgba(0,0,0,0.4);
+    }
+
+    .ad-nav-btn {
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      color: #94a3b8;
+      width: 22px;
+      height: 22px;
+      border-radius: 5px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      font-size: 0.85rem;
+      line-height: 1;
+      padding: 0;
+      transition: all 0.2s;
+    }
+
+    .ad-nav-btn:hover {
+      background: rgba(255, 255, 255, 0.2);
+      color: #fff;
+    }
+
+    .ad-dots-wrap {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      margin-top: 2px;
+    }
+
+    .ad-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.2);
+      cursor: pointer;
+      transition: all 0.25s;
+    }
+
+    .ad-dot.active {
+      width: 18px;
+      border-radius: 4px;
+      background: #3b82f6;
+    }
+
   </style>
 </head>
 <body>
@@ -2675,9 +2793,93 @@
       </div>
 
       <div class="promo-grid">
-        <!-- SITE 1: 6/B KOLAJ PORTALI -->
+        <!-- SITE 1: ORTAOKUL OYUN -->
         <div class="promo-site-card featured">
-          <span class="site-card-badge new">Yeni Yayında</span>
+          <span class="site-card-badge new">Popüler Oyun</span>
+          <div class="site-card-banner">
+            <img src="./reklam%20fotolar/ortaokul%20oyun.png" alt="Ortaokul Oyun Portalı" loading="lazy">
+          </div>
+          <div class="site-icon-title">
+            <div class="site-avatar" style="background: linear-gradient(135deg, #10b981, #059669);">
+              🎮
+            </div>
+            <div>
+              <div class="site-title">Ortaokul Oyun</div>
+              <div class="site-category">Eğlenceli & Zeka Geliştirici Oyunlar</div>
+            </div>
+          </div>
+          <div class="site-desc">
+            Ortaokul öğrencileri için özel olarak tasarlanmış eğlenceli mini oyunlar, zeka bulmacaları ve refleks testleri içeren dijital oyun platformu.
+          </div>
+          <div class="site-features-pills">
+            <span class="site-pill">🎯 Zeka Oyunları</span>
+            <span class="site-pill">🕹️ Mini Oyunlar</span>
+            <span class="site-pill">⚡ Hızlı & Ücretsiz</span>
+          </div>
+          <a href="https://ortaokul-oyun.netlify.app/" target="_blank" rel="noopener noreferrer" class="site-action-btn primary" onclick="recordPromoClick('ortaokul_oyun')">
+            Siteyi Ziyaret Et (ortaokul-oyun.netlify.app) ↗
+          </a>
+        </div>
+
+        <!-- SITE 2: SİNYAL TV -->
+        <div class="promo-site-card featured">
+          <span class="site-card-badge new">Canlı Yayın & Medya</span>
+          <div class="site-card-banner">
+            <img src="./reklam%20fotolar/sinyal%20tv.png" alt="Sinyal TV" loading="lazy">
+          </div>
+          <div class="site-icon-title">
+            <div class="site-avatar" style="background: linear-gradient(135deg, #ef4444, #b91c1c);">
+              📺
+            </div>
+            <div>
+              <div class="site-title">Sinyal TV</div>
+              <div class="site-category">İnteraktif Web Televizyonu & Medya</div>
+            </div>
+          </div>
+          <div class="site-desc">
+            Öğrenci ve gençlik içerikleri, canlı video akışları, interaktif yayınlar ve eğlenceli medya kanallarını bir araya getiren online televizyon.
+          </div>
+          <div class="site-features-pills">
+            <span class="site-pill">📡 Canlı Yayınlar</span>
+            <span class="site-pill">🎬 Eğlenceli Videolar</span>
+            <span class="site-pill">📱 Mobil Uyumlu</span>
+          </div>
+          <a href="https://sinyal-tv.vercel.app/" target="_blank" rel="noopener noreferrer" class="site-action-btn primary" onclick="recordPromoClick('sinyal_tv')">
+            Siteyi Ziyaret Et (sinyal-tv.vercel.app) ↗
+          </a>
+        </div>
+
+        <!-- SITE 3: SKOROS WEB (TARAYICINIZDA OS DENEYİMİ) -->
+        <div class="promo-site-card featured">
+          <span class="site-card-badge new">İşletim Sistemi</span>
+          <div class="site-card-banner">
+            <img src="./reklam%20fotolar/taray%C4%B1c%C4%B1n%C4%B1zda%20os%20deneyimi.png" alt="SkorOS Web" loading="lazy">
+          </div>
+          <div class="site-icon-title">
+            <div class="site-avatar" style="background: linear-gradient(135deg, #3b82f6, #1d4ed8);">
+              💻
+            </div>
+            <div>
+              <div class="site-title">SkorOS Web</div>
+              <div class="site-category">Tarayıcınızda Gerçek OS Deneyimi</div>
+            </div>
+          </div>
+          <div class="site-desc">
+            Hiçbir kurulum yapmadan doğrudan web tarayıcınızda çalışan masaüstü işletim sistemi: Pencereler, uygulamalar, oyunlar ve kişiselleştirme!
+          </div>
+          <div class="site-features-pills">
+            <span class="site-pill">🖥️ Masaüstü Arayüzü</span>
+            <span class="site-pill">📁 Uygulamalar & Araçlar</span>
+            <span class="site-pill">🌐 Web OS</span>
+          </div>
+          <a href="https://skorosweb.netlify.app/" target="_blank" rel="noopener noreferrer" class="site-action-btn primary" onclick="recordPromoClick('skoros_web')">
+            Siteyi Ziyaret Et (skorosweb.netlify.app) ↗
+          </a>
+        </div>
+
+        <!-- SITE 4: 6/B KOLAJ & SERGİ PORTALI -->
+        <div class="promo-site-card">
+          <span class="site-card-badge current">Sınıf Portalı</span>
           <div class="site-icon-title">
             <div class="site-avatar" style="background: linear-gradient(135deg, #8b5cf6, #ec4899);">
               📸
@@ -2693,14 +2895,14 @@
           <div class="site-features-pills">
             <span class="site-pill">🖼️ Fotoğraf Kolajları</span>
             <span class="site-pill">🎨 Tasarım Fikirleri</span>
-            <span class="site-pill">👥 Sınıf Portalı</span>
+            <span class="site-pill">👥 Sınıf Arşivi</span>
           </div>
           <a href="./6b%20kolaj/index.html" target="_blank" class="site-action-btn primary" onclick="recordPromoClick('6b_kolaj')">
             Siteyi Ziyaret Et ↗
           </a>
         </div>
 
-        <!-- SITE 2: DEUTSCHREISE 6 Z-KİTAP -->
+        <!-- SITE 5: DEUTSCHREISE 6 Z-KİTAP -->
         <div class="promo-site-card current">
           <span class="site-card-badge current">Aktif Site</span>
           <div class="site-icon-title">
@@ -2722,31 +2924,6 @@
           </div>
           <button class="site-action-btn disabled">
             ✓ Şu An Buradasınız
-          </button>
-        </div>
-
-        <!-- SITE 3: GELECEK PROJELERİMİZ -->
-        <div class="promo-site-card">
-          <span class="site-card-badge soon">Geliştiriliyor</span>
-          <div class="site-icon-title">
-            <div class="site-avatar" style="background: linear-gradient(135deg, #059669, #10b981);">
-              ⚡
-            </div>
-            <div>
-              <div class="site-title">Eğitim Test Arenası</div>
-              <div class="site-category">İnteraktif Sınav & Yarışma</div>
-            </div>
-          </div>
-          <div class="site-desc">
-            Öğrenciler arası canlı bilgi yarışmaları, hız testleri ve sınıf içi puan tablosu sunan yeni nesil dijital sınav platformu pek yakında.
-          </div>
-          <div class="site-features-pills">
-            <span class="site-pill">🏆 Canlı Skorlar</span>
-            <span class="site-pill">⏱️ Zamanlı Test</span>
-            <span class="site-pill">🚀 Pek Yakında</span>
-          </div>
-          <button class="site-action-btn disabled">
-            ⏳ Çok Yakında
           </button>
         </div>
       </div>
@@ -2960,24 +3137,50 @@
   <!-- ====================================================
        FLOATING MINI PROMO BADGE (SAĞ ALT KÖŞE)
        ==================================================== -->
-  <div class="floating-promo-badge" id="floating-promo-badge">
+  <div class="floating-promo-badge" id="floating-promo-badge" onmouseenter="pauseAdRotation()" onmouseleave="resumeAdRotation()">
     <div class="promo-badge-top">
-      <span class="promo-tag">Öne Çıkan Sitemiz</span>
-      <button class="promo-close-btn" onclick="dismissPromoBadge()" title="Tanıtımı Kapat">✕</button>
+      <div style="display:flex; align-items:center; gap:6px;">
+        <span class="promo-tag" id="ad-tag-badge">🚀 Ağımızdaki Siteler</span>
+        <span id="ad-counter" style="font-size:0.75rem; color:#94a3b8; font-weight:700;">1 / 3</span>
+      </div>
+      <div style="display:flex; align-items:center; gap:4px;">
+        <button class="ad-nav-btn" onclick="prevAdSlide()" title="Önceki Reklam">‹</button>
+        <button class="ad-nav-btn" onclick="nextAdSlide()" title="Sonraki Reklam">›</button>
+        <button class="promo-close-btn" onclick="dismissPromoBadge()" title="Tanıtımı Kapat">✕</button>
+      </div>
     </div>
-    <div class="promo-badge-title">
-      <span>📸</span> 6/B Sınıfı Resmi Portalı
+
+    <!-- CLICKABLE AD BANNER IMAGE -->
+    <a id="ad-banner-link" href="https://ortaokul-oyun.netlify.app/" target="_blank" rel="noopener noreferrer" class="floating-ad-banner" onclick="recordPromoClick(currentAd.key)">
+      <img id="ad-banner-img" src="./reklam%20fotolar/ortaokul%20oyun.png" alt="Reklam" loading="lazy">
+      <div class="ad-banner-overlay">
+        <span class="ad-visit-pill">Siteyi Aç ↗</span>
+      </div>
+    </a>
+
+    <div>
+      <div class="promo-badge-title" id="ad-banner-title">
+        <span>🎮</span> Ortaokul Oyun Portalı
+      </div>
+      <div class="promo-badge-desc" id="ad-banner-desc">
+        Ortaokul öğrencileri için eğlenceli ve zeka geliştirici mini oyunlar!
+      </div>
     </div>
-    <div class="promo-badge-desc">
-      Sınıf anıları, fotoğraf kolajları ve öğrenci sergi galerisi yayında!
-    </div>
+
     <div class="promo-badge-actions">
-      <a href="./6b%20kolaj/index.html" target="_blank" class="promo-cta-btn" onclick="recordPromoClick('mini_badge')">
-        Hemen İncele ↗
+      <a id="ad-cta-link" href="https://ortaokul-oyun.netlify.app/" target="_blank" rel="noopener noreferrer" class="promo-cta-btn" onclick="recordPromoClick(currentAd.key)">
+        Hemen Oyna / Git ↗
       </a>
       <button class="promo-more-btn" onclick="togglePromoModal()">
-        Tüm Sitelerimiz
+        🌐 Tüm Siteler
       </button>
+    </div>
+
+    <!-- ROTATION DOTS -->
+    <div class="ad-dots-wrap" id="ad-dots-wrap">
+      <span class="ad-dot active" onclick="jumpToAdSlide(0)"></span>
+      <span class="ad-dot" onclick="jumpToAdSlide(1)"></span>
+      <span class="ad-dot" onclick="jumpToAdSlide(2)"></span>
     </div>
   </div>
 
@@ -3668,6 +3871,112 @@
     window.addEventListener('DOMContentLoaded', () => {
       checkCookieConsent();
       checkPromoBadgeState();
+    });
+
+  
+    // ====================================================
+    // ROTATING AD BANNERS DATA & CONTROLS
+    // ====================================================
+    const AD_CAMPAIGNS = [
+      {
+        key: 'ortaokul_oyun',
+        title: '🎮 Ortaokul Oyun Portalı',
+        desc: 'Ortaokul öğrencileri için zeka oyunları ve eğlenceli mini aktiviteler!',
+        tag: '🚀 Popüler Oyun',
+        image: './reklam%20fotolar/ortaokul%20oyun.png',
+        url: 'https://ortaokul-oyun.netlify.app/'
+      },
+      {
+        key: 'sinyal_tv',
+        title: '📺 Sinyal TV Canlı Yayın',
+        desc: 'Eğlenceli okul yayınları, videolar ve interaktif web televizyonu!',
+        tag: '📡 Web TV & Medya',
+        image: './reklam%20fotolar/sinyal%20tv.png',
+        url: 'https://sinyal-tv.vercel.app/'
+      },
+      {
+        key: 'skoros_web',
+        title: '💻 SkorOS Web İşletim Sistemi',
+        desc: 'Tarayıcınızda gerçek masaüstü deneyimi: Pencereler, uygulamalar, oyunlar!',
+        tag: '⚡ Tarayıcıda OS',
+        image: './reklam%20fotolar/taray%C4%B1c%C4%B1n%C4%B1zda%20os%20deneyimi.png',
+        url: 'https://skorosweb.netlify.app/'
+      }
+    ];
+
+    let currentAdIndex = 0;
+    let currentAd = AD_CAMPAIGNS[0];
+    let adRotationTimer = null;
+    let adRotationPaused = false;
+
+    function renderAdSlide(idx) {
+      currentAdIndex = (idx + AD_CAMPAIGNS.length) % AD_CAMPAIGNS.length;
+      currentAd = AD_CAMPAIGNS[currentAdIndex];
+
+      const imgEl = document.getElementById('ad-banner-img');
+      const linkEl = document.getElementById('ad-banner-link');
+      const titleEl = document.getElementById('ad-banner-title');
+      const descEl = document.getElementById('ad-banner-desc');
+      const ctaEl = document.getElementById('ad-cta-link');
+      const counterEl = document.getElementById('ad-counter');
+      const tagEl = document.getElementById('ad-tag-badge');
+
+      if (imgEl) {
+        imgEl.style.opacity = '0.3';
+        setTimeout(() => {
+          imgEl.src = currentAd.image;
+          imgEl.style.opacity = '1';
+        }, 150);
+      }
+      if (linkEl) linkEl.href = currentAd.url;
+      if (ctaEl) ctaEl.href = currentAd.url;
+      if (titleEl) titleEl.innerHTML = currentAd.title;
+      if (descEl) descEl.textContent = currentAd.desc;
+      if (counterEl) counterEl.textContent = `${currentAdIndex + 1} / ${AD_CAMPAIGNS.length}`;
+      if (tagEl) tagEl.textContent = currentAd.tag;
+
+      // Update dots
+      document.querySelectorAll('.ad-dot').forEach((d, i) => {
+        d.classList.toggle('active', i === currentAdIndex);
+      });
+    }
+
+    function nextAdSlide() {
+      if (typeof sounds !== 'undefined') sounds.playClick();
+      renderAdSlide(currentAdIndex + 1);
+    }
+
+    function prevAdSlide() {
+      if (typeof sounds !== 'undefined') sounds.playClick();
+      renderAdSlide(currentAdIndex - 1);
+    }
+
+    function jumpToAdSlide(idx) {
+      if (typeof sounds !== 'undefined') sounds.playClick();
+      renderAdSlide(idx);
+    }
+
+    function startAdRotation() {
+      if (adRotationTimer) clearInterval(adRotationTimer);
+      adRotationTimer = setInterval(() => {
+        if (!adRotationPaused) {
+          renderAdSlide(currentAdIndex + 1);
+        }
+      }, 7000);
+    }
+
+    function pauseAdRotation() {
+      adRotationPaused = true;
+    }
+
+    function resumeAdRotation() {
+      adRotationPaused = false;
+    }
+
+    // Initialize ads on load
+    window.addEventListener('DOMContentLoaded', () => {
+      renderAdSlide(0);
+      startAdRotation();
     });
 
   </script>
