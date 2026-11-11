@@ -331,10 +331,13 @@
       z-index: 10;
       cursor: crosshair;
       pointer-events: none;
+      touch-action: none !important;
     }
 
     .drawing-canvas.drawing-active {
-      pointer-events: auto;
+      pointer-events: auto !important;
+      z-index: 35 !important;
+      cursor: crosshair !important;
     }
 
     .hotspots-layer {
@@ -2320,6 +2323,535 @@
       background: #3b82f6;
     }
 
+
+    /* ====================================================
+       TOP AD BANNER (UST TANITIM BARI)
+       ==================================================== */
+    .top-ad-bar {
+      width: 100%;
+      background: linear-gradient(90deg, #0b0f19, #1e1b4b, #0f172a);
+      border-bottom: 1px solid rgba(99, 102, 241, 0.35);
+      padding: 6px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      z-index: 45;
+      position: relative;
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.4);
+      transition: all 0.3s ease;
+    }
+
+    .top-ad-bar.hidden {
+      display: none !important;
+    }
+
+    .top-ad-content {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      cursor: pointer;
+      flex: 1;
+      overflow: hidden;
+    }
+
+    .top-ad-badge {
+      background: linear-gradient(135deg, #ec4899, #8b5cf6);
+      color: #fff;
+      font-size: 0.72rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      padding: 3px 8px;
+      border-radius: 6px;
+      white-space: nowrap;
+      letter-spacing: 0.05em;
+      animation: pulse-promo 3s infinite;
+      flex-shrink: 0;
+    }
+
+    .top-ad-thumb {
+      width: 44px;
+      height: 30px;
+      border-radius: 5px;
+      object-fit: cover;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      flex-shrink: 0;
+    }
+
+    .top-ad-info {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      overflow: hidden;
+      white-space: nowrap;
+      flex: 1;
+    }
+
+    .top-ad-title {
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: #f8fafc;
+      flex-shrink: 0;
+    }
+
+    .top-ad-desc {
+      font-size: 0.76rem;
+      color: #94a3b8;
+      text-overflow: ellipsis;
+      overflow: hidden;
+    }
+
+    .top-ad-cta-btn {
+      background: linear-gradient(135deg, #3b82f6, #2563eb);
+      color: #fff;
+      border: none;
+      padding: 4px 12px;
+      border-radius: 6px;
+      font-size: 0.76rem;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+      margin-left: auto;
+      margin-right: 12px;
+      box-shadow: 0 2px 8px rgba(37, 99, 235, 0.35);
+      transition: all 0.2s;
+    }
+
+    .top-ad-cta-btn:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 4px 12px rgba(37, 99, 235, 0.5);
+    }
+
+    .top-ad-close-btn {
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      color: #94a3b8;
+      border-radius: 6px;
+      width: 26px;
+      height: 26px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      font-size: 0.9rem;
+      line-height: 1;
+      transition: all 0.2s;
+      flex-shrink: 0;
+    }
+
+    .top-ad-close-btn:hover {
+      background: rgba(239, 68, 68, 0.25);
+      color: #ef4444;
+      border-color: rgba(239, 68, 68, 0.4);
+    }
+
+    /* ====================================================
+       SIDE SLIDE-IN PROMO BANNER (YAN REKLAM & TANITIM)
+       ==================================================== */
+    .side-ad-banner {
+      position: fixed;
+      top: 50%;
+      left: 14px;
+      transform: translateY(-50%) translateX(0);
+      width: 220px;
+      background: rgba(15, 23, 42, 0.95);
+      backdrop-filter: blur(14px);
+      border: 1px solid rgba(99, 102, 241, 0.35);
+      border-radius: 14px;
+      padding: 12px;
+      z-index: 50;
+      box-shadow: 0 16px 36px rgba(0, 0, 0, 0.6);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.4s ease;
+    }
+
+    .side-ad-banner.minimized {
+      transform: translateY(-50%) translateX(-270px);
+      pointer-events: none;
+      opacity: 0;
+    }
+
+    .side-ad-banner.hidden {
+      display: none !important;
+    }
+
+    .side-ad-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .side-ad-tag {
+      font-size: 0.7rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      background: linear-gradient(135deg, #10b981, #059669);
+      color: #fff;
+      padding: 2px 7px;
+      border-radius: 5px;
+    }
+
+    .side-ad-close-btn {
+      background: transparent;
+      border: none;
+      color: #64748b;
+      font-size: 1rem;
+      cursor: pointer;
+      line-height: 1;
+      padding: 2px 4px;
+      border-radius: 4px;
+      transition: color 0.2s;
+    }
+
+    .side-ad-close-btn:hover {
+      color: #ef4444;
+    }
+
+    .side-ad-body {
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .side-ad-poster-wrap {
+      width: 100%;
+      height: 135px;
+      border-radius: 8px;
+      overflow: hidden;
+      position: relative;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      background: #090d16;
+    }
+
+    .side-ad-poster-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: top center;
+      transition: transform 0.3s ease;
+    }
+
+    .side-ad-poster-wrap:hover img {
+      transform: scale(1.05);
+    }
+
+    .side-ad-overlay {
+      position: absolute;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.4);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      opacity: 0;
+      transition: opacity 0.2s;
+    }
+
+    .side-ad-poster-wrap:hover .side-ad-overlay {
+      opacity: 1;
+    }
+
+    .side-ad-overlay span {
+      background: rgba(37, 99, 235, 0.9);
+      color: #fff;
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 6px;
+      backdrop-filter: blur(4px);
+    }
+
+    .side-ad-details {
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+
+    .side-ad-title {
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: #f1f5f9;
+    }
+
+    .side-ad-desc {
+      font-size: 0.72rem;
+      color: #94a3b8;
+      line-height: 1.35;
+    }
+
+    .side-ad-footer {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      margin-top: 2px;
+    }
+
+    .side-ad-btn-primary {
+      flex: 1;
+      background: linear-gradient(135deg, #6366f1, #4f46e5);
+      color: #fff;
+      border: none;
+      padding: 6px 10px;
+      border-radius: 7px;
+      font-size: 0.74rem;
+      font-weight: 700;
+      cursor: pointer;
+      text-align: center;
+      transition: all 0.2s;
+    }
+
+    .side-ad-btn-primary:hover {
+      filter: brightness(1.15);
+    }
+
+    .side-ad-btn-next {
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      color: #cbd5e1;
+      padding: 6px 8px;
+      border-radius: 7px;
+      font-size: 0.72rem;
+      cursor: pointer;
+    }
+
+    .side-ad-btn-next:hover {
+      background: rgba(255, 255, 255, 0.18);
+      color: #fff;
+    }
+
+    .side-ad-tab {
+      position: fixed;
+      top: 50%;
+      left: 0;
+      transform: translateY(-50%);
+      background: linear-gradient(135deg, #1e293b, #0f172a);
+      border: 1px solid rgba(99, 102, 241, 0.35);
+      border-left: none;
+      border-radius: 0 10px 10px 0;
+      padding: 8px 7px;
+      color: #fff;
+      cursor: pointer;
+      z-index: 49;
+      box-shadow: 2px 4px 15px rgba(0,0,0,0.4);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+      transition: all 0.25s;
+    }
+
+    .side-ad-tab:hover {
+      padding-left: 10px;
+      background: linear-gradient(135deg, #334155, #1e293b);
+    }
+
+    .side-ad-tab.hidden {
+      display: none !important;
+    }
+
+    .side-tab-text {
+      writing-mode: vertical-rl;
+      text-orientation: mixed;
+      font-size: 0.68rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      color: #cbd5e1;
+    }
+
+    /* ====================================================
+       FEEDBACK & DESTINATION QUESTION MODAL
+       ==================================================== */
+    .feedback-modal-card {
+      max-width: 520px !important;
+      background: #0f172a !important;
+      border: 1px solid rgba(99, 102, 241, 0.3) !important;
+      border-radius: 16px !important;
+      padding: 22px !important;
+      box-shadow: 0 25px 60px rgba(0, 0, 0, 0.8) !important;
+    }
+
+    .feedback-modal-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-bottom: 12px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .ad-dest-card {
+      margin-top: 14px;
+      background: rgba(30, 41, 59, 0.6);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 12px;
+      padding: 12px;
+      display: flex;
+      gap: 12px;
+      align-items: center;
+    }
+
+    .ad-dest-thumb-wrap {
+      width: 65px;
+      height: 65px;
+      border-radius: 8px;
+      overflow: hidden;
+      flex-shrink: 0;
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      background: #000;
+    }
+
+    .ad-dest-thumb-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .ad-dest-info {
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+      overflow: hidden;
+    }
+
+    .ad-dest-label {
+      font-size: 0.68rem;
+      font-weight: 800;
+      color: #60a5fa;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+
+    .ad-dest-name {
+      font-size: 0.95rem;
+      font-weight: 800;
+      color: #fff;
+    }
+
+    .ad-dest-url {
+      font-size: 0.74rem;
+      color: #38bdf8;
+      text-decoration: underline;
+      white-space: nowrap;
+      text-overflow: ellipsis;
+      overflow: hidden;
+    }
+
+    .ad-dest-desc {
+      font-size: 0.74rem;
+      color: #94a3b8;
+      line-height: 1.35;
+      margin-top: 2px;
+    }
+
+    .feedback-options-wrap {
+      margin-top: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+
+    .feedback-prompt-label {
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: #cbd5e1;
+      margin-bottom: 2px;
+    }
+
+    .feedback-opt-btn {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      background: rgba(30, 41, 59, 0.7);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 10px;
+      padding: 10px 14px;
+      color: #f1f5f9;
+      cursor: pointer;
+      text-align: left;
+      transition: all 0.2s ease;
+      font-family: inherit;
+    }
+
+    .feedback-opt-btn:hover {
+      background: rgba(51, 65, 85, 0.9);
+      border-color: rgba(99, 102, 241, 0.4);
+      transform: translateX(3px);
+    }
+
+    .feedback-opt-btn.primary {
+      background: linear-gradient(135deg, rgba(37, 99, 235, 0.35), rgba(99, 102, 241, 0.35));
+      border: 1px solid #3b82f6;
+    }
+
+    .feedback-opt-btn.primary:hover {
+      background: linear-gradient(135deg, rgba(37, 99, 235, 0.55), rgba(99, 102, 241, 0.55));
+      border-color: #60a5fa;
+    }
+
+    .feedback-opt-btn.dismiss {
+      opacity: 0.8;
+    }
+
+    .feedback-opt-btn.dismiss:hover {
+      background: rgba(239, 68, 68, 0.2);
+      border-color: rgba(239, 68, 68, 0.4);
+      color: #fca5a5;
+    }
+
+    .opt-icon {
+      font-size: 1.3rem;
+      flex-shrink: 0;
+    }
+
+    .opt-text {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      flex: 1;
+    }
+
+    .opt-text strong {
+      font-size: 0.84rem;
+      color: #fff;
+    }
+
+    .opt-text span {
+      font-size: 0.72rem;
+      color: #94a3b8;
+    }
+
+    .opt-arrow {
+      font-size: 1rem;
+      font-weight: 700;
+      color: #60a5fa;
+      margin-left: auto;
+    }
+
+    /* QUICK TOAST NOTIFICATION */
+    .quick-toast {
+      position: fixed;
+      bottom: 24px;
+      left: 50%;
+      transform: translateX(-50%) translateY(80px);
+      background: rgba(15, 23, 42, 0.95);
+      border: 1px solid rgba(99, 102, 241, 0.4);
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.6);
+      color: #fff;
+      padding: 10px 20px;
+      border-radius: 10px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      z-index: 1000;
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .quick-toast.show {
+      transform: translateX(-50%) translateY(0);
+      opacity: 1;
+    }
+
   </style>
 </head>
 <body>
@@ -2395,6 +2927,24 @@
       </button>
     </div>
   </header>
+
+  <!-- ====================================================
+       TOP AD BANNER (UST TANITIM BARI)
+       ==================================================== -->
+  <div id="top-ad-bar" class="top-ad-bar" onmouseenter="pauseAdRotation()" onmouseleave="resumeAdRotation()">
+    <div class="top-ad-content" onclick="openCurrentAdSite('top_bar_content')">
+      <span class="top-ad-badge" id="top-ad-badge">🚀 Tavsiye Sitemiz</span>
+      <img id="top-ad-thumb" class="top-ad-thumb" src="./reklam%20fotolar/ortaokul%20oyun.png" alt="Reklam" loading="lazy">
+      <div class="top-ad-info">
+        <span class="top-ad-title" id="top-ad-title">🎮 Ortaokul Oyun Portalı</span>
+        <span class="top-ad-desc" id="top-ad-desc">Ortaokul öğrencileri için zeka oyunları ve eğlenceli mini aktiviteler!</span>
+      </div>
+      <button class="top-ad-cta-btn" onclick="event.stopPropagation(); openCurrentAdSite('top_bar_btn')">
+        Siteye Git ↗
+      </button>
+    </div>
+    <button class="top-ad-close-btn" onclick="triggerAdClosePrompt('top')" title="Bu Tanıtımı Kapat">✕</button>
+  </div>
 
   <!-- MAIN VIEWPORT CONTAINER -->
   <div class="main-viewport">
@@ -3135,6 +3685,120 @@
   </div>
 
   <!-- ====================================================
+       SIDE SLIDE-IN PROMO BANNER (YAN REKLAM & TANITIM)
+       ==================================================== -->
+  <div id="side-ad-banner" class="side-ad-banner" onmouseenter="pauseAdRotation()" onmouseleave="resumeAdRotation()">
+    <div class="side-ad-header">
+      <div style="display:flex; align-items:center; gap:6px;">
+        <span class="side-ad-tag" id="side-ad-tag">⭐ Tavsiye Web Sitesi</span>
+      </div>
+      <button class="side-ad-close-btn" onclick="triggerAdClosePrompt('side')" title="Tanıtımı Kapat">✕</button>
+    </div>
+    
+    <div class="side-ad-body" onclick="openCurrentAdSite('side_banner')">
+      <div class="side-ad-poster-wrap">
+        <img id="side-ad-img" src="./reklam%20fotolar/ortaokul%20oyun.png" alt="Reklam Afişi" loading="lazy">
+        <div class="side-ad-overlay">
+          <span>Siteyi Aç ↗</span>
+        </div>
+      </div>
+      <div class="side-ad-details">
+        <div class="side-ad-title" id="side-ad-title">🎮 Ortaokul Oyun Portalı</div>
+        <div class="side-ad-desc" id="side-ad-desc">Ortaokul öğrencileri için zeka ve dikkat oyunları!</div>
+      </div>
+    </div>
+
+    <div class="side-ad-footer">
+      <button class="side-ad-btn-primary" onclick="openCurrentAdSite('side_btn')">
+        Hemen Ziyaret Et ↗
+      </button>
+      <button class="side-ad-btn-next" onclick="nextAdSlide()" title="Sonraki Sitemiz">
+        Diğeri ›
+      </button>
+    </div>
+  </div>
+
+  <!-- SIDE TAB TRIGGER (Aç / Kapa Kulakçığı) -->
+  <button id="side-ad-tab" class="side-ad-tab" onclick="toggleSideAdBanner()" title="Önerilen Sitelerimiz">
+    <span>🚀</span>
+    <span class="side-tab-text">Önerilen Siteler</span>
+  </button>
+
+  <!-- ====================================================
+       MODAL: REKLAM KAPATMA & GERİ BİLDİRİM / NEREYE GÖTÜRÜYOR?
+       ==================================================== -->
+  <div class="modal-overlay" id="ad-feedback-modal" onclick="closeFeedbackModalOnly()">
+    <div class="modal-card feedback-modal-card" onclick="event.stopPropagation()">
+      <div class="feedback-modal-header">
+        <div style="display:flex; align-items:center; gap:10px;">
+          <span style="font-size:1.6rem;">🤔</span>
+          <div>
+            <h3 style="font-size:1.15rem; font-weight:800; color:#fff; margin:0;">Neden Kapatıyorsunuz?</h3>
+            <p style="font-size:0.8rem; color:#94a3b8; margin:2px 0 0 0;">Bu reklamın sizi nereye götürdüğünü biliyor musunuz?</p>
+          </div>
+        </div>
+        <button class="btn" onclick="closeFeedbackModalOnly()" style="padding:4px 10px; font-weight:700;">✕</button>
+      </div>
+
+      <!-- DESTINATION INFO BOX -->
+      <div class="ad-dest-card">
+        <div class="ad-dest-thumb-wrap">
+          <img id="feedback-ad-thumb" src="./reklam%20fotolar/ortaokul%20oyun.png" alt="Site Önizleme">
+        </div>
+        <div class="ad-dest-info">
+          <div class="ad-dest-label">🎯 HEDEF WEB SİTESİ:</div>
+          <div class="ad-dest-name" id="feedback-ad-name">Ortaokul Oyun Portalı</div>
+          <div class="ad-dest-url" id="feedback-ad-url">https://ortaokul-oyun.netlify.app/</div>
+          <div class="ad-dest-desc" id="feedback-ad-desc">
+            Bu site ekibimiz tarafından hazırlanan tamamen ücretsiz, güvenli ve öğrencilere yönelik bir eğitim projesidir.
+          </div>
+        </div>
+      </div>
+
+      <!-- QUESTION & CHOICES -->
+      <div class="feedback-options-wrap">
+        <div class="feedback-prompt-label">Lütfen ne yapmak istediğinizi seçin:</div>
+        
+        <button class="feedback-opt-btn primary" onclick="feedbackActionOpenSite()">
+          <span class="opt-icon">🚀</span>
+          <div class="opt-text">
+            <strong>Beni nereye götürüyor? Siteyi Aç!</strong>
+            <span>Yeni sekmede güvenle açılır, keşfedebilirsiniz</span>
+          </div>
+          <span class="opt-arrow">↗</span>
+        </button>
+
+        <button class="feedback-opt-btn" onclick="feedbackActionNextAd()">
+          <span class="opt-icon">🔄</span>
+          <div class="opt-text">
+            <strong>Bu site ilgimi çekmedi, farklı bir projenizi göster</strong>
+            <span>Diğer web sitelerimize (Sinyal TV, SkorOS vb.) geçiş yapar</span>
+          </div>
+        </button>
+
+        <button class="feedback-opt-btn" onclick="feedbackActionSnooze()">
+          <span class="opt-icon">📖</span>
+          <div class="opt-text">
+            <strong>Şu an ders çalışıyorum, dikkatimi dağıtıyor</strong>
+            <span>Tanıtımları 1 saat boyunca gizler (Rahatsız etmeyin modu)</span>
+          </div>
+        </button>
+
+        <button class="feedback-opt-btn dismiss" onclick="feedbackActionForceClose()">
+          <span class="opt-icon">❌</span>
+          <div class="opt-text">
+            <strong>Sadece bu tanıtımı kapat</strong>
+            <span>Pencereyi kapatır</span>
+          </div>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- QUICK TOAST NOTIFICATION -->
+  <div id="quick-toast" class="quick-toast"></div>
+
+  <!-- ====================================================
        FLOATING MINI PROMO BADGE (SAĞ ALT KÖŞE)
        ==================================================== -->
   <div class="floating-promo-badge" id="floating-promo-badge" onmouseenter="pauseAdRotation()" onmouseleave="resumeAdRotation()">
@@ -3146,7 +3810,7 @@
       <div style="display:flex; align-items:center; gap:4px;">
         <button class="ad-nav-btn" onclick="prevAdSlide()" title="Önceki Reklam">‹</button>
         <button class="ad-nav-btn" onclick="nextAdSlide()" title="Sonraki Reklam">›</button>
-        <button class="promo-close-btn" onclick="dismissPromoBadge()" title="Tanıtımı Kapat">✕</button>
+        <button class="promo-close-btn" onclick="triggerAdClosePrompt('badge')" title="Tanıtımı Kapat">✕</button>
       </div>
     </div>
 
@@ -3641,33 +4305,109 @@
       }
     }
 
-    // DRAWING & SMARTBOARD CANVASES
+    // DRAWING & SMARTBOARD CANVASES (EKSİKSİZ POINTER & DOKUNMATİK DESTEĞİ)
     let isDrawing = false;
     let penActive = false;
     let penColor = '#dc2626';
     let penWidth = 3;
     let activeCanvas = canvas1;
     let activeCtx = ctx1;
+    let lastPenX = 0;
+    let lastPenY = 0;
+
+    function getCanvasPoint(e, cvs) {
+      const rect = cvs.getBoundingClientRect();
+      const scaleX = cvs.width / (rect.width || 1);
+      const scaleY = cvs.height / (rect.height || 1);
+      return {
+        x: (e.clientX - rect.left) * scaleX,
+        y: (e.clientY - rect.top) * scaleY
+      };
+    }
+
+    function syncCanvasSizes() {
+      [canvas1, canvas2].forEach((cvs, idx) => {
+        const container = idx === 0 ? pageContainer1 : pageContainer2;
+        if (!container) return;
+        const rect = container.getBoundingClientRect();
+        const w = Math.round(rect.width);
+        const h = Math.round(rect.height);
+        if (w > 0 && h > 0 && (cvs.width !== w || cvs.height !== h)) {
+          // Çizimi koru
+          const temp = document.createElement('canvas');
+          temp.width = cvs.width || 1;
+          temp.height = cvs.height || 1;
+          const tctx = temp.getContext('2d');
+          if (cvs.width > 0 && cvs.height > 0) {
+            tctx.drawImage(cvs, 0, 0);
+          }
+
+          cvs.width = w;
+          cvs.height = h;
+          const ctx = cvs.getContext('2d');
+          if (temp.width > 1 && temp.height > 1) {
+            ctx.drawImage(temp, 0, 0, w, h);
+          }
+        }
+      });
+    }
 
     function initCanvases() {
-      function resize() {
-        [canvas1, canvas2].forEach((cvs, idx) => {
-          const container = idx === 0 ? pageContainer1 : pageContainer2;
-          const rect = container.getBoundingClientRect();
-          if (rect.width > 0 && rect.height > 0) {
-            cvs.width = rect.width;
-            cvs.height = rect.height;
-          }
-        });
-      }
-      window.addEventListener('resize', resize);
-      pageImg1.onload = resize;
-      pageImg2.onload = resize;
+      syncCanvasSizes();
+      window.addEventListener('resize', syncCanvasSizes);
+      if (pageImg1) pageImg1.addEventListener('load', syncCanvasSizes);
+      if (pageImg2) pageImg2.addEventListener('load', syncCanvasSizes);
 
       [canvas1, canvas2].forEach(cvs => {
-        cvs.addEventListener('mousedown', (e) => startDraw(e, cvs));
-        cvs.addEventListener('mousemove', (e) => drawLine(e, cvs));
-        cvs.addEventListener('mouseup', endDraw);
+        // POINTER DOWN: Fare, Dokunmatik Ekran & Akıllı Tahta Kalemi
+        cvs.addEventListener('pointerdown', (e) => {
+          if (!penActive) return;
+          e.preventDefault();
+          try { cvs.setPointerCapture(e.pointerId); } catch (_) {}
+          isDrawing = true;
+          activeCanvas = cvs;
+          activeCtx = cvs.getContext('2d');
+
+          const pt = getCanvasPoint(e, cvs);
+          lastPenX = pt.x;
+          lastPenY = pt.y;
+
+          // Nokta atışı başlangıç noktası çiz
+          activeCtx.beginPath();
+          activeCtx.arc(pt.x, pt.y, penWidth / 2, 0, Math.PI * 2);
+          activeCtx.fillStyle = penColor;
+          activeCtx.fill();
+        });
+
+        // POINTER MOVE: Çizgi çekme
+        cvs.addEventListener('pointermove', (e) => {
+          if (!isDrawing || !penActive || cvs !== activeCanvas) return;
+          e.preventDefault();
+          const pt = getCanvasPoint(e, cvs);
+
+          activeCtx.beginPath();
+          activeCtx.strokeStyle = penColor;
+          activeCtx.lineWidth = penWidth;
+          activeCtx.lineCap = 'round';
+          activeCtx.lineJoin = 'round';
+          activeCtx.moveTo(lastPenX, lastPenY);
+          activeCtx.lineTo(pt.x, pt.y);
+          activeCtx.stroke();
+
+          lastPenX = pt.x;
+          lastPenY = pt.y;
+        });
+
+        // POINTER UP / CANCEL
+        const endStroke = (e) => {
+          if (isDrawing) {
+            isDrawing = false;
+            try { cvs.releasePointerCapture(e.pointerId); } catch (_) {}
+          }
+        };
+        cvs.addEventListener('pointerup', endStroke);
+        cvs.addEventListener('pointercancel', endStroke);
+        cvs.addEventListener('lostpointercapture', endStroke);
       });
     }
 
@@ -3677,10 +4417,12 @@
       const label = document.getElementById('pen-btn-label');
       const btn = document.getElementById('pen-toggle-btn');
       if (penActive) {
+        syncCanvasSizes();
         canvas1.classList.add('drawing-active');
         canvas2.classList.add('drawing-active');
         btn.classList.add('btn-primary');
         label.textContent = "Çizim Açık";
+        showToast("✍️ Çizim Kalemi Açık - Ekrana veya akıllı tahtaya çizebilirsiniz.");
       } else {
         canvas1.classList.remove('drawing-active');
         canvas2.classList.remove('drawing-active');
@@ -3694,39 +4436,16 @@
       penColor = col;
       penWidth = width;
       document.querySelectorAll('.color-dot').forEach(d => d.classList.remove('active'));
-      event.target.classList.add('active');
+      if (window.event && window.event.target) {
+        window.event.target.classList.add('active');
+      }
       if (!penActive) togglePenMode();
-    }
-
-    function startDraw(e, cvs) {
-      if (!penActive) return;
-      isDrawing = true;
-      activeCanvas = cvs;
-      activeCtx = cvs.getContext('2d');
-      const rect = cvs.getBoundingClientRect();
-      activeCtx.beginPath();
-      activeCtx.moveTo(e.clientX - rect.left, e.clientY - rect.top);
-    }
-
-    function drawLine(e, cvs) {
-      if (!isDrawing || !penActive || cvs !== activeCanvas) return;
-      const rect = cvs.getBoundingClientRect();
-      activeCtx.strokeStyle = penColor;
-      activeCtx.lineWidth = penWidth;
-      activeCtx.lineCap = 'round';
-      activeCtx.lineJoin = 'round';
-      activeCtx.lineTo(e.clientX - rect.left, e.clientY - rect.top);
-      activeCtx.stroke();
-    }
-
-    function endDraw() {
-      isDrawing = false;
     }
 
     function clearCanvas() {
       sounds.playClick();
-      ctx1.clearRect(0, 0, canvas1.width, canvas1.height);
-      ctx2.clearRect(0, 0, canvas2.width, canvas2.height);
+      if (ctx1 && canvas1) ctx1.clearRect(0, 0, canvas1.width, canvas1.height);
+      if (ctx2 && canvas2) ctx2.clearRect(0, 0, canvas2.width, canvas2.height);
     }
 
     // KEYBOARD SHORTCUTS
@@ -3875,7 +4594,8 @@
 
   
     // ====================================================
-    // ROTATING AD BANNERS DATA & CONTROLS
+    // ====================================================
+    // ROTATING AD BANNERS DATA & CONTROLS (ÜST, YAN & ALT)
     // ====================================================
     const AD_CAMPAIGNS = [
       {
@@ -3884,7 +4604,8 @@
         desc: 'Ortaokul öğrencileri için zeka oyunları ve eğlenceli mini aktiviteler!',
         tag: '🚀 Popüler Oyun',
         image: './reklam%20fotolar/ortaokul%20oyun.png',
-        url: 'https://ortaokul-oyun.netlify.app/'
+        url: 'https://ortaokul-oyun.netlify.app/',
+        destInfo: 'Bu site ekibimiz tarafından hazırlanan tamamen ücretsiz, güvenli ve öğrencilere yönelik zeka ve refleks oyunları platformudur. Zararlı yazılım veya 3. taraf reklam içermez.'
       },
       {
         key: 'sinyal_tv',
@@ -3892,7 +4613,8 @@
         desc: 'Eğlenceli okul yayınları, videolar ve interaktif web televizyonu!',
         tag: '📡 Web TV & Medya',
         image: './reklam%20fotolar/sinyal%20tv.png',
-        url: 'https://sinyal-tv.vercel.app/'
+        url: 'https://sinyal-tv.vercel.app/',
+        destInfo: 'Bu site okullar ve öğrenciler için canlı yayınlar, eğitici video içerikleri ve interaktif web yayını sunan dijital medya platformumuzdur.'
       },
       {
         key: 'skoros_web',
@@ -3900,7 +4622,8 @@
         desc: 'Tarayıcınızda gerçek masaüstü deneyimi: Pencereler, uygulamalar, oyunlar!',
         tag: '⚡ Tarayıcıda OS',
         image: './reklam%20fotolar/taray%C4%B1c%C4%B1n%C4%B1zda%20os%20deneyimi.png',
-        url: 'https://skorosweb.netlify.app/'
+        url: 'https://skorosweb.netlify.app/',
+        destInfo: 'Bu site tarayıcı içinde doğrudan çalışan sanal bir masaüstü işletim sistemi simülasyonudur. Uygulamalar, hesap makinesi, oyunlar ve pencereler barındırır.'
       }
     ];
 
@@ -3908,11 +4631,13 @@
     let currentAd = AD_CAMPAIGNS[0];
     let adRotationTimer = null;
     let adRotationPaused = false;
+    let pendingCloseSource = null; // 'top', 'side', 'badge'
 
     function renderAdSlide(idx) {
       currentAdIndex = (idx + AD_CAMPAIGNS.length) % AD_CAMPAIGNS.length;
       currentAd = AD_CAMPAIGNS[currentAdIndex];
 
+      // 1. Sağ Alt Floating Badge
       const imgEl = document.getElementById('ad-banner-img');
       const linkEl = document.getElementById('ad-banner-link');
       const titleEl = document.getElementById('ad-banner-title');
@@ -3935,24 +4660,162 @@
       if (counterEl) counterEl.textContent = `${currentAdIndex + 1} / ${AD_CAMPAIGNS.length}`;
       if (tagEl) tagEl.textContent = currentAd.tag;
 
-      // Update dots
+      // 2. Üst Reklam Barı
+      const topThumb = document.getElementById('top-ad-thumb');
+      const topTitle = document.getElementById('top-ad-title');
+      const topDesc = document.getElementById('top-ad-desc');
+      const topBadge = document.getElementById('top-ad-badge');
+      if (topThumb) topThumb.src = currentAd.image;
+      if (topTitle) topTitle.textContent = currentAd.title;
+      if (topDesc) topDesc.textContent = currentAd.desc;
+      if (topBadge) topBadge.textContent = currentAd.tag;
+
+      // 3. Yan Reklam Barı
+      const sideImg = document.getElementById('side-ad-img');
+      const sideTitle = document.getElementById('side-ad-title');
+      const sideDesc = document.getElementById('side-ad-desc');
+      const sideTag = document.getElementById('side-ad-tag');
+      if (sideImg) sideImg.src = currentAd.image;
+      if (sideTitle) sideTitle.textContent = currentAd.title;
+      if (sideDesc) sideDesc.textContent = currentAd.desc;
+      if (sideTag) sideTag.textContent = currentAd.tag;
+
+      // Dots
       document.querySelectorAll('.ad-dot').forEach((d, i) => {
         d.classList.toggle('active', i === currentAdIndex);
       });
     }
 
+    function openCurrentAdSite(source) {
+      if (typeof sounds !== 'undefined' && sounds.playClick) sounds.playClick();
+      recordPromoClick(currentAd.key + '_' + (source || 'direct'));
+      window.open(currentAd.url, '_blank');
+    }
+
+    function toggleSideAdBanner(forceOpen) {
+      const banner = document.getElementById('side-ad-banner');
+      if (!banner) return;
+      if (forceOpen === true) {
+        banner.classList.remove('minimized');
+      } else {
+        banner.classList.toggle('minimized');
+      }
+    }
+
+    // ====================================================
+    // GERİ BİLDİRİM VE "NEREYE GÖTÜRÜYOR?" SORU MODALI
+    // ====================================================
+    function triggerAdClosePrompt(source) {
+      if (typeof sounds !== 'undefined' && sounds.playClick) sounds.playClick();
+      pendingCloseSource = source;
+
+      // Modal önizleme bilgilerini doldur
+      const thumb = document.getElementById('feedback-ad-thumb');
+      const name = document.getElementById('feedback-ad-name');
+      const url = document.getElementById('feedback-ad-url');
+      const desc = document.getElementById('feedback-ad-desc');
+
+      if (thumb) thumb.src = currentAd.image;
+      if (name) name.textContent = currentAd.title;
+      if (url) url.textContent = currentAd.url;
+      if (desc) desc.textContent = currentAd.destInfo;
+
+      const modal = document.getElementById('ad-feedback-modal');
+      if (modal) modal.classList.add('active');
+    }
+
+    function closeFeedbackModalOnly() {
+      const modal = document.getElementById('ad-feedback-modal');
+      if (modal) modal.classList.remove('active');
+    }
+
+    // Seçenek 1: Merak ettim, siteyi aç
+    function feedbackActionOpenSite() {
+      closeFeedbackModalOnly();
+      openCurrentAdSite('feedback_modal_btn');
+    }
+
+    // Seçenek 2: Başka site göster
+    function feedbackActionNextAd() {
+      closeFeedbackModalOnly();
+      nextAdSlide();
+      showToast("🔄 Diğer web sitemizin tanıtımına geçildi!");
+    }
+
+    // Seçenek 3: Ders çalışıyorum, 1 saat gizle
+    function feedbackActionSnooze() {
+      closeFeedbackModalOnly();
+      const snoozeUntil = Date.now() + 60 * 60 * 1000;
+      localStorage.setItem('deutschreise_promo_snooze', snoozeUntil.toString());
+      hideAllAdPlacements();
+      showToast("📚 İyi dersler! Tanıtımlar 1 saat boyunca gizlendi.");
+    }
+
+    // Seçenek 4: Sadece bu tanıtımı kapat
+    function feedbackActionForceClose() {
+      closeFeedbackModalOnly();
+      if (pendingCloseSource === 'top') {
+        const topEl = document.getElementById('top-ad-bar');
+        if (topEl) topEl.classList.add('hidden');
+      } else if (pendingCloseSource === 'side') {
+        const sideEl = document.getElementById('side-ad-banner');
+        if (sideEl) sideEl.classList.add('minimized');
+      } else if (pendingCloseSource === 'badge') {
+        const badgeEl = document.getElementById('floating-promo-badge');
+        if (badgeEl) badgeEl.classList.add('hidden');
+      }
+      showToast("Tanıtım gizlendi.");
+    }
+
+    function hideAllAdPlacements() {
+      const topEl = document.getElementById('top-ad-bar');
+      const sideEl = document.getElementById('side-ad-banner');
+      const sideTab = document.getElementById('side-ad-tab');
+      const badgeEl = document.getElementById('floating-promo-badge');
+      if (topEl) topEl.classList.add('hidden');
+      if (sideEl) sideEl.classList.add('minimized');
+      if (sideTab) sideTab.classList.add('hidden');
+      if (badgeEl) badgeEl.classList.add('hidden');
+    }
+
+    function checkPromoBadgeState() {
+      const snoozeUntil = parseInt(localStorage.getItem('deutschreise_promo_snooze') || '0', 10);
+      if (Date.now() < snoozeUntil) {
+        hideAllAdPlacements();
+        return;
+      }
+      const topEl = document.getElementById('top-ad-bar');
+      const sideEl = document.getElementById('side-ad-banner');
+      const sideTab = document.getElementById('side-ad-tab');
+      const badgeEl = document.getElementById('floating-promo-badge');
+      if (topEl) topEl.classList.remove('hidden');
+      if (sideEl) sideEl.classList.remove('minimized');
+      if (sideTab) sideTab.classList.remove('hidden');
+      if (badgeEl) badgeEl.classList.remove('hidden');
+    }
+
+    function showToast(msg) {
+      const toast = document.getElementById('quick-toast');
+      if (!toast) return;
+      toast.textContent = msg;
+      toast.classList.add('show');
+      setTimeout(() => {
+        toast.classList.remove('show');
+      }, 3500);
+    }
+
     function nextAdSlide() {
-      if (typeof sounds !== 'undefined') sounds.playClick();
+      if (typeof sounds !== 'undefined' && sounds.playClick) sounds.playClick();
       renderAdSlide(currentAdIndex + 1);
     }
 
     function prevAdSlide() {
-      if (typeof sounds !== 'undefined') sounds.playClick();
+      if (typeof sounds !== 'undefined' && sounds.playClick) sounds.playClick();
       renderAdSlide(currentAdIndex - 1);
     }
 
     function jumpToAdSlide(idx) {
-      if (typeof sounds !== 'undefined') sounds.playClick();
+      if (typeof sounds !== 'undefined' && sounds.playClick) sounds.playClick();
       renderAdSlide(idx);
     }
 
@@ -3962,7 +4825,7 @@
         if (!adRotationPaused) {
           renderAdSlide(currentAdIndex + 1);
         }
-      }, 7000);
+      }, 8000);
     }
 
     function pauseAdRotation() {
@@ -3978,7 +4841,6 @@
       renderAdSlide(0);
       startAdRotation();
     });
-
   </script>
 </body>
 </html>
