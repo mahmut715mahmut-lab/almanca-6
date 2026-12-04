@@ -3,7 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=3.0, user-scalable=yes">
-  <title>6. Sınıf Almanca - Etkileşimli Akıllı Tahta Kitabı (Deutschreise Z-Kitap)</title>
+  <title>6. Sınıf Almanca - Etkileşimli Akıllı Tahta Kitabı (Deutschreise Z-Kitap v4.0)</title>
+  <link rel="icon" type="image/png" href="./assets/app_icon.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800;900&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
@@ -287,13 +288,22 @@
 
     .page-stage {
       position: relative;
+      flex: 1;
+      min-height: 0;
+      width: 100%;
       max-width: 100%;
       max-height: 100%;
       display: flex;
       align-items: center;
       justify-content: center;
-      transition: transform 0.1s ease-out;
+      transition: transform 0.06s ease-out;
       transform-origin: center center;
+      padding: 6px 0;
+      touch-action: none;
+    }
+
+    #book-module {
+      touch-action: none;
     }
 
     .book-pages-wrapper {
@@ -301,7 +311,8 @@
       align-items: center;
       justify-content: center;
       gap: 12px;
-      max-height: calc(100vh - 146px);
+      height: 100%;
+      max-height: 100%;
     }
 
     .book-page-container {
@@ -310,8 +321,22 @@
       border-radius: 6px;
       overflow: hidden;
       background: #ffffff;
-      height: calc(100vh - 146px);
+      height: 100%;
+      max-height: calc(100vh - 178px);
       aspect-ratio: 1106 / 1560;
+      width: auto;
+      touch-action: none;
+    }
+
+    body.focus-mode .top-ad-bar,
+    body.focus-mode .side-ad-banner,
+    body.focus-mode .side-ad-tab,
+    body.focus-mode .floating-promo-badge {
+      display: none !important;
+    }
+
+    body.focus-mode .book-page-container {
+      max-height: calc(100vh - 134px);
     }
 
     .page-img {
@@ -2852,6 +2877,75 @@
       opacity: 1;
     }
 
+
+    .btn-version {
+      background: linear-gradient(135deg, rgba(16, 185, 129, 0.18), rgba(5, 150, 105, 0.28));
+      border: 1px solid rgba(16, 185, 129, 0.45);
+      color: #6ee7b7;
+      font-weight: 700;
+      font-size: 0.78rem;
+      padding: 5px 10px;
+      position: relative;
+    }
+    .btn-version:hover {
+      background: linear-gradient(135deg, rgba(16, 185, 129, 0.32), rgba(5, 150, 105, 0.42));
+      color: #fff;
+    }
+    .update-dot-alert {
+      position: absolute;
+      top: -4px;
+      right: -4px;
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: #ef4444;
+      border: 2px solid #0f172a;
+      display: none;
+      animation: pulse-promo 1.4s infinite;
+    }
+    .update-dot-alert.active {
+      display: block;
+    }
+    .btn-focus-mode.active {
+      background: linear-gradient(135deg, #0ea5e9, #2563eb);
+      border-color: #60a5fa;
+      color: #fff;
+    }
+    .pen-size-btn {
+      background: rgba(255,255,255,0.06);
+      border: 1px solid var(--border-color);
+      color: #cbd5e1;
+      border-radius: 6px;
+      padding: 3px 7px;
+      font-size: 0.72rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .pen-size-btn.active {
+      background: #2563eb;
+      border-color: #60a5fa;
+      color: #fff;
+    }
+    .update-banner {
+      position: fixed;
+      top: 72px;
+      right: 18px;
+      z-index: 950;
+      background: linear-gradient(135deg, #0f172a, #1e1b4b);
+      border: 1px solid #3b82f6;
+      border-radius: 14px;
+      padding: 14px 16px;
+      width: 340px;
+      box-shadow: 0 20px 50px rgba(0,0,0,0.7);
+      display: none;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .update-banner.show {
+      display: flex;
+      animation: float-promo 4s ease-in-out infinite;
+    }
+
   </style>
 </head>
 <body>
@@ -2859,9 +2953,9 @@
   <!-- TOP HEADER -->
   <header>
     <div class="brand">
-      <div class="logo-icon">🇩🇪</div>
+      <img src="./assets/app_icon.png" alt="Logo" style="width:34px;height:34px;border-radius:9px;object-fit:cover;box-shadow:0 2px 8px rgba(0,0,0,0.45);border:1px solid rgba(255,255,255,0.2);">
       <div>Deutschreise <span style="color:#60a5fa;">6</span></div>
-      <span class="badge">Z-Kitap & Oyun</span>
+      <span class="badge">Z-Kitap v4.0</span>
     </div>
 
     <!-- MODULE SWITCHER TABS -->
@@ -2883,11 +2977,18 @@
     <!-- HEADER CONTROLS (Active in Book Mode) -->
     <!-- GLOBAL QUICK ACTIONS (Always Accessible) -->
     <div class="global-header-controls">
+      <button class="btn btn-focus-mode" id="focus-mode-btn" onclick="toggleSmartboardFocus()" title="Akıllı Tahta Odak Modu (Tanıtımları gizle, tam ders görünümü)">
+        <span>🖥️</span> Tahta Modu
+      </button>
+      <button class="btn btn-version" id="version-btn" onclick="openUpdateModal()" title="Sürüm Bilgisi, Güncelleme Kontrolü ve EXE Kolaylıkları">
+        <span>🔄</span> v4.0
+        <span class="update-dot-alert" id="update-dot-alert"></span>
+      </button>
       <button class="btn btn-promo" onclick="togglePromoModal()" title="Bizim Sitelerimiz ve Dijital Projelerimiz">
         <span>🚀</span> Sitelerimiz
       </button>
       <button class="btn btn-legal" onclick="toggleKvkkModal()" title="6698 Sayılı KVKK ve Çerez Aydınlatma Metni">
-        <span>⚖️</span> Aydınlatma Metni
+        <span>⚖️</span> Aydınlatma
       </button>
       <button class="btn btn-legal" onclick="openCookieSettingsModal()" title="Çerez Tercihlerini Yönet">
         <span>🍪</span> Çerezler
@@ -2907,13 +3008,14 @@
         <option value="9">Lektion 1: Meine Hobbys (s. 9)</option>
         <option value="25">Lektion 2: Mein Tag (s. 25)</option>
         <option value="43">Lektion 3: Die Jahreszeiten & Wetter (s. 43)</option>
+        <option value="63">Lektion 4: Mein Zuhause (s. 63)</option>
       </select>
 
       <!-- PAGE INPUT -->
       <div class="page-input-wrap">
         <span>Sayfa</span>
-        <input type="number" id="page-num-input" min="1" max="62" value="1" onchange="goToPage(this.value)">
-        <span style="color: var(--text-muted)">/ 62</span>
+        <input type="number" id="page-num-input" min="1" max="78" value="1" onchange="goToPage(this.value)">
+        <span style="color: var(--text-muted)">/ 78</span>
       </div>
 
       <!-- SHORTCUTS HELP -->
@@ -3016,19 +3118,29 @@
           </button>
 
           <!-- PEN CONTROLS -->
-          <button class="btn" id="pen-toggle-btn" onclick="togglePenMode()" title="Çizim Kalemi">
+          <button class="btn" id="pen-toggle-btn" onclick="togglePenMode()" title="Çizim Kalemi (Kısayol: P)">
             <svg viewBox="0 0 24 24"><path d="M17 3a2.828 2.828 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5L17 3z"></path></svg>
             <span id="pen-btn-label">Kalem</span>
           </button>
 
           <div class="pen-palette">
-            <div class="color-dot active" style="background: #dc2626;" onclick="setPenColor('#dc2626', 3)"></div>
-            <div class="color-dot" style="background: #2563eb;" onclick="setPenColor('#2563eb', 3)"></div>
-            <div class="color-dot" style="background: #16a34a;" onclick="setPenColor('#16a34a', 3)"></div>
-            <div class="color-dot" style="background: #eab308;" onclick="setPenColor('rgba(234, 179, 8, 0.5)', 14)" title="Fosforlu Kalem"></div>
+            <div class="color-dot active" style="background: #dc2626;" onclick="setPenColor('#dc2626', 3, this)" title="Kırmızı Kalem"></div>
+            <div class="color-dot" style="background: #2563eb;" onclick="setPenColor('#2563eb', 3, this)" title="Mavi Kalem"></div>
+            <div class="color-dot" style="background: #16a34a;" onclick="setPenColor('#16a34a', 3, this)" title="Yeşil Kalem"></div>
+            <div class="color-dot" style="background: #0f172a;" onclick="setPenColor('#0f172a', 3, this)" title="Siyah Kalem"></div>
+            <div class="color-dot" style="background: #eab308;" onclick="setPenColor('rgba(234, 179, 8, 0.45)', 16, this)" title="Fosforlu Kalem"></div>
           </div>
 
-          <button class="btn" onclick="clearCanvas()" title="Tüm Çizimleri Temizle">Silgi</button>
+          <div style="display:flex; align-items:center; gap:4px;">
+            <button class="pen-size-btn active" data-size="3" onclick="setPenSize(3, this)" title="İnce Uç">İnce</button>
+            <button class="pen-size-btn" data-size="6" onclick="setPenSize(6, this)" title="Orta Uç">Orta</button>
+            <button class="pen-size-btn" data-size="11" onclick="setPenSize(11, this)" title="Kalın Uç">Kalın</button>
+          </div>
+
+          <button class="btn" id="eraser-toggle-btn" onclick="toggleEraserMode()" title="Bölgesel Silgi Aracı">🧽 Silgi</button>
+          <button class="btn" onclick="undoCanvas()" title="Son Çizimi Geri Al (Ctrl+Z)">↩️ Geri Al</button>
+          <button class="btn" onclick="clearCanvas()" title="Sayfadaki Tüm Çizimleri Temizle">🗑️ Temizle</button>
+          <button class="btn" onclick="saveAnnotatedPage()" title="Sayfa ve Çizimi PNG Resim Olarak Kaydet">📸 Kaydet</button>
         </div>
 
         <div style="display: flex; align-items: center; gap: 8px;">
@@ -3062,6 +3174,7 @@
           <div class="dict-unit-pill" data-unit="1" onclick="dictApp.setUnitFilter(1)">Ünite 1 (Hobbys)</div>
           <div class="dict-unit-pill" data-unit="2" onclick="dictApp.setUnitFilter(2)">Ünite 2 (Mein Tag)</div>
           <div class="dict-unit-pill" data-unit="3" onclick="dictApp.setUnitFilter(3)">Ünite 3 (Wetter & Kleidung)</div>
+          <div class="dict-unit-pill" data-unit="4" onclick="dictApp.setUnitFilter(4)">Ünite 4 (Mein Zuhause)</div>
 
           <select id="dict-category-filter" class="dict-cat-select" onchange="dictApp.setCategoryFilter(this.value)">
             <option value="all">Tüm Kategoriler</option>
@@ -3132,6 +3245,7 @@
             <button class="btn" onclick="gameHub.initMemoryGame(1)">Ünite 1</button>
             <button class="btn" onclick="gameHub.initMemoryGame(2)">Ünite 2</button>
             <button class="btn" onclick="gameHub.initMemoryGame(3)">Ünite 3</button>
+            <button class="btn" onclick="gameHub.initMemoryGame(4)">Ünite 4</button>
             <button class="btn btn-primary" onclick="gameHub.initMemoryGame(0)">Yeniden Başlat</button>
           </div>
         </div>
@@ -3279,7 +3393,7 @@
       <div class="modal-header">
         <div style="display:flex; align-items:center; gap:8px;">
           <span style="font-size:1.3rem;">🎧</span>
-          <h3 style="font-size:1.15rem; font-weight:800; color:#fff;">Tüm Dinleme Metinleri (Tracks 01-15)</h3>
+          <h3 style="font-size:1.15rem; font-weight:800; color:#fff;">Tüm Dinleme Metinleri (Tracks 01-30)</h3>
         </div>
         <button class="btn" onclick="toggleTracksModal()" style="padding:4px 8px;">✕</button>
       </div>
@@ -3795,6 +3909,65 @@
     </div>
   </div>
 
+
+  <!-- FLOATING UPDATE BANNER (Eski Sürüm Kullananlara Bildirim) -->
+  <div id="update-alert-banner" class="update-banner">
+    <div style="display:flex; align-items:center; justify-content:space-between;">
+      <strong style="color:#6ee7b7; font-size:0.95rem;" id="ub-title">🔔 Yeni Güncelleme Hazır!</strong>
+      <button class="btn" style="padding:2px 8px; font-size:0.75rem;" onclick="dismissUpdateBanner()">✕</button>
+    </div>
+    <p style="font-size:0.8rem; color:#cbd5e1; line-height:1.4; margin:0;" id="ub-desc">
+      Yeni bir Z-Kitap sürümü yayınlandı.
+    </p>
+    <div style="display:flex; gap:8px; margin-top:4px;">
+      <button class="btn btn-primary" style="flex:1; justify-content:center;" onclick="openUpdateModal()">Yenilikleri Gör & İndir</button>
+    </div>
+  </div>
+
+  <!-- MODAL: VERSION, UPDATE CHECKER & EXE UTILITIES -->
+  <div class="modal-overlay" id="update-modal" onclick="closeUpdateModal()">
+    <div class="modal-card" style="max-width: 560px;" onclick="event.stopPropagation()">
+      <div class="modal-header">
+        <div style="display:flex; align-items:center; gap:10px;">
+          <img src="./assets/app_icon.png" alt="Logo" style="width:36px;height:36px;border-radius:8px;">
+          <div>
+            <h3 style="font-size:1.15rem; font-weight:800; color:#fff; margin:0;">Deutschreise 6 Z-Kitap — Sürüm & EXE Merkezi</h3>
+            <p style="font-size:0.8rem; color:var(--text-muted); margin:2px 0 0 0;">Yüklü Sürüm: <strong style="color:#6ee7b7;" id="installed-ver-label">v4.0.0</strong> (03.12.2026)</p>
+          </div>
+        </div>
+        <button class="btn" onclick="closeUpdateModal()" style="padding:4px 10px;">✕</button>
+      </div>
+
+      <div id="update-status-box" style="background:rgba(30,41,59,0.75); border:1px solid var(--border-color); border-radius:12px; padding:14px; margin-bottom:14px;">
+        <div style="font-weight:700; color:#f8fafc; margin-bottom:4px;" id="update-status-title">✅ Sürüm Durumu</div>
+        <div style="font-size:0.84rem; color:#94a3b8;" id="update-status-text">Güncelleme sunucusu kontrol ediliyor...</div>
+        <div id="update-download-wrap" style="display:none; margin-top:10px;">
+          <a id="update-download-link" href="https://github.com/mahmut715mahmut-lab/almanca-6/releases" target="_blank" rel="noopener noreferrer" class="btn btn-primary" style="text-decoration:none; display:inline-flex;">
+            ⬇️ Yeni Sürümü İndir
+          </a>
+        </div>
+      </div>
+
+      <div style="background:rgba(15,23,42,0.75); border:1px solid var(--border-color); border-radius:12px; padding:14px; margin-bottom:14px;">
+        <div style="font-weight:800; color:#60a5fa; font-size:0.9rem; margin-bottom:8px;">✨ Sürüm 4.0 Yenilikleri</div>
+        <ul style="padding-left:18px; font-size:0.83rem; color:#cbd5e1; line-height:1.6;">
+          <li><strong>4. Ünite Eklendi (Lektion 4: Mein Zuhause, s. 63–78):</strong> Tüm ders sayfaları, kırmızı cevap anahtarları, gerçek Track 25–30 dinleme sesleri, Sesli Sözlük kelimeleri ve hafıza oyunu desteği.</li>
+          <li><strong>Gelişmiş Çizim Kalemi & İki Parmakla Büyütme:</strong> Akıllı tahta kalemi düzeltildi; 5 renk, ince/orta/kalın uç, bölgesel Silgi, Geri Al (Ctrl+Z), PNG Kaydet ve iki elle/iki parmakla yakınlaştırma & kaydırma eklendi.</li>
+          <li><strong>Otomatik Güncelleme Bildirimi:</strong> Eski sürüm kullanan bilgisayarlara yeni sürüm yayınlandığında otomatik güncelleme haberi verilir.</li>
+          <li><strong>Masaüstü EXE Kolaylıkları:</strong> Özel uygulama simgesi, çevrimdışı çalışma, Tahta Odak Modu ve 1 tıkla Masaüstü Kısayolu oluşturma.</li>
+        </ul>
+      </div>
+
+      <div style="display:flex; flex-wrap:wrap; gap:8px; justify-content:space-between; align-items:center;">
+        <div style="display:flex; gap:8px; flex-wrap:wrap;">
+          <button class="btn btn-primary" onclick="checkForAppUpdates(true)">🔄 Şimdi Güncelleme Denetle</button>
+          <button class="btn" id="exe-shortcut-btn" onclick="createDesktopShortcutFromApp()">🖥️ Masaüstü Kısayolu Ekle</button>
+        </div>
+        <button class="btn" onclick="closeUpdateModal()">Kapat</button>
+      </div>
+    </div>
+  </div>
+
   <!-- QUICK TOAST NOTIFICATION -->
   <div id="quick-toast" class="quick-toast"></div>
 
@@ -3860,7 +4033,14 @@
 
   <!-- MAIN APP CONTROLLER -->
   <script>
-    const TOTAL_PAGES = 62;
+    const APP_VERSION = "4.0.0";
+    const APP_BUILD_DATE = "2026-12-03";
+    const REMOTE_VERSION_URLS = [
+      "https://raw.githubusercontent.com/mahmut715mahmut-lab/almanca-6/main/version.json",
+      "./version.json"
+    ];
+
+    const TOTAL_PAGES = 78;
     let currentPage = 1;
     let showAnswers = false;
     let zoomLevel = 1.0;
@@ -3870,7 +4050,8 @@
     const EXERCISE_PAGES = new Set([
       13, 14, 15, 17, 18, 19, 21, 22,
       27, 28, 29, 31, 32, 34, 35, 36, 37, 38, 40,
-      45, 46, 48, 49, 50, 51, 52, 53, 55, 56, 57, 58, 59, 60, 61
+      45, 46, 48, 49, 50, 51, 52, 53, 55, 56, 57, 58, 59, 60, 61,
+      66, 67, 68, 70, 73, 74, 75, 76, 77
     ]);
 
     // Audio tracks mapping
@@ -3904,7 +4085,22 @@
       51: [{ track: 21, file: 'track-21.wav', top: '7%', left: '78%' }],
       52: [{ track: 22, file: 'track-22.wav', top: '45%', left: '81%' }],
       54: [{ track: 23, file: 'track-23.wav', top: '54%', left: '78%' }],
-      57: [{ track: 24, file: 'track-24.wav', top: '33%', left: '78%' }]
+      57: [{ track: 24, file: 'track-24.wav', top: '33%', left: '78%' }],
+      65: [{ track: 25, file: 'Deutschreise Sicher Unterwegs 6. Klasse-Track 25.wav', ttsKey: 'tts:u4_t25', top: '18%', left: '78%' }],
+      66: [{ track: 26, file: 'Deutschreise Sicher Unterwegs 6. Klasse-Track 26.wav', ttsKey: 'tts:u4_t26', top: '11%', left: '78%' }],
+      67: [{ track: 27, file: 'Deutschreise Sicher Unterwegs 6. Klasse-Track 27.wav', ttsKey: 'tts:u4_t27', top: '61%', left: '78%' }],
+      69: [{ track: 28, file: 'Deutschreise Sicher Unterwegs 6. Klasse-Track 28.wav', ttsKey: 'tts:u4_t28', top: '48%', left: '78%' }],
+      73: [{ track: 29, file: 'Deutschreise Sicher Unterwegs 6. Klasse-Track 29.wav', ttsKey: 'tts:u4_t29', top: '20%', left: '78%' }],
+      75: [{ track: 30, file: 'Deutschreise Sicher Unterwegs 6. Klasse-Track 30.wav', ttsKey: 'tts:u4_t30', top: '49%', left: '78%' }]
+    };
+
+    const UNIT4_TTS_SCRIPTS = {
+      'tts:u4_t25': 'Nummer eins: die Küche. Nummer zwei: das Schlafzimmer. Nummer drei: das Wohnzimmer. Nummer vier: das Kinderzimmer. Nummer fünf: das Badezimmer. Nummer sechs: die Toilette. Nummer sieben: der Flur. Nummer acht: der Garten. Nummer neun: die Garage.',
+      'tts:u4_t26': 'Hallo! Hallo! Wir haben drei Zimmer. Ein Wohnzimmer, ein Schlafzimmer, ein Kinderzimmer, ein Badezimmer, eine Küche. Hallo! Hallo! Wir haben drei Zimmer.',
+      'tts:u4_t27': 'a: Ege sagt: Mein Vater kocht in der Küche. b: Ezgi sagt: Meine Mutter liest im Wohnzimmer ein Buch. c: Ömer sagt: Mein Bruder schläft im Schlafzimmer. d: İpek sagt: Meine Schwester spielt im Kinderzimmer.',
+      'tts:u4_t28': 'groß. klein. hell. dunkel. neu. alt. schön. gemütlich.',
+      'tts:u4_t29': 'Die Möbel: der Schreibtisch, der Schrank, der Kühlschrank, der Stuhl, die Stühle, das Sofa, das Bett. Die Gegenstände: der Teppich, die Lampe, der Computer, der Ball, das Kissen.',
+      'tts:u4_t30': 'Nummer eins: Das Sofa ist gemütlich. Nummer zwei: Der Schreibtisch ist klein. Nummer drei: Der Kühlschrank ist neu. Nummer vier: Die Stühle sind groß.'
     };
 
     // Full tracks listing for modal
@@ -3932,7 +4128,13 @@
       { track: 21, file: 'track-21.wav', page: 51, unit: 3, title: 'Lektion 3: Wetterausdrücke (Aussprache)' },
       { track: 22, file: 'track-22.wav', page: 52, unit: 3, title: 'Lektion 3: Wie ist das Wetter? (Hörtext)' },
       { track: 23, file: 'track-23.wav', page: 54, unit: 3, title: 'Lektion 3: Kleidungsstücke (Aussprache)' },
-      { track: 24, file: 'track-24.wav', page: 57, unit: 3, title: 'Lektion 3: Was brauchen die Kinder? (Hörtext)' }
+      { track: 24, file: 'track-24.wav', page: 57, unit: 3, title: 'Lektion 3: Was brauchen die Kinder? (Hörtext)' },
+      { track: 25, file: 'Deutschreise Sicher Unterwegs 6. Klasse-Track 25.wav', ttsKey: 'tts:u4_t25', page: 65, unit: 4, title: 'Lektion 4: Die Wohnräume (Odalar)' },
+      { track: 26, file: 'Deutschreise Sicher Unterwegs 6. Klasse-Track 26.wav', ttsKey: 'tts:u4_t26', page: 66, unit: 4, title: 'Lektion 4: Das Lied - Wir haben drei Zimmer' },
+      { track: 27, file: 'Deutschreise Sicher Unterwegs 6. Klasse-Track 27.wav', ttsKey: 'tts:u4_t27', page: 67, unit: 4, title: 'Lektion 4: Wer macht was im Haus?' },
+      { track: 28, file: 'Deutschreise Sicher Unterwegs 6. Klasse-Track 28.wav', ttsKey: 'tts:u4_t28', page: 69, unit: 4, title: 'Lektion 4: Adjektive (groß, klein, hell, gemütlich)' },
+      { track: 29, file: 'Deutschreise Sicher Unterwegs 6. Klasse-Track 29.wav', ttsKey: 'tts:u4_t29', page: 73, unit: 4, title: 'Lektion 4: Die Möbel und die Gegenstände' },
+      { track: 30, file: 'Deutschreise Sicher Unterwegs 6. Klasse-Track 30.wav', ttsKey: 'tts:u4_t30', page: 75, unit: 4, title: 'Lektion 4: Möbel beschreiben (Hörtext)' }
     ];
 
     // DOM Elements
@@ -4010,6 +4212,7 @@
     window.addEventListener('DOMContentLoaded', () => {
       initThumbnails();
       initCanvases();
+      if (typeof initSmartboardGestures === 'function') initSmartboardGestures();
       initTracksModal();
       loadPage(1);
       if (typeof dictApp !== 'undefined') {
@@ -4025,11 +4228,17 @@
       currentPage = Math.max(1, Math.min(TOTAL_PAGES, parseInt(page)));
       pageNumInput.value = currentPage;
 
+      // Save current canvas drawings before switching pages
+      if (typeof saveCurrentPageDrawings === 'function') {
+        saveCurrentPageDrawings();
+      }
+
       // Update Unit selector
       if (currentPage < 9) unitSelect.value = "1";
       else if (currentPage < 25) unitSelect.value = "9";
       else if (currentPage < 43) unitSelect.value = "25";
-      else unitSelect.value = "43";
+      else if (currentPage < 63) unitSelect.value = "43";
+      else unitSelect.value = "63";
 
       if (!isDoublePage || currentPage === 1) {
         // SINGLE PAGE VIEW
@@ -4074,8 +4283,10 @@
         }
       }
 
-      // Clear drawing on page change
-      clearCanvas();
+      // Restore saved drawings for the newly loaded page(s)
+      if (typeof restoreCurrentPageDrawings === 'function') {
+        restoreCurrentPageDrawings();
+      }
 
       // Update thumbnail active
       updateThumbnailsActive();
@@ -4150,23 +4361,65 @@
           <svg viewBox="0 0 24 24"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon><path d="M19.07 4.93a10 10 0 0 1 0 14.14M15.54 8.46a5 5 0 0 1 0 7.07"></path></svg>
           <span>Track ${item.track}</span>
         `;
-        hs.onclick = () => playAudio(item.track, item.file);
+        hs.onclick = () => playAudio(item.track, item.file, item.ttsKey || '');
         layer.appendChild(hs);
       });
     }
 
-    function playAudio(trackNum, fileName) {
-      const path = `./${encodeURIComponent('ses - Kopya')}/${fileName}`;
+    function playAudio(trackNum, fileName, ttsKey = '') {
+      if ('speechSynthesis' in window) window.speechSynthesis.cancel();
+      if (fileName && fileName.startsWith('tts:')) {
+        return playAudioTtsFallback(trackNum, fileName);
+      }
+      const path = `./${encodeURIComponent('ses - Kopya')}/${encodeURIComponent(fileName)}`;
+      htmlAudio.onerror = () => {
+        if (ttsKey && UNIT4_TTS_SCRIPTS[ttsKey]) {
+          playAudioTtsFallback(trackNum, ttsKey);
+        }
+      };
       htmlAudio.src = path;
       audioTrackTitle.textContent = `Track ${trackNum}`;
       audioPlayerBar.classList.add('active');
-      htmlAudio.play();
+      htmlAudio.play().catch(err => {
+        console.warn('Audio play error:', err);
+        if (ttsKey && UNIT4_TTS_SCRIPTS[ttsKey]) {
+          playAudioTtsFallback(trackNum, ttsKey);
+        }
+      });
       updatePlayIcon(true);
     }
 
+    function playAudioTtsFallback(trackNum, ttsKey) {
+      const scriptText = UNIT4_TTS_SCRIPTS[ttsKey];
+      if (!scriptText) return;
+      htmlAudio.pause();
+      audioPlayerBar.classList.add('active');
+      audioTrackTitle.textContent = `Track ${trackNum} (Sesli Okuma)`;
+      audioSeek.value = 0;
+      audioTime.textContent = '🔊 DE';
+      updatePlayIcon(true);
+      if ('speechSynthesis' in window) {
+        window.speechSynthesis.cancel();
+        const utter = new SpeechSynthesisUtterance(scriptText);
+        utter.lang = 'de-DE';
+        utter.rate = 0.85;
+        utter.onend = () => updatePlayIcon(false);
+        window.speechSynthesis.speak(utter);
+      } else if (typeof speakGerman === 'function') {
+        speakGerman(scriptText);
+      }
+    }
+
     function toggleAudioPlay() {
+      if (audioTrackTitle.textContent.includes('Sesli Okuma') && 'speechSynthesis' in window) {
+        if (window.speechSynthesis.speaking) {
+          window.speechSynthesis.cancel();
+          updatePlayIcon(false);
+        }
+        return;
+      }
       if (htmlAudio.paused) {
-        htmlAudio.play();
+        htmlAudio.play().catch(() => {});
         updatePlayIcon(true);
       } else {
         htmlAudio.pause();
@@ -4204,6 +4457,7 @@
 
     function closeAudioPlayer() {
       htmlAudio.pause();
+      if ('speechSynthesis' in window) window.speechSynthesis.cancel();
       audioPlayerBar.classList.remove('active');
     }
 
@@ -4219,7 +4473,7 @@
             <div class="track-meta">Ünite ${t.unit} • Sayfa ${t.page}</div>
           </div>
           <div style="display:flex; gap:8px;">
-            <button class="btn btn-primary" onclick="playAudio(${t.track}, '${t.file}'); toggleTracksModal();">
+            <button class="btn btn-primary" onclick="playAudio(${t.track}, '${t.file}', '${t.ttsKey || ''}'); toggleTracksModal();">
               ▶ Dinle
             </button>
             <button class="btn" onclick="loadPage(${t.page}); toggleTracksModal();">
@@ -4274,178 +4528,646 @@
       thumbDrawer.classList.toggle('active');
     }
 
-    // ZOOM & PAN
+    // ZOOM & PAN (İKİ ELLE / İKİ PARMAK PINCH-ZOOM + KAYDIRMA DESTEĞİ)
+    let panX = 0;
+    let panY = 0;
+    const bookPointers = new Map();
+    let pinchStartDist = 0;
+    let pinchStartZoom = 1.0;
+    let pinchStartPanX = 0;
+    let pinchStartPanY = 0;
+    let pinchStartMid = { x: 0, y: 0 };
+    let isPanning = false;
+    let panDragStart = { x: 0, y: 0 };
+    let panDragOrigin = { x: 0, y: 0 };
+    let strokeStartTime = 0;
+
     function zoomIn() {
-      zoomLevel = Math.min(2.5, zoomLevel + 0.2);
+      zoomLevel = Math.min(3.5, zoomLevel + 0.25);
       applyZoom();
     }
 
     function zoomOut() {
-      zoomLevel = Math.max(0.7, zoomLevel - 0.2);
+      zoomLevel = Math.max(0.6, zoomLevel - 0.25);
+      if (zoomLevel <= 1.0) { panX = 0; panY = 0; }
       applyZoom();
     }
 
     function resetZoom() {
       zoomLevel = 1.0;
+      panX = 0;
+      panY = 0;
       applyZoom();
     }
 
     function applyZoom() {
-      pageStage.style.transform = `scale(${zoomLevel})`;
+      pageStage.style.transform = `translate(${panX}px, ${panY}px) scale(${zoomLevel})`;
       document.getElementById('zoom-val').textContent = `${Math.round(zoomLevel * 100)}%`;
     }
 
-    // FULLSCREEN
-    function toggleFullscreen() {
-      sounds.playClick();
-      if (!document.fullscreenElement) {
-        document.documentElement.requestFullscreen();
-      } else {
-        if (document.exitFullscreen) document.exitFullscreen();
+    function abortAccidentalPinchStroke() {
+      if (isDrawing) {
+        isDrawing = false;
+        activePointerId = null;
+        if (Date.now() - strokeStartTime < 350 && activeCanvas) {
+          const stack = undoStacks.get(activeCanvas);
+          if (stack && stack.length > 0) {
+            const prevData = stack.pop();
+            undoStacks.set(activeCanvas, stack);
+            const ctx = activeCanvas.getContext('2d');
+            ctx.clearRect(0, 0, activeCanvas.width, activeCanvas.height);
+            const img = new Image();
+            img.onload = () => {
+              ctx.drawImage(img, 0, 0, activeCanvas.width, activeCanvas.height);
+            };
+            img.src = prevData;
+          }
+        }
       }
     }
 
-    // DRAWING & SMARTBOARD CANVASES (EKSİKSİZ POINTER & DOKUNMATİK DESTEĞİ)
+    function initSmartboardGestures() {
+      const bookMod = document.getElementById('book-module');
+      if (!bookMod || !pageStage) return;
+
+      // Capture pointer changes for two-hand pinch-zoom & pan
+      bookMod.addEventListener('pointerdown', (e) => {
+        if (e.target && e.target.closest && e.target.closest('footer, .flip-btn, .audio-hotspot, .audio-player-bar, .thumb-drawer')) {
+          return;
+        }
+        bookPointers.set(e.pointerId, { x: e.clientX, y: e.clientY, type: e.pointerType });
+
+        if (bookPointers.size === 2) {
+          abortAccidentalPinchStroke();
+          const pts = Array.from(bookPointers.values());
+          pinchStartDist = Math.hypot(pts[1].x - pts[0].x, pts[1].y - pts[0].y);
+          pinchStartZoom = zoomLevel;
+          pinchStartPanX = panX;
+          pinchStartPanY = panY;
+          pinchStartMid = { x: (pts[0].x + pts[1].x) / 2, y: (pts[0].y + pts[1].y) / 2 };
+          isPanning = false;
+        } else if (bookPointers.size === 1 && !penActive && zoomLevel > 1.0) {
+          isPanning = true;
+          panDragStart = { x: e.clientX, y: e.clientY };
+          panDragOrigin = { x: panX, y: panY };
+        }
+      }, true);
+
+      window.addEventListener('pointermove', (e) => {
+        if (!bookPointers.has(e.pointerId)) return;
+        bookPointers.set(e.pointerId, { x: e.clientX, y: e.clientY, type: e.pointerType });
+
+        if (bookPointers.size >= 2) {
+          if (e.cancelable) e.preventDefault();
+          abortAccidentalPinchStroke();
+          const pts = Array.from(bookPointers.values());
+          const dist = Math.hypot(pts[1].x - pts[0].x, pts[1].y - pts[0].y);
+          const mid = { x: (pts[0].x + pts[1].x) / 2, y: (pts[0].y + pts[1].y) / 2 };
+
+          if (pinchStartDist > 12) {
+            const newZoom = Math.max(0.6, Math.min(3.5, pinchStartZoom * (dist / pinchStartDist)));
+            zoomLevel = newZoom;
+            panX = pinchStartPanX + (mid.x - pinchStartMid.x);
+            panY = pinchStartPanY + (mid.y - pinchStartMid.y);
+            applyZoom();
+          }
+        } else if (bookPointers.size === 1 && isPanning && !penActive && zoomLevel > 1.0) {
+          panX = panDragOrigin.x + (e.clientX - panDragStart.x);
+          panY = panDragOrigin.y + (e.clientY - panDragStart.y);
+          applyZoom();
+        }
+      }, { passive: false });
+
+      const removeBookPointer = (e) => {
+        if (bookPointers.has(e.pointerId)) {
+          bookPointers.delete(e.pointerId);
+        }
+        if (bookPointers.size < 2) {
+          pinchStartDist = 0;
+        }
+        if (bookPointers.size === 0) {
+          isPanning = false;
+        }
+      };
+      window.addEventListener('pointerup', removeBookPointer);
+      window.addEventListener('pointercancel', removeBookPointer);
+
+      // Precision touchpad pinch & wheel zoom
+      bookMod.addEventListener('wheel', (e) => {
+        if (e.target && e.target.closest && e.target.closest('footer, .thumb-drawer')) return;
+        e.preventDefault();
+        const factor = e.ctrlKey ? 0.015 : 0.12;
+        const delta = e.ctrlKey ? -e.deltaY * factor : (e.deltaY < 0 ? factor : -factor);
+        zoomLevel = Math.max(0.6, Math.min(3.5, zoomLevel + delta));
+        if (zoomLevel <= 1.0) { panX = 0; panY = 0; }
+        applyZoom();
+      }, { passive: false });
+    }
+
+    // FULLSCREEN (EXE & TARAYICI DESTEKLİ)
+    function toggleFullscreen() {
+      if (typeof sounds !== 'undefined') sounds.playClick();
+      if (window.pywebview && window.pywebview.api && window.pywebview.api.toggle_fullscreen) {
+        window.pywebview.api.toggle_fullscreen();
+        return;
+      }
+      if (!document.fullscreenElement) {
+        if (document.documentElement.requestFullscreen) {
+          document.documentElement.requestFullscreen().catch(() => {});
+        }
+      } else {
+        if (document.exitFullscreen) document.exitFullscreen().catch(() => {});
+      }
+    }
+
+    // ====================================================
+    // BULLETPROOF DRAWING & SMARTBOARD CANVASES
+    // ====================================================
     let isDrawing = false;
     let penActive = false;
+    let isEraser = false;
     let penColor = '#dc2626';
     let penWidth = 3;
+    let isHighlighter = false;
     let activeCanvas = canvas1;
     let activeCtx = ctx1;
     let lastPenX = 0;
     let lastPenY = 0;
+    let activePointerId = null;
+
+    // Per-page saved annotations (Map<pageNum, dataURL>)
+    const pageDrawingsMap = new Map();
+    const undoStacks = new WeakMap();
+    let displayedPages = { left: 1, right: null };
+
+    function getCanvasPageNum(cvs) {
+      return cvs === canvas1 ? displayedPages.left : displayedPages.right;
+    }
+
+    function saveCanvasUndoSnapshot(cvs) {
+      if (!cvs || cvs.width === 0 || cvs.height === 0) return;
+      let stack = undoStacks.get(cvs) || [];
+      try {
+        stack.push(cvs.toDataURL('image/png'));
+        if (stack.length > 20) stack.shift();
+        undoStacks.set(cvs, stack);
+      } catch (e) {}
+    }
+
+    function saveCurrentPageDrawings() {
+      try {
+        if (displayedPages.left && canvas1 && canvas1.width > 0 && canvas1.height > 0) {
+          pageDrawingsMap.set(displayedPages.left, canvas1.toDataURL('image/png'));
+        }
+        if (displayedPages.right && canvas2 && canvas2.width > 0 && canvas2.height > 0 && pageContainer2.style.display !== 'none') {
+          pageDrawingsMap.set(displayedPages.right, canvas2.toDataURL('image/png'));
+        }
+      } catch (e) {}
+    }
+
+    function restoreCurrentPageDrawings() {
+      // Update displayedPages according to currentPage & isDoublePage
+      if (!isDoublePage || currentPage === 1) {
+        displayedPages = { left: currentPage, right: null };
+      } else {
+        const leftP = (currentPage % 2 === 0) ? currentPage : currentPage - 1;
+        const rightP = leftP + 1 <= TOTAL_PAGES ? leftP + 1 : null;
+        displayedPages = { left: leftP, right: rightP };
+      }
+
+      syncCanvasSizes(false);
+
+      [
+        { cvs: canvas1, ctx: ctx1, pg: displayedPages.left },
+        { cvs: canvas2, ctx: ctx2, pg: displayedPages.right }
+      ].forEach(item => {
+        if (!item.cvs || !item.ctx) return;
+        item.ctx.clearRect(0, 0, item.cvs.width, item.cvs.height);
+        undoStacks.set(item.cvs, []);
+        if (item.pg && pageDrawingsMap.has(item.pg)) {
+          const dataUrl = pageDrawingsMap.get(item.pg);
+          const img = new Image();
+          img.onload = () => {
+            if (item.cvs.width > 0 && item.cvs.height > 0) {
+              item.ctx.drawImage(img, 0, 0, item.cvs.width, item.cvs.height);
+            }
+          };
+          img.src = dataUrl;
+        }
+      });
+    }
 
     function getCanvasPoint(e, cvs) {
       const rect = cvs.getBoundingClientRect();
+      const clientX = (e.touches && e.touches.length) ? e.touches[0].clientX : e.clientX;
+      const clientY = (e.touches && e.touches.length) ? e.touches[0].clientY : e.clientY;
       const scaleX = cvs.width / (rect.width || 1);
       const scaleY = cvs.height / (rect.height || 1);
       return {
-        x: (e.clientX - rect.left) * scaleX,
-        y: (e.clientY - rect.top) * scaleY
+        x: (clientX - rect.left) * scaleX,
+        y: (clientY - rect.top) * scaleY
       };
     }
 
-    function syncCanvasSizes() {
+    function syncCanvasSizes(preserveContent = true) {
       [canvas1, canvas2].forEach((cvs, idx) => {
         const container = idx === 0 ? pageContainer1 : pageContainer2;
-        if (!container) return;
-        const rect = container.getBoundingClientRect();
-        const w = Math.round(rect.width);
-        const h = Math.round(rect.height);
-        if (w > 0 && h > 0 && (cvs.width !== w || cvs.height !== h)) {
-          // Çizimi koru
-          const temp = document.createElement('canvas');
-          temp.width = cvs.width || 1;
-          temp.height = cvs.height || 1;
-          const tctx = temp.getContext('2d');
-          if (cvs.width > 0 && cvs.height > 0) {
-            tctx.drawImage(cvs, 0, 0);
-          }
+        if (!container || !cvs) return;
+        // Use untransformed clientWidth/clientHeight so CSS zoom scale doesn't break buffer size!
+        let w = Math.round(container.clientWidth);
+        let h = Math.round(container.clientHeight);
+        if (w <= 0 || h <= 0) return;
 
+        if (cvs.width !== w || cvs.height !== h) {
+          let snapshot = null;
+          if (preserveContent && cvs.width > 0 && cvs.height > 0) {
+            snapshot = document.createElement('canvas');
+            snapshot.width = cvs.width;
+            snapshot.height = cvs.height;
+            snapshot.getContext('2d').drawImage(cvs, 0, 0);
+          }
           cvs.width = w;
           cvs.height = h;
-          const ctx = cvs.getContext('2d');
-          if (temp.width > 1 && temp.height > 1) {
-            ctx.drawImage(temp, 0, 0, w, h);
+          if (snapshot) {
+            cvs.getContext('2d').drawImage(snapshot, 0, 0, w, h);
           }
         }
       });
     }
 
-    function initCanvases() {
-      syncCanvasSizes();
-      window.addEventListener('resize', syncCanvasSizes);
-      if (pageImg1) pageImg1.addEventListener('load', syncCanvasSizes);
-      if (pageImg2) pageImg2.addEventListener('load', syncCanvasSizes);
-
-      [canvas1, canvas2].forEach(cvs => {
-        // POINTER DOWN: Fare, Dokunmatik Ekran & Akıllı Tahta Kalemi
-        cvs.addEventListener('pointerdown', (e) => {
-          if (!penActive) return;
-          e.preventDefault();
-          try { cvs.setPointerCapture(e.pointerId); } catch (_) {}
-          isDrawing = true;
-          activeCanvas = cvs;
-          activeCtx = cvs.getContext('2d');
-
-          const pt = getCanvasPoint(e, cvs);
-          lastPenX = pt.x;
-          lastPenY = pt.y;
-
-          // Nokta atışı başlangıç noktası çiz
-          activeCtx.beginPath();
-          activeCtx.arc(pt.x, pt.y, penWidth / 2, 0, Math.PI * 2);
-          activeCtx.fillStyle = penColor;
-          activeCtx.fill();
-        });
-
-        // POINTER MOVE: Çizgi çekme
-        cvs.addEventListener('pointermove', (e) => {
-          if (!isDrawing || !penActive || cvs !== activeCanvas) return;
-          e.preventDefault();
-          const pt = getCanvasPoint(e, cvs);
-
-          activeCtx.beginPath();
-          activeCtx.strokeStyle = penColor;
-          activeCtx.lineWidth = penWidth;
-          activeCtx.lineCap = 'round';
-          activeCtx.lineJoin = 'round';
-          activeCtx.moveTo(lastPenX, lastPenY);
-          activeCtx.lineTo(pt.x, pt.y);
-          activeCtx.stroke();
-
-          lastPenX = pt.x;
-          lastPenY = pt.y;
-        });
-
-        // POINTER UP / CANCEL
-        const endStroke = (e) => {
-          if (isDrawing) {
-            isDrawing = false;
-            try { cvs.releasePointerCapture(e.pointerId); } catch (_) {}
-          }
-        };
-        cvs.addEventListener('pointerup', endStroke);
-        cvs.addEventListener('pointercancel', endStroke);
-        cvs.addEventListener('lostpointercapture', endStroke);
-      });
+    function applyStrokeStyle(ctx) {
+      ctx.lineCap = 'round';
+      ctx.lineJoin = 'round';
+      if (isEraser) {
+        ctx.globalCompositeOperation = 'destination-out';
+        ctx.strokeStyle = 'rgba(0,0,0,1)';
+        ctx.fillStyle = 'rgba(0,0,0,1)';
+        ctx.lineWidth = Math.max(18, penWidth * 4);
+      } else {
+        ctx.globalCompositeOperation = 'source-over';
+        ctx.strokeStyle = penColor;
+        ctx.fillStyle = penColor;
+        ctx.lineWidth = isHighlighter ? Math.max(14, penWidth * 3) : penWidth;
+      }
     }
 
-    function togglePenMode() {
-      sounds.playClick();
-      penActive = !penActive;
+    function beginCanvasStroke(e, cvs) {
+      if (!penActive) return;
+      if (bookPointers.size >= 2 || (e.touches && e.touches.length >= 2)) return;
+      if (e.button !== undefined && e.button !== 0 && e.pointerType === 'mouse') return;
+      if (e.cancelable) e.preventDefault();
+
+      syncCanvasSizes(true);
+      if (cvs.width === 0 || cvs.height === 0) return;
+
+      saveCanvasUndoSnapshot(cvs);
+      strokeStartTime = Date.now();
+      isDrawing = true;
+      activeCanvas = cvs;
+      activeCtx = cvs.getContext('2d');
+      activePointerId = e.pointerId !== undefined ? e.pointerId : null;
+      if (activePointerId !== null && cvs.setPointerCapture) {
+        try { cvs.setPointerCapture(activePointerId); } catch (_) {}
+      }
+
+      const pt = getCanvasPoint(e, cvs);
+      lastPenX = pt.x;
+      lastPenY = pt.y;
+
+      applyStrokeStyle(activeCtx);
+      activeCtx.beginPath();
+      activeCtx.arc(pt.x, pt.y, activeCtx.lineWidth / 2, 0, Math.PI * 2);
+      activeCtx.fill();
+    }
+
+    function moveCanvasStroke(e, cvs) {
+      if (!isDrawing || !penActive || cvs !== activeCanvas) return;
+      if (activePointerId !== null && e.pointerId !== undefined && e.pointerId !== activePointerId) return;
+      if (e.cancelable) e.preventDefault();
+
+      const pt = getCanvasPoint(e, cvs);
+      applyStrokeStyle(activeCtx);
+      activeCtx.beginPath();
+      activeCtx.moveTo(lastPenX, lastPenY);
+      activeCtx.lineTo(pt.x, pt.y);
+      activeCtx.stroke();
+
+      lastPenX = pt.x;
+      lastPenY = pt.y;
+    }
+
+    function endCanvasStroke(e) {
+      if (!isDrawing) return;
+      isDrawing = false;
+      if (activeCanvas && activePointerId !== null && activeCanvas.releasePointerCapture) {
+        try { activeCanvas.releasePointerCapture(activePointerId); } catch (_) {}
+      }
+      activePointerId = null;
+      if (activeCtx) {
+        activeCtx.globalCompositeOperation = 'source-over';
+      }
+      saveCurrentPageDrawings();
+    }
+
+    function initCanvases() {
+      syncCanvasSizes(false);
+      window.addEventListener('resize', () => syncCanvasSizes(true));
+      if (pageImg1) pageImg1.addEventListener('load', () => syncCanvasSizes(true));
+      if (pageImg2) pageImg2.addEventListener('load', () => syncCanvasSizes(true));
+
+      if (typeof ResizeObserver !== 'undefined') {
+        const ro = new ResizeObserver(() => syncCanvasSizes(true));
+        if (pageContainer1) ro.observe(pageContainer1);
+        if (pageContainer2) ro.observe(pageContainer2);
+      }
+
+      const supportsPointer = 'PointerEvent' in window;
+      [canvas1, canvas2].forEach(cvs => {
+        if (!cvs) return;
+        if (supportsPointer) {
+          cvs.addEventListener('pointerdown', (e) => beginCanvasStroke(e, cvs), { passive: false });
+          cvs.addEventListener('pointermove', (e) => moveCanvasStroke(e, cvs), { passive: false });
+          cvs.addEventListener('pointerup', endCanvasStroke);
+          cvs.addEventListener('pointercancel', endCanvasStroke);
+          cvs.addEventListener('lostpointercapture', endCanvasStroke);
+        } else {
+          cvs.addEventListener('mousedown', (e) => beginCanvasStroke(e, cvs));
+          cvs.addEventListener('mousemove', (e) => moveCanvasStroke(e, cvs));
+          cvs.addEventListener('touchstart', (e) => beginCanvasStroke(e, cvs), { passive: false });
+          cvs.addEventListener('touchmove', (e) => moveCanvasStroke(e, cvs), { passive: false });
+          cvs.addEventListener('touchend', endCanvasStroke);
+        }
+      });
+
+      // Global release guard so drawing never sticks
+      window.addEventListener('pointerup', endCanvasStroke);
+      window.addEventListener('mouseup', endCanvasStroke);
+    }
+
+    function updatePenUI() {
       const label = document.getElementById('pen-btn-label');
       const btn = document.getElementById('pen-toggle-btn');
+      const eraserBtn = document.getElementById('eraser-toggle-btn');
+
       if (penActive) {
-        syncCanvasSizes();
+        syncCanvasSizes(true);
         canvas1.classList.add('drawing-active');
         canvas2.classList.add('drawing-active');
-        btn.classList.add('btn-primary');
-        label.textContent = "Çizim Açık";
-        showToast("✍️ Çizim Kalemi Açık - Ekrana veya akıllı tahtaya çizebilirsiniz.");
+        canvas1.style.cursor = isEraser ? 'cell' : 'crosshair';
+        canvas2.style.cursor = isEraser ? 'cell' : 'crosshair';
+        if (btn) btn.classList.toggle('btn-primary', !isEraser);
+        if (eraserBtn) eraserBtn.classList.toggle('btn-primary', isEraser);
+        if (label) label.textContent = isEraser ? "Kaleme Geç" : "Çizim Açık";
       } else {
         canvas1.classList.remove('drawing-active');
         canvas2.classList.remove('drawing-active');
-        btn.classList.remove('btn-primary');
-        label.textContent = "Kalem";
+        if (btn) btn.classList.remove('btn-primary');
+        if (eraserBtn) eraserBtn.classList.remove('btn-primary');
+        if (label) label.textContent = "Kalem";
       }
     }
 
-    function setPenColor(col, width) {
-      sounds.playClick();
-      penColor = col;
-      penWidth = width;
-      document.querySelectorAll('.color-dot').forEach(d => d.classList.remove('active'));
-      if (window.event && window.event.target) {
-        window.event.target.classList.add('active');
+    function togglePenMode() {
+      if (typeof sounds !== 'undefined') sounds.playClick();
+      if (penActive && isEraser) {
+        isEraser = false;
+        updatePenUI();
+        showToast("✍️ Kalem aktif.");
+        return;
       }
-      if (!penActive) togglePenMode();
+      penActive = !penActive;
+      isEraser = false;
+      updatePenUI();
+      if (penActive) {
+        showToast("✍️ Çizim Kalemi Açık — Sayfa üzerine fare veya parmakla çizebilirsiniz.");
+      }
+    }
+
+    function toggleEraserMode() {
+      if (typeof sounds !== 'undefined') sounds.playClick();
+      if (!penActive) {
+        penActive = true;
+        isEraser = true;
+      } else {
+        isEraser = !isEraser;
+      }
+      updatePenUI();
+      if (isEraser) {
+        showToast("🧽 Silgi Açık — Silmek istediğiniz çizginin üzerinden geçin.");
+      }
+    }
+
+    function setPenColor(col, width, el) {
+      if (typeof sounds !== 'undefined') sounds.playClick();
+      penColor = col;
+      isHighlighter = col.startsWith('rgba(');
+      if (isHighlighter) {
+        penWidth = width || 16;
+      }
+      isEraser = false;
+      document.querySelectorAll('.color-dot').forEach(d => d.classList.remove('active'));
+      const targetEl = el || (window.event && window.event.target);
+      if (targetEl && targetEl.classList) targetEl.classList.add('active');
+      if (!penActive) penActive = true;
+      updatePenUI();
+    }
+
+    function setPenSize(sz, el) {
+      if (typeof sounds !== 'undefined') sounds.playClick();
+      penWidth = sz;
+      isEraser = false;
+      document.querySelectorAll('.pen-size-btn').forEach(b => b.classList.remove('active'));
+      if (el && el.classList) el.classList.add('active');
+      if (!penActive) penActive = true;
+      updatePenUI();
+    }
+
+    function undoCanvas() {
+      if (typeof sounds !== 'undefined') sounds.playClick();
+      const targetCvs = activeCanvas || canvas1;
+      const stack = undoStacks.get(targetCvs);
+      if (!stack || stack.length === 0) {
+        showToast("Geri alınacak çizim yok.");
+        return;
+      }
+      const prevData = stack.pop();
+      undoStacks.set(targetCvs, stack);
+      const ctx = targetCvs.getContext('2d');
+      ctx.clearRect(0, 0, targetCvs.width, targetCvs.height);
+      const img = new Image();
+      img.onload = () => {
+        ctx.drawImage(img, 0, 0, targetCvs.width, targetCvs.height);
+        saveCurrentPageDrawings();
+      };
+      img.src = prevData;
     }
 
     function clearCanvas() {
-      sounds.playClick();
-      if (ctx1 && canvas1) ctx1.clearRect(0, 0, canvas1.width, canvas1.height);
-      if (ctx2 && canvas2) ctx2.clearRect(0, 0, canvas2.width, canvas2.height);
+      if (typeof sounds !== 'undefined') sounds.playClick();
+      [canvas1, canvas2].forEach(cvs => {
+        if (cvs && cvs.width > 0 && cvs.height > 0) {
+          saveCanvasUndoSnapshot(cvs);
+          cvs.getContext('2d').clearRect(0, 0, cvs.width, cvs.height);
+        }
+      });
+      if (displayedPages.left) pageDrawingsMap.delete(displayedPages.left);
+      if (displayedPages.right) pageDrawingsMap.delete(displayedPages.right);
+      showToast("🗑️ Sayfadaki çizimler temizlendi.");
+    }
+
+    function saveAnnotatedPage() {
+      if (typeof sounds !== 'undefined') sounds.playClick();
+      try {
+        const outCanvas = document.createElement('canvas');
+        const imgW = pageImg1.naturalWidth || 1106;
+        const imgH = pageImg1.naturalHeight || 1560;
+        outCanvas.width = imgW;
+        outCanvas.height = imgH;
+        const octx = outCanvas.getContext('2d');
+        octx.fillStyle = '#ffffff';
+        octx.fillRect(0, 0, imgW, imgH);
+        octx.drawImage(pageImg1, 0, 0, imgW, imgH);
+        if (canvas1.width > 0 && canvas1.height > 0) {
+          octx.drawImage(canvas1, 0, 0, imgW, imgH);
+        }
+        const dataUrl = outCanvas.toDataURL('image/png');
+        const fileName = `Deutschreise6_Sayfa_${getPaddedNum(currentPage)}.png`;
+
+        if (window.pywebview && window.pywebview.api && window.pywebview.api.save_png) {
+          window.pywebview.api.save_png(fileName, dataUrl).then(savedPath => {
+            if (savedPath) showToast(`📸 Kaydedildi: ${savedPath}`);
+          });
+        } else {
+          const a = document.createElement('a');
+          a.href = dataUrl;
+          a.download = fileName;
+          a.click();
+          showToast(`📸 ${fileName} indirildi!`);
+        }
+      } catch (err) {
+        showToast("Sayfa kaydedilemedi: " + err.message);
+      }
+    }
+
+    // ====================================================
+    // EXE & SMARTBOARD FOCUS MODE + REMOTE UPDATE CHECKER
+    // ====================================================
+    let latestRemoteUpdate = null;
+
+    function toggleSmartboardFocus() {
+      if (typeof sounds !== 'undefined') sounds.playClick();
+      document.body.classList.toggle('focus-mode');
+      const active = document.body.classList.contains('focus-mode');
+      const btn = document.getElementById('focus-mode-btn');
+      if (btn) btn.classList.toggle('active', active);
+      setTimeout(() => syncCanvasSizes(true), 80);
+      showToast(active ? "🖥️ Tahta Odak Modu Açık (Sadece Kitap)" : "Tahta Odak Modu Kapatıldı");
+    }
+
+    function compareSemver(a, b) {
+      const pa = String(a || '0').replace(/^v/, '').split('.').map(n => parseInt(n, 10) || 0);
+      const pb = String(b || '0').replace(/^v/, '').split('.').map(n => parseInt(n, 10) || 0);
+      for (let i = 0; i < Math.max(pa.length, pb.length); i++) {
+        const diff = (pa[i] || 0) - (pb[i] || 0);
+        if (diff !== 0) return diff;
+      }
+      return 0;
+    }
+
+    async function checkForAppUpdates(manual = false) {
+      const statusTitle = document.getElementById('update-status-title');
+      const statusText = document.getElementById('update-status-text');
+      const dlWrap = document.getElementById('update-download-wrap');
+      const dlLink = document.getElementById('update-download-link');
+      const dot = document.getElementById('update-dot-alert');
+
+      if (manual && statusText) {
+        statusTitle.textContent = "⏳ Kontrol ediliyor...";
+        statusText.textContent = "Sunucudan son sürüm bilgisi alınıyor...";
+      }
+
+      let remoteData = null;
+      for (const baseUrl of REMOTE_VERSION_URLS) {
+        try {
+          const controller = new AbortController();
+          const timer = setTimeout(() => controller.abort(), 4500);
+          const sep = baseUrl.includes('?') ? '&' : '?';
+          const res = await fetch(`${baseUrl}${sep}t=${Date.now()}`, { signal: controller.signal, cache: 'no-store' });
+          clearTimeout(timer);
+          if (res.ok) {
+            remoteData = await res.json();
+            if (remoteData && remoteData.version) break;
+          }
+        } catch (e) {}
+      }
+
+      if (!remoteData) {
+        if (manual && statusTitle && statusText) {
+          statusTitle.textContent = "📡 Çevrimdışı Mod";
+          statusText.textContent = `İnternet bağlantısı bulunamadı veya güncelleme sunucusuna ulaşılamadı. Şu an yüklü sürüm: v${APP_VERSION}`;
+        }
+        return;
+      }
+
+      if (compareSemver(remoteData.version, APP_VERSION) > 0) {
+        latestRemoteUpdate = remoteData;
+        if (dot) dot.classList.add('active');
+        if (statusTitle) statusTitle.textContent = `🚀 Yeni Sürüm Bulundu: v${remoteData.version}`;
+        if (statusText) {
+          const notes = Array.isArray(remoteData.notes) ? ' • ' + remoteData.notes.join(' • ') : '';
+          statusText.textContent = (remoteData.title || 'Yeni özellikler hazır!') + notes;
+        }
+        if (dlWrap && dlLink) {
+          dlLink.href = remoteData.exeDownloadUrl || remoteData.downloadUrl || 'https://github.com/mahmut715mahmut-lab/almanca-6/releases';
+          dlWrap.style.display = 'block';
+        }
+        const dismissedVer = localStorage.getItem('deutschreise_dismissed_update_ver');
+        if (dismissedVer !== remoteData.version || manual) {
+          const banner = document.getElementById('update-alert-banner');
+          const ubTitle = document.getElementById('ub-title');
+          const ubDesc = document.getElementById('ub-desc');
+          if (ubTitle) ubTitle.textContent = `🔔 Yeni Sürüm Mevcut (v${remoteData.version})`;
+          if (ubDesc) ubDesc.textContent = remoteData.title || 'Yeni üniteler ve özellikler yayınlandı!';
+          if (banner && !manual) banner.classList.add('show');
+        }
+      } else {
+        if (dot) dot.classList.remove('active');
+        if (dlWrap) dlWrap.style.display = 'none';
+        if (statusTitle) statusTitle.textContent = "✅ Uygulamanız En Güncel Sürümde!";
+        if (statusText) statusText.textContent = `Yüklü sürüm (v${APP_VERSION}) günceldir.`;
+        if (manual) showToast(`✅ Sürüm v${APP_VERSION} güncel!`);
+      }
+    }
+
+    function openUpdateModal() {
+      if (typeof sounds !== 'undefined') sounds.playClick();
+      const modal = document.getElementById('update-modal');
+      if (modal) modal.classList.add('active');
+      checkForAppUpdates(false);
+    }
+
+    function closeUpdateModal() {
+      const modal = document.getElementById('update-modal');
+      if (modal) modal.classList.remove('active');
+    }
+
+    function dismissUpdateBanner() {
+      const banner = document.getElementById('update-alert-banner');
+      if (banner) banner.classList.remove('show');
+      if (latestRemoteUpdate && latestRemoteUpdate.version) {
+        try { localStorage.setItem('deutschreise_dismissed_update_ver', latestRemoteUpdate.version); } catch (_) {}
+      }
+    }
+
+    function createDesktopShortcutFromApp() {
+      if (typeof sounds !== 'undefined') sounds.playClick();
+      if (window.pywebview && window.pywebview.api && window.pywebview.api.create_desktop_shortcut) {
+        window.pywebview.api.create_desktop_shortcut().then(msg => {
+          showToast(msg || "🖥️ Masaüstü kısayolu oluşturuldu!");
+        });
+      } else {
+        showToast("💡 Bu özellik Windows EXE uygulaması içinden tek tıkla çalışır.");
+      }
     }
 
     // KEYBOARD SHORTCUTS
@@ -4457,6 +5179,8 @@
         toggleAnswers();
         e.preventDefault();
       }
+      if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'z') { undoCanvas(); e.preventDefault(); return; }
+      if (e.key === 'F11') { toggleFullscreen(); e.preventDefault(); return; }
       if (e.key.toLowerCase() === 'p') togglePenMode();
       if (e.key.toLowerCase() === 'd') toggleDoublePage();
       if (e.key.toLowerCase() === 'f') toggleFullscreen();
@@ -4552,30 +5276,7 @@
       } catch (e) {}
     }
 
-    function dismissPromoBadge() {
-      if (typeof sounds !== 'undefined') sounds.playClick();
-      const badge = document.getElementById('floating-promo-badge');
-      if (badge) {
-        badge.classList.add('hidden');
-        try {
-          localStorage.setItem('deutschreise_promo_dismissed', Date.now().toString());
-        } catch (e) {}
-      }
-    }
 
-    function checkPromoBadgeState() {
-      try {
-        const dismissedTime = localStorage.getItem('deutschreise_promo_dismissed');
-        if (dismissedTime) {
-          // If dismissed in the last 24 hours, keep hidden
-          const elapsed = Date.now() - parseInt(dismissedTime);
-          if (elapsed < 24 * 60 * 60 * 1000) {
-            const badge = document.getElementById('floating-promo-badge');
-            if (badge) badge.classList.add('hidden');
-          }
-        }
-      } catch (e) {}
-    }
 
     function recordPromoClick(source) {
       try {
@@ -4689,8 +5390,21 @@
     function openCurrentAdSite(source) {
       if (typeof sounds !== 'undefined' && sounds.playClick) sounds.playClick();
       recordPromoClick(currentAd.key + '_' + (source || 'direct'));
-      window.open(currentAd.url, '_blank');
+      if (window.pywebview && window.pywebview.api && window.pywebview.api.open_external) {
+        window.pywebview.api.open_external(currentAd.url);
+      } else {
+        window.open(currentAd.url, '_blank');
+      }
     }
+
+    // Intercept external target="_blank" links when running inside Desktop EXE
+    document.addEventListener('click', (e) => {
+      const a = e.target && e.target.closest ? e.target.closest('a[target="_blank"]') : null;
+      if (a && a.href && /^https?:\/\//i.test(a.href) && window.pywebview && window.pywebview.api && window.pywebview.api.open_external) {
+        e.preventDefault();
+        window.pywebview.api.open_external(a.href);
+      }
+    });
 
     function toggleSideAdBanner(forceOpen) {
       const banner = document.getElementById('side-ad-banner');
@@ -4836,10 +5550,21 @@
       adRotationPaused = false;
     }
 
-    // Initialize ads on load
+    // Initialize ads, version check, and first-upgrade notice on load
     window.addEventListener('DOMContentLoaded', () => {
       renderAdSlide(0);
       startAdRotation();
+
+      try {
+        const lastSeen = localStorage.getItem('deutschreise_last_version');
+        if (lastSeen && lastSeen !== APP_VERSION) {
+          showToast(`✨ Yeni Sürüm v${APP_VERSION} Yüklendi! (4. Ünite & Gelişmiş Kalem)`);
+        }
+        localStorage.setItem('deutschreise_last_version', APP_VERSION);
+      } catch (e) {}
+
+      // Check remote version.json shortly after load
+      setTimeout(() => checkForAppUpdates(false), 2000);
     });
   </script>
 </body>

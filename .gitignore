@@ -4,6 +4,9 @@ cevap anahtarları
 kitap kapakları
 *.py
 *.bat
+*.exe
+_build_stage
+_pyinstaller_work
 scratch
 .DS_Store
 Thumbs.db

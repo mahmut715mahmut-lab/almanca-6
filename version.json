@@ -1,0 +1,13 @@
+{
+  "version": "4.0.0",
+  "releaseDate": "2026-12-03",
+  "title": "Sürüm 4.0 — 4. Ünite (Mein Zuhause), Track 25-30 Sesler, İki Parmakla Büyütme & Windows Setup",
+  "notes": [
+    "4. Ünite (Lektion 4: Mein Zuhause, s. 63-78) ders sayfaları, kırmızı cevap anahtarları, Track 25-30 ses kayıtları ve sözlük kelimeleri eklendi.",
+    "Akıllı tahta çizim kalemi düzeltildi; 5 renk, ince/orta/kalın uç, bölgesel Silgi, Geri Al (Ctrl+Z) ve PNG Kaydet eklendi.",
+    "Akıllı tahtalar için iki elle/iki parmakla yakınlaştırma, uzaklaştırma ve kaydırma (Pinch-to-Zoom) desteği eklendi.",
+    "Eski sürüm kullanıcıları için otomatik güncelleme haberi ve tek tıkla Windows Kurulum Sihirbazı (Setup) eklendi."
+  ],
+  "downloadUrl": "https://github.com/mahmut715mahmut-lab/almanca-6/releases/latest",
+  "exeDownloadUrl": "https://github.com/mahmut715mahmut-lab/almanca-6/releases/download/v4.0.0/Deutschreise6_ZKitap_Setup_v4.0.exe"
+}
