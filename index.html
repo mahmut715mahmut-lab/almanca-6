@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=3.0, user-scalable=yes">
-  <title>6. Sınıf Almanca - Etkileşimli Akıllı Tahta Kitabı (Deutschreise Z-Kitap v4.0)</title>
+  <title>6. Sınıf Almanca - Etkileşimli Akıllı Tahta Kitabı (Deutschreise Z-Kitap v4.1)</title>
   <link rel="icon" type="image/png" href="./assets/app_icon.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -2946,6 +2946,340 @@
       animation: float-promo 4s ease-in-out infinite;
     }
 
+
+    /* ====================================================
+       v4.1: BEYAZ MOD (LIGHT THEME - FERNUS TARZI)
+       ==================================================== */
+    body.light-mode {
+      --bg-dark: #e2e8f0;
+      --surface-dark: #ffffff;
+      --toolbar-bg: rgba(244, 242, 252, 0.96);
+      --card-bg: #ffffff;
+      --card-hover: #f1effa;
+      --text-main: #1e293b;
+      --text-muted: #64748b;
+      --border-color: #cbd5e1;
+      background-color: #e2e8f0;
+      color: #1e293b;
+    }
+    body.light-mode #book-module {
+      background: radial-gradient(circle at center, #f8fafc 0%, #dbeafe 100%);
+    }
+    body.light-mode header,
+    body.light-mode footer {
+      background: rgba(244, 242, 252, 0.96);
+      color: #1e293b;
+      border-color: #cbd5e1;
+    }
+    body.light-mode .btn {
+      background: #ffffff;
+      color: #334155;
+      border-color: #cbd5e1;
+    }
+    body.light-mode .btn:hover {
+      background: #ede9fe;
+      color: #4f46e5;
+      border-color: #a5b4fc;
+    }
+    body.light-mode .btn-primary {
+      background: #4f46e5;
+      color: #fff;
+      border-color: #4338ca;
+    }
+    body.light-mode .nav-tab-btn {
+      color: #475569;
+    }
+    body.light-mode .nav-tab-btn.active {
+      background: #4f46e5;
+      color: #fff;
+    }
+    body.light-mode .modal-card {
+      background: #ffffff;
+      color: #1e293b;
+      border-color: #cbd5e1;
+    }
+    body.light-mode .modal-card h3 {
+      color: #1e293b !important;
+    }
+
+    body.ads-disabled .top-ad-bar,
+    body.ads-disabled .side-ad-banner,
+    body.ads-disabled .side-ad-tab,
+    body.ads-disabled .floating-promo-badge {
+      display: none !important;
+    }
+    body.ads-disabled .book-page-container {
+      max-height: calc(100vh - 134px);
+    }
+
+    /* ====================================================
+       FERNUS TARZI SÜRÜKLENEBİLİR DİKEY ARAÇ PALETİ
+       ==================================================== */
+    .fernus-dock {
+      position: fixed;
+      top: 120px;
+      right: 18px;
+      width: 148px;
+      background: rgba(243, 240, 252, 0.96);
+      color: #3b2d86;
+      border: 1px solid rgba(139, 92, 246, 0.28);
+      border-radius: 18px;
+      box-shadow: 0 18px 40px rgba(15, 23, 42, 0.35);
+      padding: 8px;
+      z-index: 320;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      transition: opacity 0.2s ease, transform 0.2s ease;
+    }
+    .fernus-dock.hidden {
+      display: none !important;
+    }
+    .fernus-dock.collapsed .fernus-grid,
+    .fernus-dock.collapsed .fernus-footer-brand {
+      display: none;
+    }
+    .fernus-dock-header {
+      background: #ffffff;
+      border-radius: 12px;
+      padding: 6px 8px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 5px;
+      cursor: grab;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.06);
+    }
+    .fernus-dock-header:active { cursor: grabbing; }
+    .fernus-dock-top-icons {
+      display: flex;
+      align-items: center;
+      justify-content: space-around;
+      width: 100%;
+      padding-top: 2px;
+      border-top: 1px solid #ece8f8;
+    }
+    .fernus-mini-icon {
+      background: transparent;
+      border: none;
+      color: #334155;
+      cursor: pointer;
+      font-size: 0.9rem;
+      padding: 2px 6px;
+      border-radius: 6px;
+    }
+    .fernus-mini-icon:hover { background: #ede9fe; color: #4f46e5; }
+    .fernus-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4px;
+      position: relative;
+    }
+    .fernus-btn {
+      background: transparent;
+      border: 1px solid transparent;
+      border-radius: 11px;
+      padding: 6px 4px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 2px;
+      cursor: pointer;
+      color: #4c3b99;
+      font-family: inherit;
+      font-size: 0.69rem;
+      font-weight: 700;
+      transition: all 0.15s;
+    }
+    .fernus-btn:hover {
+      background: rgba(124, 58, 237, 0.1);
+    }
+    .fernus-btn.active {
+      background: #d8d4eb;
+      color: #1e1b4b;
+      border-color: rgba(99, 102, 241, 0.35);
+      box-shadow: inset 0 1px 2px rgba(0,0,0,0.08);
+    }
+    .fernus-btn .f-ico { font-size: 1.08rem; line-height: 1.1; }
+    .fernus-footer-brand {
+      background: #ffffff;
+      border-radius: 10px;
+      text-align: center;
+      padding: 4px 6px;
+      font-size: 0.72rem;
+      font-weight: 900;
+      letter-spacing: 0.06em;
+      color: #ea580c;
+      border: 1px solid #ece8f8;
+    }
+    .fernus-popover {
+      position: absolute;
+      right: 152px;
+      top: 40px;
+      background: #ffffff;
+      border: 1px solid #cbd5e1;
+      border-radius: 12px;
+      padding: 8px;
+      box-shadow: 0 14px 32px rgba(0,0,0,0.28);
+      display: none;
+      flex-wrap: wrap;
+      gap: 6px;
+      width: 148px;
+      z-index: 330;
+    }
+    .fernus-popover.show { display: flex; }
+    .fernus-swatch {
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      border: 2px solid #e2e8f0;
+      cursor: pointer;
+    }
+    .fernus-swatch.active { border-color: #1e293b; transform: scale(1.15); }
+    .fernus-pop-pill {
+      background: #f1f5f9;
+      border: 1px solid #cbd5e1;
+      color: #1e293b;
+      border-radius: 8px;
+      padding: 4px 8px;
+      font-size: 0.75rem;
+      font-weight: 700;
+      cursor: pointer;
+      flex: 1 0 42%;
+      text-align: center;
+    }
+    .fernus-pop-pill.active, .fernus-pop-pill:hover {
+      background: #4f46e5;
+      color: #fff;
+      border-color: #4338ca;
+    }
+
+    /* ====================================================
+       ETKİNLİK ? BUTONLARI, 🔍 YAKINLAŞTIRMA & CEVAP KUTULARI
+       ==================================================== */
+    .act-ctrl-group {
+      position: absolute;
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      pointer-events: auto;
+      z-index: 22;
+      transform: translate(-100%, -15%);
+    }
+    .act-zoom-btn, .act-q-btn, .item-q-btn {
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: rgba(244, 242, 252, 0.96);
+      border: 1.5px solid #6d28d9;
+      color: #4c1d95;
+      font-weight: 900;
+      font-size: 0.78rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      box-shadow: 0 3px 8px rgba(0, 0, 0, 0.25);
+      transition: transform 0.15s, background 0.15s;
+      padding: 0;
+      line-height: 1;
+    }
+    .act-zoom-btn:hover, .act-q-btn:hover, .item-q-btn:hover {
+      transform: scale(1.16);
+      background: #4f46e5;
+      color: #fff;
+    }
+    .act-q-btn.revealed, .item-q-btn.revealed {
+      background: #10b981;
+      border-color: #059669;
+      color: #fff;
+    }
+    .item-q-btn {
+      position: absolute;
+      width: 20px;
+      height: 20px;
+      font-size: 0.7rem;
+      pointer-events: auto;
+      z-index: 23;
+      transform: translate(-115%, -10%);
+    }
+    .item-reveal-slice {
+      position: absolute;
+      pointer-events: none;
+      background-repeat: no-repeat;
+      border-radius: 4px;
+      box-shadow: 0 0 0 1.5px rgba(220, 38, 38, 0.35);
+      display: none;
+      z-index: 12;
+    }
+    .item-reveal-slice.visible {
+      display: block;
+    }
+    .area-select-box {
+      position: fixed;
+      border: 2px dashed #4f46e5;
+      background: rgba(79, 70, 229, 0.16);
+      z-index: 400;
+      pointer-events: none;
+      display: none;
+    }
+    .exit-zoom-pill {
+      position: fixed;
+      top: 76px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 350;
+      background: linear-gradient(135deg, #4f46e5, #2563eb);
+      color: #fff;
+      border: 1px solid rgba(255,255,255,0.3);
+      border-radius: 999px;
+      padding: 6px 16px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 8px 24px rgba(0,0,0,0.4);
+      display: none;
+    }
+    .exit-zoom-pill.show { display: block; }
+
+    /* SETTINGS SWITCH */
+    .setting-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 10px 12px;
+      background: rgba(148, 163, 184, 0.1);
+      border: 1px solid var(--border-color);
+      border-radius: 10px;
+      margin-bottom: 10px;
+      gap: 12px;
+    }
+    .switch-pill {
+      position: relative;
+      width: 46px;
+      height: 25px;
+      background: #475569;
+      border-radius: 999px;
+      cursor: pointer;
+      border: none;
+      transition: background 0.2s;
+      flex-shrink: 0;
+    }
+    .switch-pill::after {
+      content: '';
+      position: absolute;
+      top: 3px;
+      left: 3px;
+      width: 19px;
+      height: 19px;
+      border-radius: 50%;
+      background: #fff;
+      transition: transform 0.2s;
+    }
+    .switch-pill.on { background: #4f46e5; }
+    .switch-pill.on::after { transform: translateX(21px); }
+
   </style>
 </head>
 <body>
@@ -2955,7 +3289,7 @@
     <div class="brand">
       <img src="./assets/app_icon.png" alt="Logo" style="width:34px;height:34px;border-radius:9px;object-fit:cover;box-shadow:0 2px 8px rgba(0,0,0,0.45);border:1px solid rgba(255,255,255,0.2);">
       <div>Deutschreise <span style="color:#60a5fa;">6</span></div>
-      <span class="badge">Z-Kitap v4.0</span>
+      <span class="badge">Z-Kitap v4.1</span>
     </div>
 
     <!-- MODULE SWITCHER TABS -->
@@ -2981,7 +3315,7 @@
         <span>🖥️</span> Tahta Modu
       </button>
       <button class="btn btn-version" id="version-btn" onclick="openUpdateModal()" title="Sürüm Bilgisi, Güncelleme Kontrolü ve EXE Kolaylıkları">
-        <span>🔄</span> v4.0
+        <span>🔄</span> v4.1
         <span class="update-dot-alert" id="update-dot-alert"></span>
       </button>
       <button class="btn btn-promo" onclick="togglePromoModal()" title="Bizim Sitelerimiz ve Dijital Projelerimiz">
@@ -3070,14 +3404,14 @@
         <div class="book-pages-wrapper" id="book-pages-wrapper">
           <!-- LEFT / PRIMARY PAGE -->
           <div class="book-page-container" id="page-container-1">
-            <img id="page-img-1" class="page-img" src="./sayfalar%20-%20Kopya/001.jpg" alt="Kitap Sayfası">
+            <img id="page-img-1" class="page-img" src="./sayfalar%20-%20Kopya/001.jpg" alt="Kitap Sayfası" decoding="async">
             <canvas id="drawing-canvas-1" class="drawing-canvas"></canvas>
             <div id="hotspots-layer-1" class="hotspots-layer"></div>
           </div>
 
           <!-- RIGHT PAGE (Used in Double Page Mode) -->
           <div class="book-page-container" id="page-container-2" style="display: none;">
-            <img id="page-img-2" class="page-img" src="./sayfalar%20-%20Kopya/002.jpg" alt="Kitap Sayfası">
+            <img id="page-img-2" class="page-img" src="./sayfalar%20-%20Kopya/002.jpg" alt="Kitap Sayfası" decoding="async">
             <canvas id="drawing-canvas-2" class="drawing-canvas"></canvas>
             <div id="hotspots-layer-2" class="hotspots-layer"></div>
           </div>
@@ -3098,60 +3432,36 @@
       <!-- THUMBNAIL DRAWER -->
       <div class="thumb-drawer" id="thumb-drawer"></div>
 
-      <!-- BOTTOM BOOK TOOLBAR -->
-      <footer style="width: 100%;">
-        <div style="display: flex; align-items: center; gap: 8px;">
-          <!-- THUMBNAILS BUTTON -->
-          <button class="btn" onclick="toggleThumbnails()" title="Sayfa Küçük Resimleri">
-            <svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7"></rect><rect x="14" y="3" width="7" height="7"></rect><rect x="14" y="14" width="7" height="7"></rect><rect x="3" y="14" width="7" height="7"></rect></svg>
-            <span>Sayfalar</span>
+      <!-- BOTTOM BOOK TOOLBAR (FERNUS REFERANS BAR) -->
+      <footer style="width: 100%; border-radius: 14px 14px 0 0;">
+        <div style="display: flex; align-items: center; gap: 8px; flex-wrap: wrap;">
+          <button class="btn" onclick="toggleThumbnails()" title="İçindekiler / Sayfa Küçük Resimleri">
+            <span>🗂️ İçindekiler</span>
           </button>
-
-          <!-- ALL TRACKS MODAL BUTTON -->
-          <button class="btn" onclick="toggleTracksModal()" title="Tüm Dinleme Kayıtları">
-            <span>🎧 Ses Kayıtları</span>
+          <button class="btn" onclick="toggleTracksModal()" title="Dinleme Aktiviteleri (Tracks 01-30)">
+            <span>🎧 Aktiviteler</span>
           </button>
+          <button class="btn" id="pen-toggle-btn" onclick="toggleFernusDock()" title="Tahta & Çizim Araç Paletini Aç/Kapat (Kısayol: P)">
+            <svg viewBox="0 0 24 24"><path d="M17 3a2.828 2.828 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5L17 3z"></path></svg>
+            <span id="pen-btn-label">Tahta</span>
+          </button>
+        </div>
 
-          <!-- DOUBLE PAGE TOGGLE -->
+        <div style="display: flex; align-items: center; gap: 6px;">
+          <button class="btn" onclick="prevPage()" title="Önceki Sayfa">‹</button>
           <button class="btn" id="double-page-btn" onclick="toggleDoublePage()" title="Tek / Çift Sayfa">
             <span>📖 Çift Sayfa</span>
           </button>
-
-          <!-- PEN CONTROLS -->
-          <button class="btn" id="pen-toggle-btn" onclick="togglePenMode()" title="Çizim Kalemi (Kısayol: P)">
-            <svg viewBox="0 0 24 24"><path d="M17 3a2.828 2.828 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5L17 3z"></path></svg>
-            <span id="pen-btn-label">Kalem</span>
-          </button>
-
-          <div class="pen-palette">
-            <div class="color-dot active" style="background: #dc2626;" onclick="setPenColor('#dc2626', 3, this)" title="Kırmızı Kalem"></div>
-            <div class="color-dot" style="background: #2563eb;" onclick="setPenColor('#2563eb', 3, this)" title="Mavi Kalem"></div>
-            <div class="color-dot" style="background: #16a34a;" onclick="setPenColor('#16a34a', 3, this)" title="Yeşil Kalem"></div>
-            <div class="color-dot" style="background: #0f172a;" onclick="setPenColor('#0f172a', 3, this)" title="Siyah Kalem"></div>
-            <div class="color-dot" style="background: #eab308;" onclick="setPenColor('rgba(234, 179, 8, 0.45)', 16, this)" title="Fosforlu Kalem"></div>
-          </div>
-
-          <div style="display:flex; align-items:center; gap:4px;">
-            <button class="pen-size-btn active" data-size="3" onclick="setPenSize(3, this)" title="İnce Uç">İnce</button>
-            <button class="pen-size-btn" data-size="6" onclick="setPenSize(6, this)" title="Orta Uç">Orta</button>
-            <button class="pen-size-btn" data-size="11" onclick="setPenSize(11, this)" title="Kalın Uç">Kalın</button>
-          </div>
-
-          <button class="btn" id="eraser-toggle-btn" onclick="toggleEraserMode()" title="Bölgesel Silgi Aracı">🧽 Silgi</button>
-          <button class="btn" onclick="undoCanvas()" title="Son Çizimi Geri Al (Ctrl+Z)">↩️ Geri Al</button>
-          <button class="btn" onclick="clearCanvas()" title="Sayfadaki Tüm Çizimleri Temizle">🗑️ Temizle</button>
-          <button class="btn" onclick="saveAnnotatedPage()" title="Sayfa ve Çizimi PNG Resim Olarak Kaydet">📸 Kaydet</button>
+          <span id="zoom-val" style="font-size: 0.82rem; font-weight: 700; min-width: 42px; text-align: center;">100%</span>
+          <button class="btn" onclick="resetZoom()" title="Sayfayı Sığdır">Sığdır</button>
+          <button class="btn" onclick="nextPage()" title="Sonraki Sayfa">›</button>
         </div>
 
         <div style="display: flex; align-items: center; gap: 8px;">
-          <button class="btn" onclick="zoomIn()" title="Yakınlaştır (+)">
-            <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line><line x1="11" y1="8" x2="11" y2="14"></line><line x1="8" y1="11" x2="14" y2="11"></line></svg>
-          </button>
-          <span id="zoom-val" style="font-size: 0.85rem; font-weight: 700; min-width: 44px; text-align: center;">100%</span>
-          <button class="btn" onclick="zoomOut()" title="Uzaklaştır (-)">
-            <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line><line x1="8" y1="11" x2="14" y2="11"></line></svg>
-          </button>
-          <button class="btn" onclick="resetZoom()" title="Orijinal Boyut">Sığdır</button>
+          <button class="btn" onclick="saveAnnotatedPage()" title="Sayfa ve Çizimi PNG Kaydet">💾 Kaydet</button>
+          <button class="btn" onclick="clearCanvas()" title="Sayfadaki Çizimleri Temizle">🗑️ Temizle</button>
+          <button class="btn" onclick="togglePromoModal()" title="Uygulamalar & Sitelerimiz">⊞ Uygulamalar</button>
+          <button class="btn btn-primary" onclick="openSettingsModal()" title="Ayarlar: Beyaz/Siyah Mod, Reklam, Yılbaşı Kar & Müzik">⚙️ Ayarlar</button>
         </div>
       </footer>
     </div>
@@ -3932,7 +4242,7 @@
           <img src="./assets/app_icon.png" alt="Logo" style="width:36px;height:36px;border-radius:8px;">
           <div>
             <h3 style="font-size:1.15rem; font-weight:800; color:#fff; margin:0;">Deutschreise 6 Z-Kitap — Sürüm & EXE Merkezi</h3>
-            <p style="font-size:0.8rem; color:var(--text-muted); margin:2px 0 0 0;">Yüklü Sürüm: <strong style="color:#6ee7b7;" id="installed-ver-label">v4.0.0</strong> (03.12.2026)</p>
+            <p style="font-size:0.8rem; color:var(--text-muted); margin:2px 0 0 0;">Yüklü Sürüm: <strong style="color:#6ee7b7;" id="installed-ver-label">v4.1.0</strong> (09.12.2026)</p>
           </div>
         </div>
         <button class="btn" onclick="closeUpdateModal()" style="padding:4px 10px;">✕</button>
@@ -3964,6 +4274,167 @@
           <button class="btn" id="exe-shortcut-btn" onclick="createDesktopShortcutFromApp()">🖥️ Masaüstü Kısayolu Ekle</button>
         </div>
         <button class="btn" onclick="closeUpdateModal()">Kapat</button>
+      </div>
+    </div>
+  </div>
+
+
+  <!-- EXIT ACTIVITY ZOOM PILL -->
+  <button id="exit-activity-zoom-pill" class="exit-zoom-pill" onclick="resetZoom()">🔍 Etkinlik Yakınlaştırmasından Çık (Sığdır)</button>
+  <div id="area-select-box" class="area-select-box"></div>
+
+  <!-- FERNUS TARZI SÜRÜKLENEBİLİR ÇİZİM PALETİ -->
+  <div id="fernus-dock" class="fernus-dock">
+    <div class="fernus-dock-header" id="fernus-drag-handle" title="Sürükleyip istediğiniz yere taşıyın">
+      <div style="display:flex; align-items:center; gap:6px;">
+        <img src="./assets/app_icon.png" alt="Logo" style="width:22px;height:22px;border-radius:6px;">
+        <span style="font-size:0.74rem; font-weight:900; color:#b91c1c;">DEUTSCHREISE</span>
+      </div>
+      <div class="fernus-dock-top-icons">
+        <button class="fernus-mini-icon" onclick="toggleFernusCollapse()" title="Küçült / Genişlet">⌄</button>
+        <button class="fernus-mini-icon" onclick="toggleFernusSide()" title="Sol / Sağ Tarafa Al">⇄</button>
+        <button class="fernus-mini-icon" onclick="toggleFernusDock()" title="Paleti Gizle">✕</button>
+      </div>
+    </div>
+
+    <div class="fernus-grid">
+      <button class="fernus-btn" id="fd-hand" onclick="setFernusTool('hand')" title="Sayfayı Kaydır (Hareket)">
+        <span class="f-ico">✋</span><span>Hareket</span>
+      </button>
+      <button class="fernus-btn" id="fd-area" onclick="setFernusTool('area')" title="Kutu Seçerek Yakınlaştır">
+        <span class="f-ico">⬚</span><span>Alan Seç</span>
+      </button>
+
+      <button class="fernus-btn" id="fd-pen" onclick="setFernusTool('pen')" title="Kalem">
+        <span class="f-ico">✏️</span><span>Kalem</span>
+      </button>
+      <button class="fernus-btn" id="fd-size" onclick="toggleFernusPopover('pop-size')" title="Kalınlık Seç">
+        <span class="f-ico">•</span><span>Boyut</span>
+      </button>
+
+      <button class="fernus-btn" id="fd-eraser" onclick="setFernusTool('eraser')" title="Bölgesel Silgi">
+        <span class="f-ico">🧽</span><span>Silgi</span>
+      </button>
+      <button class="fernus-btn" id="fd-color" onclick="toggleFernusPopover('pop-color')" title="Renk Seç">
+        <span class="f-ico" id="fd-color-drop">💧</span><span>Renk</span>
+      </button>
+
+      <button class="fernus-btn" id="fd-highlight" onclick="setFernusTool('highlight')" title="Fosforlu Kalem">
+        <span class="f-ico">🖍️</span><span>Vurgu</span>
+      </button>
+      <button class="fernus-btn" id="fd-shapes" onclick="toggleFernusPopover('pop-shapes')" title="Geometrik Şekiller">
+        <span class="f-ico">▲</span><span>Şekiller</span>
+      </button>
+
+      <button class="fernus-btn" id="fd-brush" onclick="setFernusTool('brush')" title="Kalın Fırça">
+        <span class="f-ico">🖌️</span><span>Fırça</span>
+      </button>
+      <button class="fernus-btn" onclick="clearCanvas()" title="Tüm Çizimleri Temizle">
+        <span class="f-ico">🗑️</span><span>Temizle</span>
+      </button>
+
+      <button class="fernus-btn" onclick="undoCanvas()" title="Geri Al (Ctrl+Z)">
+        <span class="f-ico">↩️</span><span>Geri Al</span>
+      </button>
+      <button class="fernus-btn" onclick="redoCanvas()" title="İleri Al (Ctrl+Y)">
+        <span class="f-ico">↪️</span><span>İleri Al</span>
+      </button>
+
+      <button class="fernus-btn" onclick="zoomIn()" title="Yakınlaştır">
+        <span class="f-ico">🔍+</span>
+      </button>
+      <button class="fernus-btn" onclick="zoomOut()" title="Uzaklaştır">
+        <span class="f-ico">🔍-</span>
+      </button>
+
+      <button class="fernus-btn" onclick="prevPage()" title="Önceki Sayfa">
+        <span class="f-ico">‹</span>
+      </button>
+      <button class="fernus-btn" onclick="nextPage()" title="Sonraki Sayfa">
+        <span class="f-ico">›</span>
+      </button>
+
+      <!-- POPOVERS -->
+      <div id="pop-size" class="fernus-popover">
+        <button class="fernus-pop-pill active" onclick="setPenSize(3, this); closeFernusPopovers()">İnce (3)</button>
+        <button class="fernus-pop-pill" onclick="setPenSize(6, this); closeFernusPopovers()">Orta (6)</button>
+        <button class="fernus-pop-pill" onclick="setPenSize(11, this); closeFernusPopovers()">Kalın (11)</button>
+        <button class="fernus-pop-pill" onclick="setPenSize(18, this); closeFernusPopovers()">Dev (18)</button>
+      </div>
+
+      <div id="pop-color" class="fernus-popover">
+        <div class="fernus-swatch active" style="background:#dc2626;" onclick="setPenColor('#dc2626', null, this); closeFernusPopovers()"></div>
+        <div class="fernus-swatch" style="background:#2563eb;" onclick="setPenColor('#2563eb', null, this); closeFernusPopovers()"></div>
+        <div class="fernus-swatch" style="background:#16a34a;" onclick="setPenColor('#16a34a', null, this); closeFernusPopovers()"></div>
+        <div class="fernus-swatch" style="background:#0f172a;" onclick="setPenColor('#0f172a', null, this); closeFernusPopovers()"></div>
+        <div class="fernus-swatch" style="background:#9333ea;" onclick="setPenColor('#9333ea', null, this); closeFernusPopovers()"></div>
+        <div class="fernus-swatch" style="background:#ea580c;" onclick="setPenColor('#ea580c', null, this); closeFernusPopovers()"></div>
+        <div class="fernus-swatch" style="background:#eab308;" onclick="setPenColor('#eab308', null, this); closeFernusPopovers()"></div>
+      </div>
+
+      <div id="pop-shapes" class="fernus-popover">
+        <button class="fernus-pop-pill" onclick="setShapeTool('line'); closeFernusPopovers()">╱ Çizgi</button>
+        <button class="fernus-pop-pill" onclick="setShapeTool('arrow'); closeFernusPopovers()">↗ Ok</button>
+        <button class="fernus-pop-pill" onclick="setShapeTool('rect'); closeFernusPopovers()">▭ Kutu</button>
+        <button class="fernus-pop-pill" onclick="setShapeTool('circle'); closeFernusPopovers()">◯ Daire</button>
+      </div>
+    </div>
+
+    <div class="fernus-footer-brand">Z-KİTAP v4.1</div>
+  </div>
+
+  <!-- MODAL: ⚙️ AYARLAR (BEYAZ/SİYAH MOD, REKLAM, YILBAŞI KAR & JINGLE BELLS) -->
+  <div class="modal-overlay" id="settings-modal" onclick="closeSettingsModal()">
+    <div class="modal-card" style="max-width: 480px;" onclick="event.stopPropagation()">
+      <div class="modal-header">
+        <div style="display:flex; align-items:center; gap:10px;">
+          <span style="font-size:1.4rem;">⚙️</span>
+          <div>
+            <h3 style="font-size:1.15rem; font-weight:800; color:#fff; margin:0;">Uygulama Ayarları</h3>
+            <p style="font-size:0.78rem; color:var(--text-muted); margin:0;">Görünüm, reklam ve yılbaşı efektlerini özelleştirin</p>
+          </div>
+        </div>
+        <button class="btn" onclick="closeSettingsModal()" style="padding:4px 10px;">✕</button>
+      </div>
+
+      <div class="setting-row">
+        <div>
+          <strong style="font-size:0.9rem;">☀️ Beyaz Mod / 🌙 Siyah Mod</strong>
+          <div style="font-size:0.75rem; color:var(--text-muted);">Açık (Beyaz) veya koyu (Siyah) arayüz teması</div>
+        </div>
+        <div style="display:flex; gap:6px;">
+          <button class="btn" id="theme-light-btn" onclick="setAppTheme('light')">☀️ Beyaz</button>
+          <button class="btn btn-primary" id="theme-dark-btn" onclick="setAppTheme('dark')">🌙 Siyah</button>
+        </div>
+      </div>
+
+      <div class="setting-row">
+        <div>
+          <strong style="font-size:0.9rem;">📢 Site İçi Tanıtım Reklamları</strong>
+          <div style="font-size:0.75rem; color:var(--text-muted);">Üst, yan ve alt proje tanıtımlarını aç/kapat</div>
+        </div>
+        <button class="switch-pill on" id="toggle-ads-switch" onclick="toggleAdsSetting()"></button>
+      </div>
+
+      <div class="setting-row">
+        <div>
+          <strong style="font-size:0.9rem;">❄️ Yılbaşı Kar Yağma Efekti</strong>
+          <div style="font-size:0.75rem; color:var(--text-muted);">Ekranda hafif ve performansa dost kar yağışı</div>
+        </div>
+        <button class="switch-pill on" id="toggle-snow-switch" onclick="toggleSnowSetting()"></button>
+      </div>
+
+      <div class="setting-row">
+        <div>
+          <strong style="font-size:0.9rem;">🔔 Yılbaşı Müziği (Jingle Bells)</strong>
+          <div style="font-size:0.75rem; color:var(--text-muted);">Arkada çalan yumuşak müzik kutusu melodisi</div>
+        </div>
+        <button class="switch-pill" id="toggle-music-switch" onclick="toggleMusicSetting()"></button>
+      </div>
+
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-top:12px;">
+        <button class="btn" onclick="closeSettingsModal(); openUpdateModal();">🔄 Güncelleme & EXE (v4.1)</button>
+        <button class="btn btn-primary" onclick="closeSettingsModal()">Tamam</button>
       </div>
     </div>
   </div>
@@ -4030,11 +4501,13 @@
   <script src="js/dictionary.js"></script>
   <script src="js/games.js"></script>
   <script src="js/tools.js"></script>
+  <script src="js/activity_data.js"></script>
+  <script src="js/festive_ui.js"></script>
 
   <!-- MAIN APP CONTROLLER -->
   <script>
-    const APP_VERSION = "4.0.0";
-    const APP_BUILD_DATE = "2026-12-03";
+    const APP_VERSION = "4.1.0";
+    const APP_BUILD_DATE = "2026-12-09";
     const REMOTE_VERSION_URLS = [
       "https://raw.githubusercontent.com/mahmut715mahmut-lab/almanca-6/main/version.json",
       "./version.json"
@@ -4209,10 +4682,12 @@
     }
 
     // INIT ON LOAD
+    let thumbsInitialized = false;
     window.addEventListener('DOMContentLoaded', () => {
-      initThumbnails();
       initCanvases();
       if (typeof initSmartboardGestures === 'function') initSmartboardGestures();
+      if (typeof initFernusDock === 'function') initFernusDock();
+      if (typeof loadAppPreferences === 'function') loadAppPreferences();
       initTracksModal();
       loadPage(1);
       if (typeof dictApp !== 'undefined') {
@@ -4288,6 +4763,13 @@
         restoreCurrentPageDrawings();
       }
 
+      // Preload next page for instant page flips
+      if (currentPage < TOTAL_PAGES) {
+        const nextPad = getPaddedNum(currentPage + 1);
+        const preloadImg = new Image();
+        preloadImg.decoding = 'async';
+        preloadImg.src = `./${encodeURIComponent('sayfalar - Kopya')}/${nextPad}.jpg`;
+      }
       // Update thumbnail active
       updateThumbnailsActive();
     }
@@ -4346,24 +4828,152 @@
       loadPage(parseInt(val));
     }
 
-    // AUDIO HOTSPOTS
+    // PER-ACTIVITY & PER-ITEM ANSWER REVEALS + AUDIO HOTSPOTS
+    const revealedItemsState = new Map(); // page -> Set of 'actId_idx'
+
+    function getRevealedSet(page) {
+      if (!revealedItemsState.has(page)) revealedItemsState.set(page, new Set());
+      return revealedItemsState.get(page);
+    }
+
+    function zoomToActivity(page, act, layer) {
+      if (typeof sounds !== 'undefined') sounds.playClick();
+      const container = layer.closest('.book-page-container');
+      if (!container || !pageStage) return;
+
+      const stageRect = pageStage.getBoundingClientRect();
+      const contRect = container.getBoundingClientRect();
+
+      // Target activity center in unscaled container coordinates
+      const yMid = ((act.yPct + Math.min(act.yEnd || (act.yPct + 30), act.yPct + 35)) / 2) / 100;
+      const xMid = 0.5;
+
+      // Reset first to get clean base geometry
+      const oldZoom = zoomLevel;
+      const oldPanX = panX;
+      const oldPanY = panY;
+      zoomLevel = 1.0; panX = 0; panY = 0;
+      pageStage.style.transform = 'translate(0px, 0px) scale(1)';
+
+      const sR = pageStage.getBoundingClientRect();
+      const cR = container.getBoundingClientRect();
+
+      const targetZoom = 1.85;
+      const targetClientX = cR.left + cR.width * xMid;
+      const targetClientY = cR.top + cR.height * yMid;
+      const stageCenterX = sR.left + sR.width / 2;
+      const stageCenterY = sR.top + sR.height / 2;
+
+      zoomLevel = targetZoom;
+      panX = (stageCenterX - targetClientX) * targetZoom;
+      panY = (stageCenterY - targetClientY) * targetZoom;
+      applyZoom();
+      const pill = document.getElementById('exit-activity-zoom-pill');
+      if (pill) pill.classList.add('show');
+    }
+
     function updatePageHotspots(page, layer) {
       layer.innerHTML = '';
-      const audios = PAGE_AUDIO[page];
-      if (!audios) return;
 
-      audios.forEach(item => {
-        const hs = document.createElement('div');
-        hs.className = 'audio-hotspot';
-        hs.style.top = item.top;
-        hs.style.left = item.left;
-        hs.innerHTML = `
-          <svg viewBox="0 0 24 24"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon><path d="M19.07 4.93a10 10 0 0 1 0 14.14M15.54 8.46a5 5 0 0 1 0 7.07"></path></svg>
-          <span>Track ${item.track}</span>
-        `;
-        hs.onclick = () => playAudio(item.track, item.file, item.ttsKey || '');
-        layer.appendChild(hs);
-      });
+      // 1. Audio hotspots
+      const audios = PAGE_AUDIO[page];
+      if (audios) {
+        audios.forEach(item => {
+          const hs = document.createElement('div');
+          hs.className = 'audio-hotspot';
+          hs.style.top = item.top;
+          hs.style.left = item.left;
+          hs.innerHTML = `
+            <svg viewBox="0 0 24 24"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon><path d="M19.07 4.93a10 10 0 0 1 0 14.14M15.54 8.46a5 5 0 0 1 0 7.07"></path></svg>
+            <span>Track ${item.track}</span>
+          `;
+          hs.onclick = () => playAudio(item.track, item.file, item.ttsKey || '');
+          layer.appendChild(hs);
+        });
+      }
+
+      // 2. Per-Activity 🔍 Zoom & Per-Item ? Answer Reveal Boxes
+      if (typeof ACTIVITY_MAP !== 'undefined' && ACTIVITY_MAP[String(page)]) {
+        const acts = ACTIVITY_MAP[String(page)];
+        const revSet = getRevealedSet(page);
+        const pad = getPaddedNum(page);
+        const ansUrl = `./${encodeURIComponent('sayfalar_cevapli')}/${pad}.jpg`;
+
+        acts.forEach(act => {
+          // Activity controls group (🔍 + ?)
+          const grp = document.createElement('div');
+          grp.className = 'act-ctrl-group';
+          grp.style.left = `${Math.max(7, act.xPct - 1.2)}%`;
+          grp.style.top = `${act.yPct}%`;
+
+          const zBtn = document.createElement('button');
+          zBtn.className = 'act-zoom-btn';
+          zBtn.title = 'Bu Etkinliği Yakınlaştır';
+          zBtn.textContent = '🔍';
+          zBtn.onclick = (e) => { e.stopPropagation(); zoomToActivity(page, act, layer); };
+          grp.appendChild(zBtn);
+
+          if (act.items && act.items.length > 0) {
+            const allActRevealed = showAnswers || act.items.every((_, idx) => revSet.has(`${act.id}_${idx}`));
+            const qAllBtn = document.createElement('button');
+            qAllBtn.className = 'act-q-btn' + (allActRevealed ? ' revealed' : '');
+            qAllBtn.title = allActRevealed ? 'Etkinlik Cevaplarını Gizle' : 'Etkinliğin Tüm Cevaplarını Göster';
+            qAllBtn.textContent = allActRevealed ? '✓' : '?';
+            qAllBtn.onclick = (e) => {
+              e.stopPropagation();
+              if (typeof sounds !== 'undefined') sounds.playClick();
+              const currentlyAll = act.items.every((_, idx) => revSet.has(`${act.id}_${idx}`));
+              act.items.forEach((_, idx) => {
+                if (currentlyAll) revSet.delete(`${act.id}_${idx}`);
+                else revSet.add(`${act.id}_${idx}`);
+              });
+              updatePageHotspots(page, layer);
+            };
+            grp.appendChild(qAllBtn);
+
+            // Individual per-item ? buttons + cropped answer slices
+            act.items.forEach((box, idx) => {
+              const [bx, by, bw, bh] = box;
+              const key = `${act.id}_${idx}`;
+              const isRev = showAnswers || revSet.has(key);
+
+              // Cropped slice from sayfalar_cevapli
+              const slice = document.createElement('div');
+              slice.className = 'item-reveal-slice' + (isRev ? ' visible' : '');
+              slice.style.left = `${bx}%`;
+              slice.style.top = `${by}%`;
+              slice.style.width = `${bw}%`;
+              slice.style.height = `${bh}%`;
+              slice.style.backgroundImage = `url('${ansUrl}')`;
+              const bgSizeX = (100 / Math.max(0.5, bw)) * 100;
+              const bgSizeY = (100 / Math.max(0.5, bh)) * 100;
+              const bgPosX = bw >= 99.5 ? 0 : (bx / (100 - bw)) * 100;
+              const bgPosY = bh >= 99.5 ? 0 : (by / (100 - bh)) * 100;
+              slice.style.backgroundSize = `${bgSizeX}% ${bgSizeY}%`;
+              slice.style.backgroundPosition = `${bgPosX}% ${bgPosY}%`;
+              layer.appendChild(slice);
+
+              // Individual ? button next to item
+              const iqBtn = document.createElement('button');
+              iqBtn.className = 'item-q-btn' + (isRev ? ' revealed' : '');
+              iqBtn.style.left = `${Math.max(2.5, bx)}%`;
+              iqBtn.style.top = `${by}%`;
+              iqBtn.title = isRev ? 'Cevabı Gizle' : 'Cevabı Göster';
+              iqBtn.textContent = isRev ? '✓' : '?';
+              iqBtn.onclick = (e) => {
+                e.stopPropagation();
+                if (typeof sounds !== 'undefined') sounds.playClick();
+                if (revSet.has(key)) revSet.delete(key);
+                else revSet.add(key);
+                updatePageHotspots(page, layer);
+              };
+              layer.appendChild(iqBtn);
+            });
+          }
+
+          layer.appendChild(grp);
+        });
+      }
     }
 
     function playAudio(trackNum, fileName, ttsKey = '') {
@@ -4525,6 +5135,10 @@
 
     function toggleThumbnails() {
       sounds.playClick();
+      if (!thumbsInitialized) {
+        initThumbnails();
+        thumbsInitialized = true;
+      }
       thumbDrawer.classList.toggle('active');
     }
 
@@ -4558,6 +5172,8 @@
       panX = 0;
       panY = 0;
       applyZoom();
+      const pill = document.getElementById('exit-activity-zoom-pill');
+      if (pill) pill.classList.remove('show');
     }
 
     function applyZoom() {
@@ -4569,6 +5185,8 @@
       if (isDrawing) {
         isDrawing = false;
         activePointerId = null;
+      shapeStartPt = null;
+      shapeSnapshotImg = null;
         if (Date.now() - strokeStartTime < 350 && activeCanvas) {
           const stack = undoStacks.get(activeCanvas);
           if (stack && stack.length > 0) {
@@ -4834,6 +5452,12 @@
       lastPenX = pt.x;
       lastPenY = pt.y;
 
+      if (currentShapeType) {
+        shapeStartPt = pt;
+        shapeSnapshotImg = activeCtx.getImageData(0, 0, cvs.width, cvs.height);
+        return;
+      }
+
       applyStrokeStyle(activeCtx);
       activeCtx.beginPath();
       activeCtx.arc(pt.x, pt.y, activeCtx.lineWidth / 2, 0, Math.PI * 2);
@@ -4846,6 +5470,34 @@
       if (e.cancelable) e.preventDefault();
 
       const pt = getCanvasPoint(e, cvs);
+
+      if (currentShapeType && shapeStartPt && shapeSnapshotImg) {
+        activeCtx.putImageData(shapeSnapshotImg, 0, 0);
+        applyStrokeStyle(activeCtx);
+        activeCtx.beginPath();
+        const x0 = shapeStartPt.x, y0 = shapeStartPt.y, x1 = pt.x, y1 = pt.y;
+        if (currentShapeType === 'line') {
+          activeCtx.moveTo(x0, y0); activeCtx.lineTo(x1, y1); activeCtx.stroke();
+        } else if (currentShapeType === 'rect') {
+          activeCtx.strokeRect(x0, y0, x1 - x0, y1 - y0);
+        } else if (currentShapeType === 'circle') {
+          const rx = Math.abs(x1 - x0) / 2, ry = Math.abs(y1 - y0) / 2;
+          activeCtx.ellipse((x0 + x1) / 2, (y0 + y1) / 2, rx, ry, 0, 0, Math.PI * 2);
+          activeCtx.stroke();
+        } else if (currentShapeType === 'arrow') {
+          activeCtx.moveTo(x0, y0); activeCtx.lineTo(x1, y1); activeCtx.stroke();
+          const ang = Math.atan2(y1 - y0, x1 - x0);
+          const hl = Math.max(12, activeCtx.lineWidth * 3.5);
+          activeCtx.beginPath();
+          activeCtx.moveTo(x1, y1);
+          activeCtx.lineTo(x1 - hl * Math.cos(ang - Math.PI / 6), y1 - hl * Math.sin(ang - Math.PI / 6));
+          activeCtx.moveTo(x1, y1);
+          activeCtx.lineTo(x1 - hl * Math.cos(ang + Math.PI / 6), y1 - hl * Math.sin(ang + Math.PI / 6));
+          activeCtx.stroke();
+        }
+        return;
+      }
+
       applyStrokeStyle(activeCtx);
       activeCtx.beginPath();
       activeCtx.moveTo(lastPenX, lastPenY);
@@ -4965,7 +5617,7 @@
         penWidth = width || 16;
       }
       isEraser = false;
-      document.querySelectorAll('.color-dot').forEach(d => d.classList.remove('active'));
+      document.querySelectorAll('.color-dot, .fernus-swatch').forEach(d => d.classList.remove('active'));
       const targetEl = el || (window.event && window.event.target);
       if (targetEl && targetEl.classList) targetEl.classList.add('active');
       if (!penActive) penActive = true;
@@ -4982,6 +5634,12 @@
       updatePenUI();
     }
 
+    const redoStacks = new WeakMap();
+    let currentShapeType = null; // null | 'line' | 'arrow' | 'rect' | 'circle'
+    let shapeStartPt = null;
+    let shapeSnapshotImg = null;
+    let areaSelectActive = false;
+
     function undoCanvas() {
       if (typeof sounds !== 'undefined') sounds.playClick();
       const targetCvs = activeCanvas || canvas1;
@@ -4990,6 +5648,13 @@
         showToast("Geri alınacak çizim yok.");
         return;
       }
+      const rStack = redoStacks.get(targetCvs) || [];
+      try {
+        rStack.push(targetCvs.toDataURL('image/png'));
+        if (rStack.length > 20) rStack.shift();
+        redoStacks.set(targetCvs, rStack);
+      } catch (_) {}
+
       const prevData = stack.pop();
       undoStacks.set(targetCvs, stack);
       const ctx = targetCvs.getContext('2d');
@@ -5000,6 +5665,261 @@
         saveCurrentPageDrawings();
       };
       img.src = prevData;
+    }
+
+    function redoCanvas() {
+      if (typeof sounds !== 'undefined') sounds.playClick();
+      const targetCvs = activeCanvas || canvas1;
+      const rStack = redoStacks.get(targetCvs);
+      if (!rStack || rStack.length === 0) {
+        showToast("İleri alınacak çizim yok.");
+        return;
+      }
+      saveCanvasUndoSnapshot(targetCvs);
+      const nextData = rStack.pop();
+      redoStacks.set(targetCvs, rStack);
+      const ctx = targetCvs.getContext('2d');
+      ctx.clearRect(0, 0, targetCvs.width, targetCvs.height);
+      const img = new Image();
+      img.onload = () => {
+        ctx.drawImage(img, 0, 0, targetCvs.width, targetCvs.height);
+        saveCurrentPageDrawings();
+      };
+      img.src = nextData;
+    }
+
+    // FERNUS DOCK & SETTINGS CONTROLLER
+    function toggleFernusDock() {
+      const d = document.getElementById('fernus-dock');
+      if (d) d.classList.toggle('hidden');
+    }
+    function toggleFernusCollapse() {
+      const d = document.getElementById('fernus-dock');
+      if (d) d.classList.toggle('collapsed');
+    }
+    function toggleFernusSide() {
+      const d = document.getElementById('fernus-dock');
+      if (!d) return;
+      if (d.style.left && d.style.left !== 'auto') {
+        d.style.left = 'auto';
+        d.style.right = '18px';
+      } else {
+        d.style.right = 'auto';
+        d.style.left = '18px';
+      }
+    }
+    function closeFernusPopovers() {
+      document.querySelectorAll('.fernus-popover').forEach(p => p.classList.remove('show'));
+    }
+    function toggleFernusPopover(id) {
+      const el = document.getElementById(id);
+      const wasShown = el && el.classList.contains('show');
+      closeFernusPopovers();
+      if (el && !wasShown) el.classList.add('show');
+    }
+    function clearFernusActive() {
+      document.querySelectorAll('.fernus-btn').forEach(b => b.classList.remove('active'));
+    }
+
+    function setFernusTool(tool) {
+      if (typeof sounds !== 'undefined') sounds.playClick();
+      closeFernusPopovers();
+      clearFernusActive();
+      areaSelectActive = false;
+      currentShapeType = null;
+
+      if (tool === 'hand') {
+        penActive = false;
+        isEraser = false;
+        updatePenUI();
+        const btn = document.getElementById('fd-hand');
+        if (btn) btn.classList.add('active');
+        showToast("✋ Hareket modu — Sayfayı kaydırabilirsiniz.");
+      } else if (tool === 'area') {
+        penActive = false;
+        isEraser = false;
+        areaSelectActive = true;
+        updatePenUI();
+        const btn = document.getElementById('fd-area');
+        if (btn) btn.classList.add('active');
+        showToast("⬚ Alan Seç — Yakınlaştırmak istediğiniz bölgeyi kutu içine alın.");
+      } else if (tool === 'pen') {
+        penActive = true; isEraser = false; isHighlighter = false;
+        if (penColor.startsWith('rgba(')) penColor = '#dc2626';
+        penWidth = Math.min(penWidth, 6);
+        updatePenUI();
+        document.getElementById('fd-pen')?.classList.add('active');
+      } else if (tool === 'eraser') {
+        penActive = true; isEraser = true; isHighlighter = false;
+        updatePenUI();
+        document.getElementById('fd-eraser')?.classList.add('active');
+      } else if (tool === 'highlight') {
+        penActive = true; isEraser = false; isHighlighter = true;
+        penColor = 'rgba(234, 179, 8, 0.42)';
+        updatePenUI();
+        document.getElementById('fd-highlight')?.classList.add('active');
+      } else if (tool === 'brush') {
+        penActive = true; isEraser = false; isHighlighter = false;
+        if (penColor.startsWith('rgba(')) penColor = '#2563eb';
+        penWidth = 12;
+        updatePenUI();
+        document.getElementById('fd-brush')?.classList.add('active');
+      }
+    }
+
+    function setShapeTool(shape) {
+      if (typeof sounds !== 'undefined') sounds.playClick();
+      clearFernusActive();
+      areaSelectActive = false;
+      penActive = true;
+      isEraser = false;
+      isHighlighter = false;
+      if (penColor.startsWith('rgba(')) penColor = '#dc2626';
+      currentShapeType = shape;
+      updatePenUI();
+      document.getElementById('fd-shapes')?.classList.add('active');
+      showToast(`▲ Şekil Modu: ${shape.toUpperCase()} — Sürükleyerek çizin.`);
+    }
+
+    function initFernusDock() {
+      const dock = document.getElementById('fernus-dock');
+      const handle = document.getElementById('fernus-drag-handle');
+      if (dock && handle) {
+        let dragging = false, sx = 0, sy = 0, ox = 0, oy = 0;
+        handle.addEventListener('pointerdown', (e) => {
+          if (e.target.closest('button')) return;
+          dragging = true;
+          const r = dock.getBoundingClientRect();
+          sx = e.clientX; sy = e.clientY;
+          ox = r.left; oy = r.top;
+          dock.style.right = 'auto';
+          dock.style.left = ox + 'px';
+          dock.style.top = oy + 'px';
+          try { handle.setPointerCapture(e.pointerId); } catch (_) {}
+        });
+        window.addEventListener('pointermove', (e) => {
+          if (!dragging) return;
+          const nx = Math.max(4, Math.min(window.innerWidth - dock.offsetWidth - 4, ox + (e.clientX - sx)));
+          const ny = Math.max(66, Math.min(window.innerHeight - 100, oy + (e.clientY - sy)));
+          dock.style.left = nx + 'px';
+          dock.style.top = ny + 'px';
+        });
+        window.addEventListener('pointerup', () => { dragging = false; });
+      }
+
+      // Area Select drag-to-zoom on #book-module
+      const bookMod = document.getElementById('book-module');
+      const boxEl = document.getElementById('area-select-box');
+      if (bookMod && boxEl) {
+        let selDown = false, ax0 = 0, ay0 = 0;
+        bookMod.addEventListener('pointerdown', (e) => {
+          if (!areaSelectActive) return;
+          if (e.target.closest('footer, .fernus-dock, .flip-btn')) return;
+          selDown = true; ax0 = e.clientX; ay0 = e.clientY;
+          boxEl.style.left = ax0 + 'px'; boxEl.style.top = ay0 + 'px';
+          boxEl.style.width = '0px'; boxEl.style.height = '0px';
+          boxEl.style.display = 'block';
+        });
+        window.addEventListener('pointermove', (e) => {
+          if (!selDown) return;
+          const l = Math.min(ax0, e.clientX), t = Math.min(ay0, e.clientY);
+          const w = Math.abs(e.clientX - ax0), h = Math.abs(e.clientY - ay0);
+          boxEl.style.left = l + 'px'; boxEl.style.top = t + 'px';
+          boxEl.style.width = w + 'px'; boxEl.style.height = h + 'px';
+        });
+        window.addEventListener('pointerup', (e) => {
+          if (!selDown) return;
+          selDown = false;
+          boxEl.style.display = 'none';
+          const w = Math.abs(e.clientX - ax0), h = Math.abs(e.clientY - ay0);
+          if (w > 24 && h > 24 && pageStage) {
+            const cx = (ax0 + e.clientX) / 2;
+            const cy = (ay0 + e.clientY) / 2;
+            const sR = pageStage.getBoundingClientRect();
+            const newZ = Math.max(1.3, Math.min(3.4, Math.min((window.innerWidth * 0.72) / w, (window.innerHeight * 0.72) / h) * zoomLevel));
+            const sCenterX = sR.left + sR.width / 2;
+            const sCenterY = sR.top + sR.height / 2;
+            panX = (panX + (sCenterX - cx)) * (newZ / zoomLevel);
+            panY = (panY + (sCenterY - cy)) * (newZ / zoomLevel);
+            zoomLevel = newZ;
+            applyZoom();
+            document.getElementById('exit-activity-zoom-pill')?.classList.add('show');
+            setFernusTool('hand');
+          }
+        });
+      }
+      setFernusTool('hand');
+    }
+
+    // SETTINGS MODAL LOGIC
+    function openSettingsModal() {
+      if (typeof sounds !== 'undefined') sounds.playClick();
+      document.getElementById('settings-modal')?.classList.add('active');
+    }
+    function closeSettingsModal() {
+      document.getElementById('settings-modal')?.classList.remove('active');
+    }
+    function setAppTheme(mode) {
+      if (typeof sounds !== 'undefined') sounds.playClick();
+      const isLight = mode === 'light';
+      document.body.classList.toggle('light-mode', isLight);
+      document.getElementById('theme-light-btn')?.classList.toggle('btn-primary', isLight);
+      document.getElementById('theme-dark-btn')?.classList.toggle('btn-primary', !isLight);
+      try { localStorage.setItem('deutschreise_theme', mode); } catch (_) {}
+    }
+    function toggleAdsSetting() {
+      if (typeof sounds !== 'undefined') sounds.playClick();
+      const sw = document.getElementById('toggle-ads-switch');
+      const nextOn = !(sw && sw.classList.contains('on'));
+      if (sw) sw.classList.toggle('on', nextOn);
+      document.body.classList.toggle('ads-disabled', !nextOn);
+      try { localStorage.setItem('deutschreise_ads_enabled', nextOn ? '1' : '0'); } catch (_) {}
+      setTimeout(() => syncCanvasSizes(true), 80);
+    }
+    function toggleSnowSetting() {
+      if (typeof sounds !== 'undefined') sounds.playClick();
+      const sw = document.getElementById('toggle-snow-switch');
+      const nextOn = !(sw && sw.classList.contains('on'));
+      if (sw) sw.classList.toggle('on', nextOn);
+      if (window.snowEngine) {
+        if (nextOn) window.snowEngine.start();
+        else window.snowEngine.stop();
+      }
+      try { localStorage.setItem('deutschreise_snow_enabled', nextOn ? '1' : '0'); } catch (_) {}
+    }
+    function toggleMusicSetting() {
+      const sw = document.getElementById('toggle-music-switch');
+      const nextOn = !(sw && sw.classList.contains('on'));
+      if (sw) sw.classList.toggle('on', nextOn);
+      if (window.jingleMusic) {
+        if (nextOn) window.jingleMusic.start();
+        else window.jingleMusic.stop();
+      }
+      try { localStorage.setItem('deutschreise_music_enabled', nextOn ? '1' : '0'); } catch (_) {}
+    }
+    function loadAppPreferences() {
+      try {
+        const theme = localStorage.getItem('deutschreise_theme') || 'dark';
+        setAppTheme(theme);
+
+        const adsOn = localStorage.getItem('deutschreise_ads_enabled') !== '0';
+        document.getElementById('toggle-ads-switch')?.classList.toggle('on', adsOn);
+        document.body.classList.toggle('ads-disabled', !adsOn);
+
+        const snowOn = localStorage.getItem('deutschreise_snow_enabled') !== '0';
+        document.getElementById('toggle-snow-switch')?.classList.toggle('on', snowOn);
+        if (snowOn && window.snowEngine) window.snowEngine.start();
+
+        const musicOn = localStorage.getItem('deutschreise_music_enabled') === '1';
+        document.getElementById('toggle-music-switch')?.classList.toggle('on', musicOn);
+        if (musicOn && window.jingleMusic) {
+          const startOnce = () => {
+            if (localStorage.getItem('deutschreise_music_enabled') === '1') window.jingleMusic.start();
+            window.removeEventListener('pointerdown', startOnce);
+          };
+          window.addEventListener('pointerdown', startOnce);
+        }
+      } catch (_) {}
     }
 
     function clearCanvas() {
@@ -5180,6 +6100,7 @@
         e.preventDefault();
       }
       if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'z') { undoCanvas(); e.preventDefault(); return; }
+      if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'y') { redoCanvas(); e.preventDefault(); return; }
       if (e.key === 'F11') { toggleFullscreen(); e.preventDefault(); return; }
       if (e.key.toLowerCase() === 'p') togglePenMode();
       if (e.key.toLowerCase() === 'd') toggleDoublePage();

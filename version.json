@@ -1,13 +1,13 @@
 {
-  "version": "4.0.0",
-  "releaseDate": "2026-12-03",
-  "title": "Sürüm 4.0 — 4. Ünite (Mein Zuhause), Track 25-30 Sesler, İki Parmakla Büyütme & Windows Setup",
+  "version": "4.1.0",
+  "releaseDate": "2026-12-09",
+  "title": "Sürüm 4.1 — Fernus Çizim Paleti, Etkinlik ? Kutucukları, Beyaz/Siyah Mod & Yılbaşı Efektleri",
   "notes": [
-    "4. Ünite (Lektion 4: Mein Zuhause, s. 63-78) ders sayfaları, kırmızı cevap anahtarları, Track 25-30 ses kayıtları ve sözlük kelimeleri eklendi.",
-    "Akıllı tahta çizim kalemi düzeltildi; 5 renk, ince/orta/kalın uç, bölgesel Silgi, Geri Al (Ctrl+Z) ve PNG Kaydet eklendi.",
-    "Akıllı tahtalar için iki elle/iki parmakla yakınlaştırma, uzaklaştırma ve kaydırma (Pinch-to-Zoom) desteği eklendi.",
-    "Eski sürüm kullanıcıları için otomatik güncelleme haberi ve tek tıkla Windows Kurulum Sihirbazı (Setup) eklendi."
+    "Fernus tarzı sürüklenebilir dikey araç paleti eklendi (Hareket, Alan Seç, Kalem, Boyut, Silgi, Renk, Vurgu, Şekiller, Fırça, Geri Al / İleri Al).",
+    "Her etkinlik ve her soru satırı için ayrı '?' cevap kutucuğu ve '🔍' etkinliğe özel yakınlaştırma eklendi.",
+    "Ayarlar menüsü eklendi: Beyaz Mod / Siyah Mod, Reklam Açık/Kapalı, Yılbaşı Kar Yağışı ve Jingle Bells müziği.",
+    "Sayfa ön yükleme ve gecikmeli küçük resim oluşturma ile performans iyileştirildi."
   ],
   "downloadUrl": "https://github.com/mahmut715mahmut-lab/almanca-6/releases/latest",
-  "exeDownloadUrl": "https://github.com/mahmut715mahmut-lab/almanca-6/releases/download/v4.0.0/Deutschreise6_ZKitap_Setup_v4.0.exe"
+  "exeDownloadUrl": "https://github.com/mahmut715mahmut-lab/almanca-6/releases/download/v4.1.0/Deutschreise6_ZKitap_Setup_v4.1.exe"
 }
