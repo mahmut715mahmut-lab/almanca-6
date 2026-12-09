@@ -4952,22 +4952,6 @@
               slice.style.backgroundSize = `${bgSizeX}% ${bgSizeY}%`;
               slice.style.backgroundPosition = `${bgPosX}% ${bgPosY}%`;
               layer.appendChild(slice);
-
-              // Individual ? button next to item
-              const iqBtn = document.createElement('button');
-              iqBtn.className = 'item-q-btn' + (isRev ? ' revealed' : '');
-              iqBtn.style.left = `${Math.max(2.5, bx)}%`;
-              iqBtn.style.top = `${by}%`;
-              iqBtn.title = isRev ? 'Cevabı Gizle' : 'Cevabı Göster';
-              iqBtn.textContent = isRev ? '✓' : '?';
-              iqBtn.onclick = (e) => {
-                e.stopPropagation();
-                if (typeof sounds !== 'undefined') sounds.playClick();
-                if (revSet.has(key)) revSet.delete(key);
-                else revSet.add(key);
-                updatePageHotspots(page, layer);
-              };
-              layer.appendChild(iqBtn);
             });
           }
 
