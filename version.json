@@ -1,13 +1,13 @@
 {
-  "version": "4.1.0",
-  "releaseDate": "2026-12-09",
-  "title": "Sürüm 4.1 — Fernus Çizim Paleti, Etkinlik ? Kutucukları, Beyaz/Siyah Mod & Yılbaşı Efektleri",
+  "version": "4.2.0",
+  "releaseDate": "2026-12-10",
+  "title": "Sürüm 4.2 — Beyaz Tahta, Kalınan Sayfa & Kaydetme, Açılış İntrosu & Düzenli Arayüz",
   "notes": [
-    "Fernus tarzı sürüklenebilir dikey araç paleti eklendi (Hareket, Alan Seç, Kalem, Boyut, Silgi, Renk, Vurgu, Şekiller, Fırça, Geri Al / İleri Al).",
-    "Her etkinlik ve her soru satırı için ayrı '?' cevap kutucuğu ve '🔍' etkinliğe özel yakınlaştırma eklendi.",
-    "Ayarlar menüsü eklendi: Beyaz Mod / Siyah Mod, Reklam Açık/Kapalı, Yılbaşı Kar Yağışı ve Jingle Bells müziği.",
-    "Sayfa ön yükleme ve gecikmeli küçük resim oluşturma ile performans iyileştirildi."
+    "Üst çubuk sadeleştirildi; Aydınlatma Metni ve Çerez Tercihleri Ayarlar menüsüne, Sayfa numarası alt çubuğa taşındı.",
+    "Uygulamalar / Sitelerimiz penceresindeki aşağı kaydırma sorunu giderildi.",
+    "Boş Beyaz Tahta modu, önceki açılışta kalınan sayfayı hatırlama ve Değişiklikleri Kaydet (çizimler + sayfa) eklendi.",
+    "Ayarlardan açılıp kapatılabilen Açılış İntrosu eklendi."
   ],
   "downloadUrl": "https://github.com/mahmut715mahmut-lab/almanca-6/releases/latest",
-  "exeDownloadUrl": "https://github.com/mahmut715mahmut-lab/almanca-6/releases/download/v4.1.0/Deutschreise6_ZKitap_Setup_v4.1.exe"
+  "exeDownloadUrl": "https://github.com/mahmut715mahmut-lab/almanca-6/releases/download/v4.2.0/Deutschreise6_ZKitap_Setup_v4.2.exe"
 }

@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=3.0, user-scalable=yes">
-  <title>6. Sınıf Almanca - Etkileşimli Akıllı Tahta Kitabı (Deutschreise Z-Kitap v4.1)</title>
+  <title>6. Sınıf Almanca - Etkileşimli Akıllı Tahta Kitabı (Deutschreise Z-Kitap v4.2)</title>
   <link rel="icon" type="image/png" href="./assets/app_icon.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -1502,7 +1502,8 @@
       padding: 22px;
       width: 620px;
       max-width: 92vw;
-      max-height: 85vh;
+      max-height: 88vh;
+      overflow-y: auto;
       display: flex;
       flex-direction: column;
       gap: 14px;
@@ -3280,16 +3281,91 @@
     .switch-pill.on { background: #4f46e5; }
     .switch-pill.on::after { transform: translateX(21px); }
 
+
+    /* v4.2: BEYAZ TAHTA MODU & AÇILIŞ İNTROSU */
+    body.whiteboard-mode .page-img,
+    body.whiteboard-mode .hotspots-layer {
+      opacity: 0 !important;
+      pointer-events: none !important;
+    }
+    body.whiteboard-mode .book-page-container {
+      background: #ffffff !important;
+      background-image: radial-gradient(#cbd5e1 1.1px, transparent 1.1px) !important;
+      background-size: 22px 22px !important;
+    }
+    body.light-mode .page-input-wrap {
+      background: #ffffff;
+      border-color: #cbd5e1;
+      color: #1e293b;
+    }
+    body.light-mode .page-input-wrap input {
+      color: #1e293b;
+    }
+    .intro-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 9999999;
+      background: radial-gradient(circle at center, #1e1b4b 0%, #090d16 100%);
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 18px;
+    }
+    .intro-overlay.active {
+      display: flex;
+    }
+    .intro-overlay video {
+      max-width: 92vw;
+      max-height: 80vh;
+      border-radius: 16px;
+      box-shadow: 0 25px 70px rgba(0,0,0,0.8);
+    }
+    .intro-fallback-card {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 14px;
+      text-align: center;
+      animation: float-promo 2.5s ease-in-out infinite;
+    }
+    .intro-skip-btn {
+      position: fixed;
+      bottom: 28px;
+      right: 28px;
+      background: rgba(15, 23, 42, 0.85);
+      border: 1px solid rgba(255,255,255,0.28);
+      color: #fff;
+      padding: 8px 18px;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 0.85rem;
+      cursor: pointer;
+      z-index: 10000000;
+    }
+    .intro-skip-btn:hover { background: #4f46e5; }
+
   </style>
 </head>
 <body>
+  <!-- AÇILIŞ İNTRO VİDEOSU / SPLASH OVERLAY -->
+  <div id="intro-overlay" class="intro-overlay">
+    <video id="intro-video" playsinline muted autoplay style="display:none;"></video>
+    <div id="intro-fallback-card" class="intro-fallback-card">
+      <img src="./assets/app_icon.png" alt="Logo" style="width:120px;height:120px;border-radius:26px;box-shadow:0 14px 40px rgba(0,0,0,0.6);border:2px solid rgba(255,255,255,0.25);">
+      <h1 style="font-size:2.2rem;font-weight:900;color:#fff;margin:0;">Deutschreise <span style="color:#60a5fa;">6</span></h1>
+      <p style="font-size:1rem;color:#cbd5e1;margin:0;">Etkileşimli Akıllı Tahta Z-Kitap v4.2</p>
+    </div>
+    <button class="intro-skip-btn" onclick="closeIntroOverlay()">İntroyu Geç ⏭</button>
+  </div>
+
 
   <!-- TOP HEADER -->
   <header>
     <div class="brand">
       <img src="./assets/app_icon.png" alt="Logo" style="width:34px;height:34px;border-radius:9px;object-fit:cover;box-shadow:0 2px 8px rgba(0,0,0,0.45);border:1px solid rgba(255,255,255,0.2);">
       <div>Deutschreise <span style="color:#60a5fa;">6</span></div>
-      <span class="badge">Z-Kitap v4.1</span>
+      <span class="badge">Z-Kitap v4.2</span>
     </div>
 
     <!-- MODULE SWITCHER TABS -->
@@ -3315,17 +3391,8 @@
         <span>🖥️</span> Tahta Modu
       </button>
       <button class="btn btn-version" id="version-btn" onclick="openUpdateModal()" title="Sürüm Bilgisi, Güncelleme Kontrolü ve EXE Kolaylıkları">
-        <span>🔄</span> v4.1
+        <span>🔄</span> v4.2
         <span class="update-dot-alert" id="update-dot-alert"></span>
-      </button>
-      <button class="btn btn-promo" onclick="togglePromoModal()" title="Bizim Sitelerimiz ve Dijital Projelerimiz">
-        <span>🚀</span> Sitelerimiz
-      </button>
-      <button class="btn btn-legal" onclick="toggleKvkkModal()" title="6698 Sayılı KVKK ve Çerez Aydınlatma Metni">
-        <span>⚖️</span> Aydınlatma
-      </button>
-      <button class="btn btn-legal" onclick="openCookieSettingsModal()" title="Çerez Tercihlerini Yönet">
-        <span>🍪</span> Çerezler
       </button>
     </div>
 
@@ -3345,12 +3412,7 @@
         <option value="63">Lektion 4: Mein Zuhause (s. 63)</option>
       </select>
 
-      <!-- PAGE INPUT -->
-      <div class="page-input-wrap">
-        <span>Sayfa</span>
-        <input type="number" id="page-num-input" min="1" max="78" value="1" onchange="goToPage(this.value)">
-        <span style="color: var(--text-muted)">/ 78</span>
-      </div>
+
 
       <!-- SHORTCUTS HELP -->
       <button class="btn" onclick="toggleShortcutsModal()" title="Klavye Kısayolları (Kısayol: H)">
@@ -3432,9 +3494,9 @@
       <!-- THUMBNAIL DRAWER -->
       <div class="thumb-drawer" id="thumb-drawer"></div>
 
-      <!-- BOTTOM BOOK TOOLBAR (FERNUS REFERANS BAR) -->
+      <!-- BOTTOM BOOK TOOLBAR (FERNUS REFERANS BAR v4.2) -->
       <footer style="width: 100%; border-radius: 14px 14px 0 0;">
-        <div style="display: flex; align-items: center; gap: 8px; flex-wrap: wrap;">
+        <div style="display: flex; align-items: center; gap: 6px; flex-wrap: wrap;">
           <button class="btn" onclick="toggleThumbnails()" title="İçindekiler / Sayfa Küçük Resimleri">
             <span>🗂️ İçindekiler</span>
           </button>
@@ -3445,23 +3507,32 @@
             <svg viewBox="0 0 24 24"><path d="M17 3a2.828 2.828 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5L17 3z"></path></svg>
             <span id="pen-btn-label">Tahta</span>
           </button>
+          <button class="btn" id="whiteboard-btn" onclick="toggleWhiteboardMode()" title="Boş Beyaz Tahta Modunu Aç/Kapat">
+            <span>🧾 Beyaz Tahta</span>
+          </button>
         </div>
 
         <div style="display: flex; align-items: center; gap: 6px;">
           <button class="btn" onclick="prevPage()" title="Önceki Sayfa">‹</button>
+          <div class="page-input-wrap">
+            <span>Sayfa</span>
+            <input type="number" id="page-num-input" min="1" max="78" value="1" onchange="goToPage(this.value)">
+            <span style="color: var(--text-muted)">/ 78</span>
+          </div>
+          <button class="btn" onclick="nextPage()" title="Sonraki Sayfa">›</button>
           <button class="btn" id="double-page-btn" onclick="toggleDoublePage()" title="Tek / Çift Sayfa">
             <span>📖 Çift Sayfa</span>
           </button>
-          <span id="zoom-val" style="font-size: 0.82rem; font-weight: 700; min-width: 42px; text-align: center;">100%</span>
+          <span id="zoom-val" style="font-size: 0.8rem; font-weight: 700; min-width: 40px; text-align: center;">100%</span>
           <button class="btn" onclick="resetZoom()" title="Sayfayı Sığdır">Sığdır</button>
-          <button class="btn" onclick="nextPage()" title="Sonraki Sayfa">›</button>
         </div>
 
-        <div style="display: flex; align-items: center; gap: 8px;">
-          <button class="btn" onclick="saveAnnotatedPage()" title="Sayfa ve Çizimi PNG Kaydet">💾 Kaydet</button>
+        <div style="display: flex; align-items: center; gap: 6px;">
+          <button class="btn btn-primary" onclick="saveAllChanges()" title="Çizimleri ve Kaldığınız Sayfayı Kaydet">💾 Kaydet</button>
+          <button class="btn" onclick="saveAnnotatedPage()" title="Sayfayı PNG Resim Olarak İndir">📸 PNG</button>
           <button class="btn" onclick="clearCanvas()" title="Sayfadaki Çizimleri Temizle">🗑️ Temizle</button>
           <button class="btn" onclick="togglePromoModal()" title="Uygulamalar & Sitelerimiz">⊞ Uygulamalar</button>
-          <button class="btn btn-primary" onclick="openSettingsModal()" title="Ayarlar: Beyaz/Siyah Mod, Reklam, Yılbaşı Kar & Müzik">⚙️ Ayarlar</button>
+          <button class="btn" onclick="openSettingsModal()" title="Ayarlar: Tema, Reklam, İntro, Aydınlatma & Çerezler">⚙️ Ayarlar</button>
         </div>
       </footer>
     </div>
@@ -4242,7 +4313,7 @@
           <img src="./assets/app_icon.png" alt="Logo" style="width:36px;height:36px;border-radius:8px;">
           <div>
             <h3 style="font-size:1.15rem; font-weight:800; color:#fff; margin:0;">Deutschreise 6 Z-Kitap — Sürüm & EXE Merkezi</h3>
-            <p style="font-size:0.8rem; color:var(--text-muted); margin:2px 0 0 0;">Yüklü Sürüm: <strong style="color:#6ee7b7;" id="installed-ver-label">v4.1.0</strong> (09.12.2026)</p>
+            <p style="font-size:0.8rem; color:var(--text-muted); margin:2px 0 0 0;">Yüklü Sürüm: <strong style="color:#6ee7b7;" id="installed-ver-label">v4.2.0</strong> (10.12.2026)</p>
           </div>
         </div>
         <button class="btn" onclick="closeUpdateModal()" style="padding:4px 10px;">✕</button>
@@ -4380,7 +4451,7 @@
       </div>
     </div>
 
-    <div class="fernus-footer-brand">Z-KİTAP v4.1</div>
+    <div class="fernus-footer-brand">Z-KİTAP v4.2</div>
   </div>
 
   <!-- MODAL: ⚙️ AYARLAR (BEYAZ/SİYAH MOD, REKLAM, YILBAŞI KAR & JINGLE BELLS) -->
@@ -4432,8 +4503,22 @@
         <button class="switch-pill" id="toggle-music-switch" onclick="toggleMusicSetting()"></button>
       </div>
 
-      <div style="display:flex; justify-content:space-between; align-items:center; margin-top:12px;">
-        <button class="btn" onclick="closeSettingsModal(); openUpdateModal();">🔄 Güncelleme & EXE (v4.1)</button>
+      <div class="setting-row">
+        <div>
+          <strong style="font-size:0.9rem;">🎬 Açılış İntrosu</strong>
+          <div style="font-size:0.75rem; color:var(--text-muted);">Uygulama açılışında intro videosu / animasyonu göster</div>
+        </div>
+        <button class="switch-pill on" id="toggle-intro-switch" onclick="toggleIntroSetting()"></button>
+      </div>
+
+      <div class="setting-row" style="justify-content:flex-start; flex-wrap:wrap; gap:8px;">
+        <button class="btn" onclick="closeSettingsModal(); toggleKvkkModal();">⚖️ Aydınlatma Metni</button>
+        <button class="btn" onclick="closeSettingsModal(); openCookieSettingsModal();">🍪 Çerez Tercihleri</button>
+        <button class="btn" onclick="closeSettingsModal(); replayIntroVideo();">▶️ İntroyu İzle</button>
+      </div>
+
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-top:8px;">
+        <button class="btn" onclick="closeSettingsModal(); openUpdateModal();">🔄 Güncelleme & EXE (v4.2)</button>
         <button class="btn btn-primary" onclick="closeSettingsModal()">Tamam</button>
       </div>
     </div>
@@ -4506,8 +4591,8 @@
 
   <!-- MAIN APP CONTROLLER -->
   <script>
-    const APP_VERSION = "4.1.0";
-    const APP_BUILD_DATE = "2026-12-09";
+    const APP_VERSION = "4.2.0";
+    const APP_BUILD_DATE = "2026-12-10";
     const REMOTE_VERSION_URLS = [
       "https://raw.githubusercontent.com/mahmut715mahmut-lab/almanca-6/main/version.json",
       "./version.json"
@@ -4688,8 +4773,17 @@
       if (typeof initSmartboardGestures === 'function') initSmartboardGestures();
       if (typeof initFernusDock === 'function') initFernusDock();
       if (typeof loadAppPreferences === 'function') loadAppPreferences();
+      if (typeof restoreSavedChangesFromStorage === 'function') restoreSavedChangesFromStorage();
+      if (typeof initIntroOverlay === 'function') initIntroOverlay();
       initTracksModal();
-      loadPage(1);
+
+      let startPage = 1;
+      try {
+        const sp = parseInt(localStorage.getItem('deutschreise_last_page') || '1', 10);
+        if (sp >= 1 && sp <= TOTAL_PAGES) startPage = sp;
+      } catch (_) {}
+      loadPage(startPage);
+
       if (typeof dictApp !== 'undefined') {
         dictApp.init();
       }
@@ -4702,6 +4796,7 @@
     function loadPage(page) {
       currentPage = Math.max(1, Math.min(TOTAL_PAGES, parseInt(page)));
       pageNumInput.value = currentPage;
+      try { localStorage.setItem('deutschreise_last_page', String(currentPage)); } catch (_) {}
 
       // Save current canvas drawings before switching pages
       if (typeof saveCurrentPageDrawings === 'function') {
@@ -5905,6 +6000,120 @@
         }
       } catch (_) {}
     }
+
+    // ====================================================
+    // v4.2: BEYAZ TAHTA, DEĞİŞİKLİKLERİ KAYDET & İNTRO
+    // ====================================================
+    let isWhiteboardMode = false;
+
+    function toggleWhiteboardMode() {
+      if (typeof sounds !== 'undefined') sounds.playClick();
+      saveCurrentPageDrawings();
+      isWhiteboardMode = !isWhiteboardMode;
+      document.body.classList.toggle('whiteboard-mode', isWhiteboardMode);
+      const btn = document.getElementById('whiteboard-btn');
+      if (btn) btn.classList.toggle('btn-primary', isWhiteboardMode);
+
+      if (isWhiteboardMode) {
+        displayedPages = { left: 'whiteboard', right: null };
+        pageContainer2.style.display = 'none';
+        ctx1.clearRect(0, 0, canvas1.width, canvas1.height);
+        if (pageDrawingsMap.has('whiteboard')) {
+          const img = new Image();
+          img.onload = () => ctx1.drawImage(img, 0, 0, canvas1.width, canvas1.height);
+          img.src = pageDrawingsMap.get('whiteboard');
+        }
+        setFernusTool('pen');
+        showToast("🧾 Beyaz Tahta Açık — Rahatça yazıp çizebilirsiniz.");
+      } else {
+        loadPage(currentPage);
+        showToast("📖 Kitap sayfasına dönüldü.");
+      }
+    }
+
+    function saveAllChanges() {
+      if (typeof sounds !== 'undefined') sounds.playClick();
+      saveCurrentPageDrawings();
+      try {
+        localStorage.setItem('deutschreise_last_page', String(currentPage));
+        const entries = Array.from(pageDrawingsMap.entries());
+        localStorage.setItem('deutschreise_saved_drawings', JSON.stringify(entries));
+        showToast(`💾 Değişiklikler kaydedildi! (Sayfa ${currentPage} ve ${entries.length} çizim)`);
+      } catch (e) {
+        showToast("⚠️ Bazı çizimler depolama sınırını aştı, sayfa konumu kaydedildi.");
+      }
+    }
+
+    function restoreSavedChangesFromStorage() {
+      try {
+        const raw = localStorage.getItem('deutschreise_saved_drawings');
+        if (raw) {
+          const entries = JSON.parse(raw);
+          if (Array.isArray(entries)) {
+            entries.forEach(([k, v]) => pageDrawingsMap.set(k, v));
+          }
+        }
+      } catch (_) {}
+    }
+
+    let introTimer = null;
+    function closeIntroOverlay() {
+      const ov = document.getElementById('intro-overlay');
+      const vid = document.getElementById('intro-video');
+      if (introTimer) { clearTimeout(introTimer); introTimer = null; }
+      if (vid) { try { vid.pause(); } catch (_) {} }
+      if (ov) ov.classList.remove('active');
+    }
+
+    function playIntroSequence() {
+      const ov = document.getElementById('intro-overlay');
+      const vid = document.getElementById('intro-video');
+      const fb = document.getElementById('intro-fallback-card');
+      if (!ov) return;
+      ov.classList.add('active');
+
+      if (vid) {
+        vid.style.display = 'none';
+        if (fb) fb.style.display = 'flex';
+        vid.onloadeddata = () => {
+          if (fb) fb.style.display = 'none';
+          vid.style.display = 'block';
+          vid.play().catch(() => {});
+        };
+        vid.onended = () => closeIntroOverlay();
+        vid.onerror = () => {
+          vid.style.display = 'none';
+          if (fb) fb.style.display = 'flex';
+          introTimer = setTimeout(closeIntroOverlay, 2600);
+        };
+        vid.src = './assets/intro.mp4';
+      } else {
+        introTimer = setTimeout(closeIntroOverlay, 2600);
+      }
+    }
+
+    function initIntroOverlay() {
+      let enabled = true;
+      try {
+        enabled = localStorage.getItem('deutschreise_intro_enabled') !== '0';
+      } catch (_) {}
+      document.getElementById('toggle-intro-switch')?.classList.toggle('on', enabled);
+      if (enabled) playIntroSequence();
+    }
+
+    function toggleIntroSetting() {
+      if (typeof sounds !== 'undefined') sounds.playClick();
+      const sw = document.getElementById('toggle-intro-switch');
+      const nextOn = !(sw && sw.classList.contains('on'));
+      if (sw) sw.classList.toggle('on', nextOn);
+      try { localStorage.setItem('deutschreise_intro_enabled', nextOn ? '1' : '0'); } catch (_) {}
+      showToast(nextOn ? "🎬 Açılış introsu açık" : "🎬 Açılış introsu kapatıldı");
+    }
+
+    function replayIntroVideo() {
+      playIntroSequence();
+    }
+
 
     function clearCanvas() {
       if (typeof sounds !== 'undefined') sounds.playClick();
